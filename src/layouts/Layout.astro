@@ -1,0 +1,186 @@
+---
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { site, absolute } from '../config/site';
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  image?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+const {
+  title,
+  description = 'Discover original stained glass patterns. Make them your own with free color planning and printable templates, right in your browser.',
+  noindex = false,
+  image = '/images/social-preview.png',
+  schema,
+} = Astro.props;
+const path = Astro.url.pathname;
+const canonical = absolute(path);
+const nav = [
+  ['/patterns/', 'Find a pattern'],
+  ['/editor/', 'Pattern studio'],
+  ['/guides/', 'Learn the craft'],
+];
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: site.fullName,
+    url: site.url,
+    logo: absolute('/favicon.svg'),
+    founder: { '@type': 'Person', name: site.owner },
+  },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.fullName, url: site.url },
+  ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#28594e" />
+    <meta name="description" content={description} />
+    <title>{title} | {site.fullName}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={
+        noindex || !site.indexing ? 'noindex, follow' : 'index, follow, max-image-preview:large'
+      }
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {site.verification.google && (
+      <meta name="google-site-verification" content={site.verification.google} />
+    )}
+    {site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}
+    {schemas.map((s) => (
+      <script type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\u003c')} />
+    ))}
+    <script is:inline>
+      try {
+        if (localStorage.getItem('gp-theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="GlassPattern. home">
+          <Logo />
+          <span>
+            GlassPattern<span class="brand-dot">.</span>
+          </span>
+        </a>
+        <nav aria-label="Main navigation">
+          {nav.map(([href, label]) => (
+            <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div class="header-actions">
+          <button
+            class="icon-button theme-button"
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+          >
+            ◐
+          </button>
+          <a class="button small header-cta" href="/editor/">
+            Open the studio <span aria-hidden="true">→</span>
+          </a>
+          <button
+            class="icon-button menu-button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        {nav.map(([href, label]) => (
+          <a href={href}>{label}</a>
+        ))}
+        <a href="/pricing/">Pricing & downloads</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <Logo />
+            <span>GlassPattern.</span>
+          </a>
+          <p>
+            A little color. A little light.
+            <br />
+            Something you made.
+          </p>
+        </div>
+        <div>
+          <h2>Make something</h2>
+          <a href="/patterns/free/">Free patterns</a>
+          <a href="/patterns/beginner/">Beginner collection</a>
+          <a href="/editor/">Pattern studio</a>
+          <a href="/tools/">Creative tools</a>
+        </div>
+        <div>
+          <h2>A little guidance</h2>
+          <a href="/guides/">Craft journal</a>
+          <a href="/help/">Help & printing</a>
+          <a href="/license/">Pattern license</a>
+          <a href="/pricing/">Pricing</a>
+        </div>
+        <div>
+          <h2>Our studio</h2>
+          <a href="/about/">About GlassPattern</a>
+          <a href="/contact/">Get in touch</a>
+          <a href="/privacy-policy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+          <a href="/refund-policy/">Refund policy</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© {new Date().getFullYear()} GlassPattern Studio</span>
+        <span>Made for curious hands & colorful windows.</span>
+      </div>
+    </footer>
+    <script>
+      document.querySelector('.menu-button')?.addEventListener('click', (e) => {
+        const b = e.currentTarget as HTMLButtonElement,
+          n = document.getElementById('mobile-nav')!;
+        n.hidden = !n.hidden;
+        b.setAttribute('aria-expanded', String(!n.hidden));
+      });
+      document.querySelector('.theme-button')?.addEventListener('click', () => {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        try {
+          localStorage.setItem('gp-theme', theme);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

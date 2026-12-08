@@ -1,0 +1,255 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Catalog from '../../components/Catalog.astro';
+import PatternCard from '../../components/PatternCard.astro';
+import { patterns, categories, inCategory } from '../../data/patterns';
+import { validatePattern } from '../../lib/geometry';
+import { absolute, site } from '../../config/site';
+export function getStaticPaths() {
+  return [
+    ...categories.map((c) => ({ params: { slug: c[0] }, props: { category: c } })),
+    ...patterns.map((p) => ({ params: { slug: p.slug }, props: { pattern: p } })),
+  ];
+}
+const { category, pattern: p } = Astro.props;
+const title = category ? category[1] : `${p!.title} — free stained glass pattern`;
+const description = category ? category[2] : p!.description;
+const report = p ? validatePattern(p) : null;
+const url = absolute(Astro.url.pathname);
+const breadcrumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
+    { '@type': 'ListItem', position: 2, name: 'Patterns', item: absolute('/patterns/') },
+    { '@type': 'ListItem', position: 3, name: category ? category[1] : p!.title, item: url },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  image={p ? `/images/${p.slug}.png` : undefined}
+  schema={
+    p
+      ? [
+          breadcrumbs,
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ImageObject',
+            name: p.title,
+            description: p.description,
+            contentUrl: absolute(`/patterns/${p.slug}.svg`),
+            creator: { '@type': 'Organization', name: site.fullName },
+            license: absolute('/license/'),
+            creditText: 'GlassPattern Studio',
+            copyrightNotice: 'GlassPattern Studio original design',
+          },
+        ]
+      : breadcrumbs
+  }
+>
+  {category ? (
+    <Catalog
+      title={category[1]}
+      description={category[2]}
+      items={patterns.filter((p) => inCategory(p, category[0]))}
+      category={category[0]}
+    />
+  ) : (
+    p && (
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb" style="padding-top:25px">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/patterns/">Patterns</a>
+          <span>/</span>
+          <a href={`/patterns/${p.category}/`}>{p.category}</a>
+          <span>/</span>
+          <span>{p.title}</span>
+        </nav>
+        <div class="detail-grid">
+          <div class="detail-art">
+            <img
+              src={`/patterns/${p.slug}.svg`}
+              alt={`${p.title} original stained glass pattern in ${p.palette.length} colors`}
+              width="600"
+              height="600"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="detail-info">
+            <span class="eyebrow">ORIGINAL DESIGN · FREE TO MAKE YOURS</span>
+            <h1>{p.title}</h1>
+            <p>{p.description}</p>
+            <dl class="spec-grid">
+              <div>
+                <dt>Piece count</dt>
+                <dd>{p.pieces.length} individual pieces</dd>
+              </div>
+              <div>
+                <dt>Difficulty</dt>
+                <dd>{p.difficulty}</dd>
+              </div>
+              <div>
+                <dt>Default dimensions</dt>
+                <dd>
+                  {p.widthMM} × {p.heightMM} mm
+                </dd>
+              </div>
+              <div>
+                <dt>Downloads included</dt>
+                <dd>PDF, SVG, PNG & project file</dd>
+              </div>
+              <div>
+                <dt>Digital screening size</dt>
+                <dd>{p.minWidthMM} mm minimum width*</dd>
+              </div>
+              <div>
+                <dt>Validation</dt>
+                <dd>{p.validation}</dd>
+              </div>
+            </dl>
+            <a class="button" href={`/editor/?pattern=${p.id}`}>
+              Make this pattern yours <span>→</span>
+            </a>
+            <p class="fine-print">
+              No account. No payment. Customize and download in your browser.
+            </p>
+            <div class="notice">
+              <b>Before you cut</b>
+              <br />
+              {p.notes}
+            </div>
+            <div class="share-buttons">
+              <button data-copy={url}>Copy link</button>
+              <a
+                href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(absolute(`/images/${p.slug}-pin.png`))}&description=${encodeURIComponent(p.title + ' — original free stained glass pattern')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Pinterest →
+              </a>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(p.title + ' ' + url)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp →
+              </a>
+              <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Facebook →
+              </a>
+              <a
+                href={`https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(p.title)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Reddit →
+              </a>
+              <button data-native-share={url} data-title={p.title}>
+                Share…
+              </button>
+              <a href={`/images/${p.slug}-pin.png`} download>
+                Share image ↓
+              </a>
+            </div>
+            <p class="status-line" role="status" id="share-status"></p>
+          </div>
+        </div>
+        <div class="prose" style="padding-top:0">
+          <h2>A few notes from the workbench</h2>
+          <h3>Print the size you intended</h3>
+          <p>
+            In the studio, set your desired size and choose US Letter, A4 or A3. The PDF adds
+            overlapping tiles when needed. Print at 100% / Actual size and measure the 25.4 mm
+            calibration square before using the pattern. Thin lines mark boundaries; foil and came
+            allowances are not calculated.
+          </p>
+          <h3>What “digitally validated” means</h3>
+          <p>
+            This version passes coordinate, polygon area, crossing, overlap, gap and boundary
+            checks. It has <strong>not been physically tested</strong>. *The minimum size is a
+            digital screening recommendation, not a verified fabrication minimum.
+          </p>
+          {report && report.warnings.length > 0 && (
+            <details>
+              <summary>{report.warnings.length} geometry cautions to review</summary>
+              <ul>
+                {report.warnings.map((w) => (
+                  <li>{w}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <p>
+            <a href={`/reports/${p.slug}.json`}>Read the machine-generated validation report</a>.
+            Mathematical checks do not establish cutting feasibility, strength or suitability for
+            installation.
+          </p>
+          <h3>Original design, clear permissions</h3>
+          <p>
+            {p.provenance} Version {p.version}, published {p.created} and updated {p.modified}.
+          </p>
+          <p>
+            {p.license} <a href="/license/">Read the full license</a>.
+          </p>
+        </div>
+        <section class="section" style="padding-top:15px">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">KEEP THE IDEAS FLOWING</span>
+              <h2>A little more inspiration.</h2>
+            </div>
+            <a class="text-link" href="/patterns/">
+              All patterns →
+            </a>
+          </div>
+          <div class="pattern-grid">
+            {patterns
+              .filter((x) => x.id !== p.id)
+              .sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category))
+              .slice(0, 3)
+              .map((x, i) => (
+                <PatternCard pattern={x} index={i} />
+              ))}
+          </div>
+        </section>
+      </div>
+    )
+  )}
+  <script>
+    const status = document.querySelector('#share-status');
+    document
+      .querySelector<HTMLButtonElement>('[data-copy]')
+      ?.addEventListener('click', async (e) => {
+        const url = (e.currentTarget as HTMLButtonElement).dataset.copy!;
+        try {
+          await navigator.clipboard.writeText(url);
+          status!.textContent = 'Pattern link copied.';
+        } catch {
+          status!.textContent = url;
+        }
+      });
+    document
+      .querySelector<HTMLButtonElement>('[data-native-share]')
+      ?.addEventListener('click', async (e) => {
+        const b = e.currentTarget as HTMLButtonElement;
+        try {
+          if (navigator.share)
+            await navigator.share({ title: b.dataset.title, url: b.dataset.nativeShare });
+          else {
+            await navigator.clipboard.writeText(b.dataset.nativeShare!);
+            status!.textContent = 'Pattern link copied.';
+          }
+        } catch {
+          status!.textContent = 'Sharing canceled or unavailable.';
+        }
+      });
+  </script>
+</Layout>

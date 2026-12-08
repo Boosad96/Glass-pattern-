@@ -1,0 +1,106 @@
+---
+import PatternCard from './PatternCard.astro';
+import { categories } from '../data/patterns';
+import type { Pattern } from '../lib/types';
+interface Props {
+  title: string;
+  description: string;
+  items: Pattern[];
+  category?: string;
+}
+const { title, description, items, category = 'all' } = Astro.props;
+---
+
+<div class="container">
+  <div class="page-heading">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/patterns/">Patterns</a>
+      {category !== 'all' && (
+        <>
+          <span>/</span>
+          <span>{category}</span>
+        </>
+      )}
+    </nav>
+    <span class="eyebrow">THE PATTERN COLLECTION</span>
+    <h1>{title}</h1>
+    <p>{description}</p>
+  </div>
+  <div class="filter-bar" aria-label="Pattern categories">
+    <a
+      href="/patterns/"
+      class:list={{ active: category === 'all' }}
+      aria-current={category === 'all' ? 'page' : undefined}
+    >
+      All designs
+    </a>
+    {categories
+      .filter((c) => c[0] !== 'free')
+      .map((c) => (
+        <a
+          href={`/patterns/${c[0]}/`}
+          class:list={{ active: category === c[0] }}
+          aria-current={category === c[0] ? 'page' : undefined}
+        >
+          {c[0][0].toUpperCase() + c[0].slice(1)}
+        </a>
+      ))}
+  </div>
+  <div class="catalog-controls">
+    <input
+      class="search-input"
+      type="search"
+      aria-label="Search patterns"
+      placeholder="Find your next project…"
+      id="pattern-search"
+    />
+    <label class="checkbox">
+      <input id="favorites-only" type="checkbox" /> My favorites
+    </label>
+    <span class="catalog-count" role="status" id="catalog-count">
+      {items.length} original designs · all free
+    </span>
+  </div>
+  <section class="catalog-section" aria-label="Pattern results">
+    <div class="pattern-grid" id="pattern-results">
+      {items.map((p, i) => (
+        <div data-search={`${p.title} ${p.category} ${p.description}`.toLowerCase()} data-id={p.id}>
+          <PatternCard pattern={p} index={i} />
+        </div>
+      ))}
+    </div>
+    <div id="no-results" class="empty-state" hidden>
+      <h2>No patterns found.</h2>
+      <p>Try a different word or turn off the favorites filter.</p>
+    </div>
+    <p class="quiet-note">
+      Digitally validated designs. Not physically tested. Always read the construction notes before
+      cutting.
+    </p>
+  </section>
+</div>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#pattern-search')!,
+    favorites = document.querySelector<HTMLInputElement>('#favorites-only')!;
+  function filter() {
+    let saved: string[] = [];
+    try {
+      saved = JSON.parse(localStorage.getItem('gp-favorites') || '[]');
+    } catch {}
+    let n = 0;
+    document.querySelectorAll<HTMLElement>('[data-search]').forEach((el) => {
+      const show =
+        el.dataset.search!.includes(input.value.toLowerCase()) &&
+        (!favorites.checked || saved.includes(el.dataset.id!));
+      el.hidden = !show;
+      if (show) n++;
+    });
+    document.querySelector('#catalog-count')!.textContent =
+      `${n} original design${n === 1 ? '' : 's'} · all free`;
+    document.querySelector<HTMLElement>('#no-results')!.hidden = n > 0;
+  }
+  input.addEventListener('input', filter);
+  favorites.addEventListener('change', filter);
+</script>

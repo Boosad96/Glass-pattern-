@@ -1,0 +1,25 @@
+# Owner guide
+## Daily use
+Open the site, choose a pattern, then Make this pattern yours. In the studio, tap a piece and use the color picker or a palette. The Size tab contains physical size, rotate/mirror and project import/export. Download contains paper size, overlap, piece numbering and monochrome templates. Save project stores one draft per pattern on that device; Export project creates a portable JSON backup.
+
+## Branding and contact
+Edit `src/config/site.ts` through your editor or GitHub's file editor. The logo component is `src/components/Logo.astro`; favicon generation is in `scripts/assets.ts`. Configure PUBLIC_SITE_URL and PUBLIC_CONTACT_EMAIL in the Pages dashboard. No real domain, support mailbox, social profile, analytics ID or publisher ID has been invented.
+
+## Add a pattern safely
+1. Add a unique original definition and useful description in `src/data/patterns.ts`. Use the types in `src/lib/types.ts`. Describe shape, color rhythm and construction constraints honestly.
+2. Run validation. Fix every error. Read acute-angle and narrow-span warnings; do not delete warnings to improve appearance.
+3. Inspect PDF and SVG at full physical size, try the editor on a small phone, and review the outline with an experienced maker.
+4. Record provenance, license, version and actual dates. Keep `physicallyTested=false` until there is real documented evidence. A successful build is not physical testing.
+5. Generate assets with `npm run build`, inspect them and commit the change. Deploy only after CI passes.
+
+## Guides and categories
+Edit `src/data/guides.ts` for useful original guidance. Do not add thin category pages just for search terms. New categories should contain appropriate original designs and their own clear introduction. Follow CONTENT_GUIDELINES.md and KEYWORD_MAP.md.
+
+## Pricing, ads and payment activation
+Proposed premium prices live centrally in cents. They are displayed as planned, not active offers. Every existing free feature remains free. Follow PAYMENT_SETUP.md and ADSENSE_SETUP.md before changing commercial behavior. Do not paste payment secrets into source files or chats.
+
+## Orders and recovery
+Only an operator with the sandbox access token can use `/sandbox-checkout/`. Save its generated recovery file before proceeding. It contains a bearer credential and must stay private. Reconcile retrieves the actual provider state; a browser success event alone never creates entitlement. There is no automatic email delivery in this release.
+
+## Periodic maintenance
+Review quota dashboards, security dependency alerts and contact/legal accuracy. Export backups before database changes. Check representative URLs in Search Console/Bing after genuine publishing changes. Use the Pages deployment history for rollbacks. Record outcomes, not assumed rankings or revenue. See MUSE_AUTOMATION.md for proposed content workflows.

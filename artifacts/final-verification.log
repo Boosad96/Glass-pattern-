@@ -1,0 +1,137 @@
+
+> glasspattern-studio@0.1.0 verify
+> npm run check && npm test && npm run validate && npm run build
+
+
+> glasspattern-studio@0.1.0 check
+> ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit -p tsconfig.server.json
+
+08:22:25 [vite] Re-optimizing dependencies because lockfile has changed
+08:22:26 [types] Generated 245ms
+08:22:26 [check] Getting diagnostics for Astro files in /workspace/glasspattern...
+Result (35 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+
+> glasspattern-studio@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/glasspattern
+
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  08:22:33
+   Duration  1.24s (tests 50%, import 27%, transform 22%, worker 1%)
+
+
+> glasspattern-studio@0.1.0 validate
+> node --import tsx scripts/validate.ts
+
+PASS golden-bloom: 0 fabrication cautions
+PASS alpine-morning: 6 fabrication cautions
+PASS painted-wings: 7 fabrication cautions
+PASS fern-and-light: 0 fabrication cautions
+PASS daisy-day: 0 fabrication cautions
+PASS blue-hour: 6 fabrication cautions
+PASS rose-window: 0 fabrication cautions
+PASS little-wren: 0 fabrication cautions
+PASS amber-leaf: 0 fabrication cautions
+PASS monarch-study: 7 fabrication cautions
+PASS winter-star: 0 fabrication cautions
+PASS petal-pink: 0 fabrication cautions
+PASS tidal-window: 0 fabrication cautions
+PASS garden-orbit: 0 fabrication cautions
+PASS sunflower-hour: 0 fabrication cautions
+PASS swallow-sky: 0 fabrication cautions
+PASS solstice: 0 fabrication cautions
+PASS copper-wings: 0 fabrication cautions
+PASS desert-ridge: 5 fabrication cautions
+PASS clover-circle: 0 fabrication cautions
+PASS festival-light: 0 fabrication cautions
+PASS dove-at-dawn: 2 fabrication cautions
+PASS prairie-grid: 0 fabrication cautions
+PASS spring-wings: 0 fabrication cautions
+
+> glasspattern-studio@0.1.0 build
+> node --import tsx scripts/assets.ts && ASTRO_TELEMETRY_DISABLED=1 astro build
+
+Generated previews, PNGs, share cards and validation reports for 24 original patterns.
+08:22:38 [types] Generated 132ms
+08:22:38 [build] output: "static"
+08:22:38 [build] mode: "static"
+08:22:38 [build] directory: /workspace/glasspattern/dist/
+08:22:38 [build] Collecting build info...
+08:22:38 [build] ✓ Completed in 203ms.
+08:22:38 [build] Building static entrypoints...
+08:22:38 [vite] ✓ built in 295ms
+08:22:39 [vite] ✓ built in 479ms
+08:22:39 [build] Rearranging server assets...
+
+ generating static routes 
+08:22:39   ├─ /404.html (+21ms) 
+08:22:39   ├─ /catalog.json (+5ms) 
+08:22:39   ├─ /editor/index.html (+7ms) 
+08:22:39   ├─ /guides/choosing-your-first-pattern/index.html (+4ms) 
+08:22:39   ├─ /guides/print-actual-size/index.html (+3ms) 
+08:22:39   ├─ /guides/choosing-a-palette/index.html (+2ms) 
+08:22:39   ├─ /guides/reading-a-pattern/index.html (+2ms) 
+08:22:39   ├─ /guides/resizing-patterns/index.html (+2ms) 
+08:22:39   ├─ /guides/numbering-and-materials/index.html (+3ms) 
+08:22:39   ├─ /guides/geometric-patterns/index.html (+3ms) 
+08:22:39   ├─ /guides/tiled-printing/index.html (+2ms) 
+08:22:39   ├─ /guides/index.html (+7ms) 
+08:22:39   ├─ /patterns/free/index.html (+23ms) 
+08:22:39   ├─ /patterns/beginner/index.html (+3ms) 
+08:22:39   ├─ /patterns/geometric/index.html (+2ms) 
+08:22:39   ├─ /patterns/flowers/index.html (+2ms) 
+08:22:39   ├─ /patterns/butterflies/index.html (+2ms) 
+08:22:39   ├─ /patterns/birds/index.html (+2ms) 
+08:22:39   ├─ /patterns/botanical/index.html (+2ms) 
+08:22:39   ├─ /patterns/seasonal/index.html (+2ms) 
+08:22:39   ├─ /patterns/golden-bloom/index.html (+14ms) 
+08:22:39   ├─ /patterns/alpine-morning/index.html (+4ms) 
+08:22:39   ├─ /patterns/painted-wings/index.html (+4ms) 
+08:22:39   ├─ /patterns/fern-and-light/index.html (+5ms) 
+08:22:39   ├─ /patterns/daisy-day/index.html (+32ms) 
+08:22:39   ├─ /patterns/blue-hour/index.html (+62ms) 
+08:22:39   ├─ /patterns/rose-window/index.html (+7ms) 
+08:22:39   ├─ /patterns/little-wren/index.html (+4ms) 
+08:22:39   ├─ /patterns/amber-leaf/index.html (+4ms) 
+08:22:39   ├─ /patterns/monarch-study/index.html (+7ms) 
+08:22:39   ├─ /patterns/winter-star/index.html (+4ms) 
+08:22:39   ├─ /patterns/petal-pink/index.html (+2ms) 
+08:22:39   ├─ /patterns/tidal-window/index.html (+2ms) 
+08:22:39   ├─ /patterns/garden-orbit/index.html (+4ms) 
+08:22:39   ├─ /patterns/sunflower-hour/index.html (+6ms) 
+08:22:39   ├─ /patterns/swallow-sky/index.html (+2ms) 
+08:22:39   ├─ /patterns/solstice/index.html (+3ms) 
+08:22:39   ├─ /patterns/copper-wings/index.html (+2ms) 
+08:22:39   ├─ /patterns/desert-ridge/index.html (+2ms) 
+08:22:39   ├─ /patterns/clover-circle/index.html (+2ms) 
+08:22:39   ├─ /patterns/festival-light/index.html (+12ms) 
+08:22:39   ├─ /patterns/dove-at-dawn/index.html (+5ms) 
+08:22:39   ├─ /patterns/prairie-grid/index.html (+2ms) 
+08:22:39   ├─ /patterns/spring-wings/index.html (+7ms) 
+08:22:39   ├─ /patterns/index.html (+2ms) 
+08:22:39   ├─ /pricing/index.html (+2ms) 
+08:22:39   ├─ /robots.txt (+2ms) 
+08:22:39   ├─ /sandbox-checkout/index.html (+2ms) 
+08:22:39   ├─ /sitemap.xml (+2ms) 
+08:22:39   ├─ /tools/index.html (+2ms) 
+08:22:39   ├─ /about/index.html (+2ms) 
+08:22:39   ├─ /contact/index.html (+1ms) 
+08:22:39   ├─ /privacy-policy/index.html (+1ms) 
+08:22:39   ├─ /terms/index.html (+1ms) 
+08:22:39   ├─ /refund-policy/index.html (+2ms) 
+08:22:39   ├─ /license/index.html (+1ms) 
+08:22:39   ├─ /help/index.html (+1ms) 
+08:22:39   ├─ /index.html (+4ms) 
+08:22:39 ✓ Completed in 372ms.
+
+08:22:39 [build] ✓ Completed in 1.35s.
+08:22:39 [build] 55 page(s) built in 1.56s
+08:22:39 [build] Complete!

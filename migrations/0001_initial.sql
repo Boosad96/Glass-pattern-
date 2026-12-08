@@ -1,0 +1,14 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS premium_patterns (id TEXT PRIMARY KEY, definition TEXT NOT NULL CHECK(json_valid(definition)), version INTEGER NOT NULL, reviewed_at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, title TEXT NOT NULL, amount INTEGER NOT NULL CHECK(amount > 0), currency TEXT NOT NULL CHECK(length(currency)=3), pattern_id TEXT NOT NULL REFERENCES premium_patterns(id), active INTEGER NOT NULL DEFAULT 0 CHECK(active IN (0,1)));
+CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, request_key TEXT NOT NULL UNIQUE, product_id TEXT NOT NULL REFERENCES products(id), amount INTEGER NOT NULL, currency TEXT NOT NULL, provider_order_id TEXT UNIQUE, payment_id TEXT UNIQUE, status TEXT NOT NULL CHECK(status IN ('creating','pending','captured','failed','refunded')), recovery_hash TEXT NOT NULL UNIQUE, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS order_items (order_id TEXT NOT NULL REFERENCES orders(id), product_id TEXT NOT NULL REFERENCES products(id), amount INTEGER NOT NULL, PRIMARY KEY(order_id,product_id));
+CREATE TABLE IF NOT EXISTS payment_events (id TEXT PRIMARY KEY, order_id TEXT REFERENCES orders(id), event_type TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS entitlements (id TEXT PRIMARY KEY, order_id TEXT NOT NULL UNIQUE REFERENCES orders(id), pattern_id TEXT NOT NULL REFERENCES premium_patterns(id), revoked INTEGER NOT NULL DEFAULT 0 CHECK(revoked IN (0,1)), created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS recovery_tokens (hash TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id), expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS refunds (id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id), amount INTEGER NOT NULL, status TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status,updated_at);
+CREATE INDEX IF NOT EXISTS idx_events_order ON payment_events(order_id);
+CREATE INDEX IF NOT EXISTS idx_tokens_expiry ON recovery_tokens(expires_at);
+CREATE INDEX IF NOT EXISTS idx_entitlement_pattern ON entitlements(pattern_id);
+CREATE TABLE IF NOT EXISTS api_limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires_at INTEGER NOT NULL);

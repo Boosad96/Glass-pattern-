@@ -1,0 +1,9 @@
+{
+  "id": "sunflower-hour",
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "area": 7831.571513015396,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

@@ -1,0 +1,30 @@
+import type { APIRoute } from 'astro';
+import { site, absolute } from '../config/site';
+import { patterns, categories } from '../data/patterns';
+import { guides } from '../data/guides';
+import { info } from '../data/info';
+export const GET: APIRoute = () => {
+  const paths = [
+    '/',
+    '/patterns/',
+    '/guides/',
+    '/tools/',
+    '/pricing/',
+    ...info.map((p) => `/${p.slug}/`),
+    ...categories.map((c) => `/patterns/${c[0]}/`),
+    ...patterns.map((p) => `/patterns/${p.slug}/`),
+    ...guides.map((g) => `/guides/${g.slug}/`),
+  ];
+  return new Response(
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${(site.indexing
+      ? paths
+      : []
+    )
+      .map((path) => {
+        const p = patterns.find((p) => path === `/patterns/${p.slug}/`);
+        return `<url><loc>${absolute(path)}</loc><lastmod>${site.updated}</lastmod>${p ? `<image:image><image:loc>${absolute(`/patterns/${p.slug}.svg`)}</image:loc><image:title>${p.title.replace(/&/g, '&amp;')}</image:title></image:image>` : ''}</url>`;
+      })
+      .join('')}</urlset>`,
+    { headers: { 'Content-Type': 'application/xml' } },
+  );
+};

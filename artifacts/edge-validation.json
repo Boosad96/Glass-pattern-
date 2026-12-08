@@ -1,0 +1,11 @@
+{
+  "runtime": "Wrangler/workerd local Pages",
+  "disabledPayments": 503,
+  "privateCache": true,
+  "headers": true,
+  "missingPage": 404,
+  "pdfWorkerUnderCSP": true,
+  "sandboxDisabled": true,
+  "providerScriptsNotLoaded": true,
+  "errors": []
+}

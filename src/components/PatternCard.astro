@@ -1,0 +1,76 @@
+---
+import type { Pattern } from '../lib/types';
+interface Props {
+  pattern: Pattern;
+  index?: number;
+}
+const { pattern: p, index = 0 } = Astro.props;
+---
+
+<article class="pattern-card">
+  <a
+    class:list={['pattern-art', `tone-${index % 4}`]}
+    href={`/patterns/${p.slug}/`}
+    aria-label={`View ${p.title} free pattern`}
+  >
+    <span class="pill">Free pattern</span>
+    <img
+      src={`/patterns/${p.slug}.svg`}
+      alt={`${p.title}: original ${p.category} stained glass design`}
+      width="400"
+      height="400"
+      loading="lazy"
+    />
+    <span class="art-open" aria-hidden="true">
+      →
+    </span>
+  </a>
+  <div class="card-info">
+    <div>
+      <span class="eyebrow">{p.category}</span>
+      <h3>
+        <a href={`/patterns/${p.slug}/`}>{p.title}</a>
+      </h3>
+      <p>
+        {p.pieces.length} pieces <span>·</span> {p.difficulty}
+      </p>
+    </div>
+    <button
+      class="favorite"
+      data-favorite={p.id}
+      aria-label={`Save ${p.title} to favorites`}
+      aria-pressed="false"
+    >
+      ♡
+    </button>
+  </div>
+</article>
+<script>
+  function sync() {
+    let ids: string[] = [];
+    try {
+      ids = JSON.parse(localStorage.getItem('gp-favorites') || '[]');
+    } catch {}
+    document.querySelectorAll<HTMLButtonElement>('[data-favorite]').forEach((b) => {
+      const saved = ids.includes(b.dataset.favorite!);
+      b.setAttribute('aria-pressed', String(saved));
+      b.textContent = saved ? '♥' : '♡';
+    });
+  }
+  sync();
+  document.querySelectorAll<HTMLButtonElement>('[data-favorite]').forEach((b) =>
+    b.addEventListener('click', () => {
+      try {
+        const ids: string[] = JSON.parse(localStorage.getItem('gp-favorites') || '[]'),
+          id = b.dataset.favorite!;
+        localStorage.setItem(
+          'gp-favorites',
+          JSON.stringify(ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]),
+        );
+        sync();
+      } catch {
+        b.title = 'Storage is unavailable in this browser';
+      }
+    }),
+  );
+</script>

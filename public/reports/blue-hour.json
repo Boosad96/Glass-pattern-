@@ -1,0 +1,16 @@
+{
+  "id": "blue-hour",
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "peak0: acute angle 17.7°",
+    "peak0: acute angle 21.8°",
+    "base0: acute angle 21.8°",
+    "peak2: acute angle 19.6°",
+    "peak2: acute angle 15.9°",
+    "base2: acute angle 15.9°"
+  ],
+  "area": 10000,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

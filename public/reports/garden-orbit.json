@@ -1,0 +1,9 @@
+{
+  "id": "garden-orbit",
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "area": 7821.723276603841,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

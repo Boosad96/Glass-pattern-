@@ -1,0 +1,17 @@
+{
+  "id": "monarch-study",
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "left4: acute angle 22.9°",
+    "left4: acute angle 5.2°",
+    "left10: acute angle 17.2°",
+    "right2: acute angle 5.2°",
+    "right2: acute angle 22.9°",
+    "right5: acute angle 17.2°",
+    "body: acute angle 19.6°"
+  ],
+  "area": 6992.114943320966,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

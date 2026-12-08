@@ -1,0 +1,16 @@
+{
+  "id": "alpine-morning",
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "peak0: acute angle 15.2°",
+    "peak0: acute angle 20.5°",
+    "base0: acute angle 20.5°",
+    "peak2: acute angle 23.9°",
+    "peak2: acute angle 17.1°",
+    "base2: acute angle 17.1°"
+  ],
+  "area": 10000,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

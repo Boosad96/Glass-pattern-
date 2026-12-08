@@ -1,0 +1,9 @@
+{
+  "id": "solstice",
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "area": 7764.57129348596,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

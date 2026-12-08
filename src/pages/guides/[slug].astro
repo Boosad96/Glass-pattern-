@@ -1,0 +1,101 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { guides } from '../../data/guides';
+import { site, absolute } from '../../config/site';
+export function getStaticPaths() {
+  return guides.map((g) => ({ params: { slug: g.slug }, props: { guide: g } }));
+}
+const { guide: g } = Astro.props;
+---
+
+<Layout
+  title={g.subtitle}
+  description={g.description}
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: g.subtitle,
+    description: g.description,
+    datePublished: site.updated,
+    dateModified: site.updated,
+    author: { '@type': 'Organization', name: site.fullName, url: absolute('/about/') },
+    image: absolute(`/patterns/${g.image}.svg`),
+    mainEntityOfPage: absolute(`/guides/${g.slug}/`),
+  }}
+>
+  <div class="container">
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/guides/">Guides</a>
+        <span>/</span>
+        <span>{g.subtitle}</span>
+      </nav>
+      <span class="eyebrow">THE CRAFT JOURNAL · {g.minutes} MINUTE READ</span>
+      <h1>{g.title}</h1>
+      <p class="lead">{g.description}</p>
+      <p class="fine-print">
+        By GlassPattern Studio · Updated December 8, 2026 · Digital design guidance
+      </p>
+      <img
+        src={`/patterns/${g.image}.svg`}
+        alt={`Original ${g.image.replaceAll('-', ' ')} design illustrating this guide`}
+        width="350"
+        height="350"
+      />
+      {g.sections.map(([title, body]) => (
+        <section>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </section>
+      ))}
+      <aside class="notice">
+        <b>A note on workshop safety</b>
+        <p>
+          Glass edges and fragments are sharp. Some solder and came contain lead. Use suitable eye
+          protection, safe handling, ventilation and hygiene; keep food away from the workbench and
+          wash hands after handling materials. Follow product safety data sheets and seek hands-on
+          instruction. These digital guides do not replace workshop training.
+        </p>
+      </aside>
+      <h2>Useful references</h2>
+      <ul>
+        <li>
+          <a
+            href="https://www.cdc.gov/niosh/lead/prevention/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            CDC / NIOSH: preventing lead exposure
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://helpx.adobe.com/acrobat/desktop/print-documents/set-up-and-print-pdfs/adjust-page-size-for-printing.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Adobe Acrobat: page size and printing
+          </a>
+        </li>
+        <li>
+          <a href="/help/">GlassPattern printing and project help</a>
+        </li>
+      </ul>
+      <a class="button" href={`/editor/?pattern=${g.image}`}>
+        Try it in the studio →
+      </a>
+      <hr />
+      <h2>Keep exploring</h2>
+      {guides
+        .filter((x) => x.slug !== g.slug)
+        .slice(0, 3)
+        .map((x) => (
+          <p>
+            <a href={`/guides/${x.slug}/`}>{x.subtitle} →</a>
+          </p>
+        ))}
+    </article>
+  </div>
+</Layout>

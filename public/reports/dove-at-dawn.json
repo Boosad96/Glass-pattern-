@@ -1,0 +1,12 @@
+{
+  "id": "dove-at-dawn",
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "p14: acute angle 24.8°",
+    "p14: acute angle 20.2°"
+  ],
+  "area": 7821.7232792540235,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

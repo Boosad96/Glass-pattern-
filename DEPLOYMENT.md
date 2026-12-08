@@ -1,0 +1,31 @@
+# Deployment and free-tier operation
+## Free static release
+1. Create an owner-controlled GitHub repository and push this source. Connect it in Cloudflare Pages; choose no framework preset if necessary, build `npm ci && npm run build`, output `dist`, Node 24+.
+2. Set `PUBLIC_SITE_URL` to the exact assigned `https://YOUR-PROJECT.pages.dev` origin. This changes canonicals, schema, sharing and sitemap URLs at build time. Set `PUBLIC_CONTACT_EMAIL` to a verified public support mailbox and review public legal pages.
+3. Leave `PUBLIC_INDEXING_ENABLED=false` for previews. Set it to `true` only for the reviewed production branch. Leave all payment/ad/analytics flags disabled for the free launch.
+4. Deploy after `npm run verify`, browser and link checks pass. Inspect real production HTML, status codes and `_headers`. The `_routes.json` invokes functions only for `/api/*`; ordinary page views and editing do not access D1.
+5. Configure Pages preview deployments to remain noindex. Check both the HTML robot directive and any Cloudflare `X-Robots-Tag`. Staging sitemap is intentionally empty. Never block CSS/JS/images to implement noindex.
+
+## Cloudflare Functions
+`functions/api/[[path]].ts` routes payment APIs. Missing credentials or `PAYMENTS_MODE=disabled` returns 503 and does not affect the free product. The static Astro preview does not run Pages Functions; use Wrangler for API integration.
+```sh
+npx wrangler pages functions build functions --outdir /tmp/glasspattern-functions
+npx wrangler pages dev dist --port 3000
+```
+To test D1, create the free database, uncomment and fill `[[d1_databases]]` in wrangler.toml, and run `npx wrangler d1 migrations apply glasspattern-orders --local`. Apply remotely only to the intended owner database. Keep actual provider keys in Cloudflare secrets or ignored `.dev.vars`. See PAYMENT_SETUP.md. Production live mode is rejected by code.
+
+## Verified documentation (December 8, 2026)
+Official Markdown snapshots are in `references/`. Relevant free limits:
+- Workers: 100,000 requests/day; 10 ms CPU per request.
+- D1: 5 million rows read/day, 100,000 rows written/day, 5 GB total storage; 10 databases, 500 MB per database; 7-day Time Travel recovery on Free.
+- Pages: 500 builds/month on Free, and 20,000 files per site. Static assets do not consume database reads.
+These are limits, not capacity guarantees. Recheck official docs before launch: https://developers.cloudflare.com/workers/platform/limits/ ; https://developers.cloudflare.com/d1/platform/pricing/ ; https://developers.cloudflare.com/d1/platform/limits/ ; https://developers.cloudflare.com/pages/platform/limits/ . Do not opt into paid services automatically.
+
+## Quotas, recovery and backups
+Monitor D1 storage, rows read/written, Worker CPU/errors and Pages build counts in the Cloudflare dashboard. Pause checkout before projected exhaustion. Failed provider or DB work returns a recoverable error; payment webhook retries and the authorized reconciliation endpoint can settle pending orders. A provider order created just before a failed DB update needs operator matching by receipt; do not create a replacement paid charge automatically. Export D1 backups before migrations and retain encrypted exports under an owner-defined policy. Use Time Travel within its retention window; rehearse recovery in a separate test database. Never publish backups.
+
+## Custom domain migration
+Add the domain through Cloudflare Pages, follow the DNS instructions and verify HTTPS. Change PUBLIC_SITE_URL and SITE_URL together, rebuild and test callbacks. Add 301 redirects from the old public host to the equivalent new path using Cloudflare redirect rules; avoid a self-redirect on the new host. Update Search Console/Bing properties, sitemap submission, social links and webhook endpoint. Preserve slugs or map old paths individually. Do not redirect every missing page to the homepage.
+
+## Rollback
+Use the Pages dashboard to restore the last known good deployment. Keep database migrations backward compatible; a static rollback does not roll back D1 automatically. Disable payments first if schema compatibility is uncertain. Do not revert payment history to make the UI look successful.

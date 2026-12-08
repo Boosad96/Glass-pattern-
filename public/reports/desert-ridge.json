@@ -1,0 +1,15 @@
+{
+  "id": "desert-ridge",
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "peak0: acute angle 13.2°",
+    "peak0: acute angle 19.3°",
+    "base0: acute angle 19.3°",
+    "peak2: acute angle 18.4°",
+    "base2: acute angle 18.4°"
+  ],
+  "area": 10000,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

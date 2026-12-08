@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { guides } from '../../data/guides';
+---
+
+<Layout
+  title="Stained glass guides & printing help"
+  description="Practical guides to choosing patterns, planning glass colors, resizing templates and printing at actual size."
+>
+  <div class="container">
+    <div class="page-heading">
+      <span class="eyebrow">NOTES FROM THE WORKBENCH</span>
+      <h1>A little guidance goes a long way.</h1>
+      <p>
+        Thoughtful starting points for your next project. No shortcuts, just useful things to know.
+      </p>
+    </div>
+    <div class="guide-grid section" style="padding-top:0">
+      {guides.map((g, i) => (
+        <a href={`/guides/${g.slug}/`} class="guide-card">
+          <div class:list={['guide-illustration', `tone-${i % 4}`]}>
+            <img
+              src={`/patterns/${g.image}.svg`}
+              alt={g.subtitle}
+              width="185"
+              height="185"
+              loading="lazy"
+            />
+          </div>
+          <span class="eyebrow">{g.minutes} MINUTE READ</span>
+          <h2 style="font-size:28px;margin-top:12px">{g.title}</h2>
+          <p>{g.description}</p>
+          <span class="text-link">Read the guide →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>

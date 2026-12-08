@@ -1,0 +1,218 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Operator payment sandbox" noindex>
+  <div class="container">
+    <article class="prose">
+      <span class="eyebrow">PRIVATE OPERATOR TOOL · TEST MODE ONLY</span>
+      <h1>Verify the whole journey.</h1>
+      <p>
+        This page accepts only configured Razorpay test keys. Production sales are disabled. No
+        payment provider script loads until you start an authorized test checkout.
+      </p>
+      <label for="access">Sandbox access token</label>
+      <input class="search-input" id="access" type="password" autocomplete="off" />
+      <p>
+        <button class="button" id="load-products">
+          Load test products
+        </button>
+      </p>
+      <label for="product">Private test product</label>
+      <select class="search-input" id="product" disabled>
+        <option>Connect to load products</option>
+      </select>
+      <p>
+        <button class="button" id="start-checkout" disabled>
+          Start Razorpay test checkout
+        </button>
+      </p>
+      <p class="notice">
+        Keep a recovery file before opening checkout. It contains a secret token that grants access
+        to the test order. Do not share it or put it in a URL.
+      </p>
+      <div class="inline-tools">
+        <button class="button secondary" id="save-recovery" disabled>
+          Save recovery file
+        </button>
+        <label class="button secondary" for="load-recovery">
+          Load recovery file
+        </label>
+        <input id="load-recovery" type="file" accept=".json" hidden />
+      </div>
+      <p>
+        <button class="button secondary" id="reconcile" disabled>
+          Reconcile payment status
+        </button>{' '}
+        <button class="button secondary" id="download-purchase" disabled>
+          Download entitled definition
+        </button>
+      </p>
+      <p role="status" id="sandbox-status">
+        Payments are disabled unless an operator configures the server.
+      </p>
+      <p>
+        <a href="/patterns/free/">Return to the free collection →</a>
+      </p>
+    </article>
+  </div>
+  <script>
+    import { fileDownload } from '../lib/project';
+    type Recovery = { orderId: string; token: string; requestKey: string };
+    let recovery: Recovery | null = null;
+    const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const message = (text: string) => {
+      get('sandbox-status').textContent = text;
+    };
+    async function api(
+      path: string,
+      method = 'GET',
+      data?: unknown,
+      extra: Record<string, string> = {},
+    ) {
+      const response = await fetch(path, {
+        method,
+        headers: {
+          Authorization: `Bearer ${get<HTMLInputElement>('access').value}`,
+          'Content-Type': 'application/json',
+          ...(recovery ? { 'x-recovery-token': recovery.token } : {}),
+          ...extra,
+        },
+        body: data === undefined ? undefined : JSON.stringify(data),
+      });
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error || 'Request failed');
+      return result;
+    }
+    const action = (id: string, fn: () => Promise<void>) =>
+      get(id).addEventListener('click', async () => {
+        const button = get<HTMLButtonElement>(id);
+        button.disabled = true;
+        try {
+          await fn();
+        } catch (e) {
+          message(e instanceof Error ? e.message : 'Action failed');
+        } finally {
+          button.disabled = false;
+        }
+      });
+    action('load-products', async () => {
+      const { products } = await api('/api/products');
+      const select = get<HTMLSelectElement>('product');
+      select.replaceChildren();
+      for (const p of products) {
+        const option = document.createElement('option');
+        option.value = p.id;
+        option.textContent = `${p.title} · ${(p.amount / 100).toFixed(2)} ${p.currency} (test)`;
+        select.append(option);
+      }
+      select.disabled = !products.length;
+      get<HTMLButtonElement>('start-checkout').disabled = !products.length;
+      message(
+        products.length
+          ? 'Test catalog loaded. No real money is charged.'
+          : 'No reviewed private test products are configured.',
+      );
+    });
+    function activateRecovery() {
+      for (const id of ['save-recovery', 'reconcile']) get<HTMLButtonElement>(id).disabled = false;
+    }
+    action('start-checkout', async () => {
+      const bytes = crypto.getRandomValues(new Uint8Array(32));
+      const token = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join(''),
+        requestKey = crypto.randomUUID();
+      recovery = { orderId: '', token, requestKey };
+      const order = await api('/api/orders', 'POST', {
+        productId: get<HTMLSelectElement>('product').value,
+        requestKey,
+        recoveryToken: token,
+      });
+      recovery.orderId = order.orderId;
+      activateRecovery();
+      fileDownload(
+        new Blob([JSON.stringify(recovery)], { type: 'application/json' }),
+        'glasspattern-test-recovery.json',
+      );
+      message('Recovery file generated. Opening Razorpay TEST checkout…');
+      if (!(window as any).Razorpay)
+        await new Promise<void>((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+          script.onload = () => resolve();
+          script.onerror = () =>
+            reject(Error('Razorpay checkout could not load. Keep your recovery file.'));
+          document.head.append(script);
+        });
+      const checkout = new (window as any).Razorpay({
+        key: order.keyId,
+        order_id: order.providerOrderId,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'GlassPattern test sandbox',
+        description: 'TEST MODE — no real sale',
+        handler: async (response: any) => {
+          try {
+            await api(`/api/orders/${recovery!.orderId}/verify`, 'POST', {
+              paymentId: response.razorpay_payment_id,
+              signature: response.razorpay_signature,
+            });
+            await refresh();
+          } catch (e) {
+            message((e as Error).message + ' Use Reconcile payment status to retry.');
+          }
+        },
+        modal: {
+          ondismiss: () =>
+            message('Checkout closed. Keep the recovery file if payment is pending.'),
+        },
+      });
+      checkout.on('payment.failed', () =>
+        message('Test payment failed. No download was granted. Reconcile to confirm status.'),
+      );
+      checkout.open();
+    });
+    async function refresh() {
+      if (!recovery?.orderId) throw Error('Load a recovery file first.');
+      const result = await api(`/api/orders/${recovery.orderId}/reconcile`, 'POST', {});
+      message('Server-confirmed order status: ' + result.status);
+      get<HTMLButtonElement>('download-purchase').disabled = result.status !== 'captured';
+    }
+    action('reconcile', refresh);
+    action('save-recovery', async () => {
+      if (recovery)
+        fileDownload(
+          new Blob([JSON.stringify(recovery)], { type: 'application/json' }),
+          'glasspattern-test-recovery.json',
+        );
+    });
+    get<HTMLInputElement>('load-recovery').addEventListener('change', async (e) => {
+      try {
+        const file = (e.target as HTMLInputElement).files?.[0];
+        if (!file || file.size > 2048) throw Error('Invalid recovery file');
+        const data = JSON.parse(await file.text());
+        if (
+          !/^[a-f0-9-]{36}$/.test(data.orderId) ||
+          !/^[a-f0-9]{64}$/.test(data.token) ||
+          !/^[a-f0-9-]{36}$/.test(data.requestKey)
+        )
+          throw Error('Invalid recovery file');
+        recovery = data;
+        activateRecovery();
+        message('Recovery file loaded. Enter the operator access token, then reconcile.');
+      } catch {
+        message('Invalid recovery file.');
+      }
+    });
+    action('download-purchase', async () => {
+      const result = await api(`/api/orders/${recovery!.orderId}/download-token`, 'POST', {});
+      const definition = await api('/api/download', 'GET', undefined, {
+        'x-download-token': result.token,
+      });
+      fileDownload(
+        new Blob([JSON.stringify(definition)], { type: 'application/json' }),
+        'purchased-pattern.json',
+      );
+      message('Entitled definition downloaded. The access token expires in ten minutes.');
+    });
+  </script>
+</Layout>

@@ -1,0 +1,80 @@
+
+> glasspattern-studio@0.1.0 build
+> node --import tsx scripts/assets.ts && ASTRO_TELEMETRY_DISABLED=1 astro build
+
+Generated previews, PNGs, share cards and validation reports for 24 original patterns.
+08:19:44 [types] Generated 60ms
+08:19:44 [build] output: "static"
+08:19:44 [build] mode: "static"
+08:19:44 [build] directory: /workspace/glasspattern/.production/
+08:19:44 [build] Collecting build info...
+08:19:44 [build] ✓ Completed in 121ms.
+08:19:44 [build] Building static entrypoints...
+08:19:44 [vite] ✓ built in 330ms
+08:19:45 [vite] ✓ built in 457ms
+08:19:45 [build] Rearranging server assets...
+
+ generating static routes 
+08:19:45   ├─ /404.html (+18ms) 
+08:19:45   ├─ /catalog.json (+3ms) 
+08:19:45   ├─ /editor/index.html (+7ms) 
+08:19:45   ├─ /guides/choosing-your-first-pattern/index.html (+3ms) 
+08:19:45   ├─ /guides/print-actual-size/index.html (+2ms) 
+08:19:45   ├─ /guides/choosing-a-palette/index.html (+2ms) 
+08:19:45   ├─ /guides/reading-a-pattern/index.html (+2ms) 
+08:19:45   ├─ /guides/resizing-patterns/index.html (+2ms) 
+08:19:45   ├─ /guides/numbering-and-materials/index.html (+2ms) 
+08:19:45   ├─ /guides/geometric-patterns/index.html (+2ms) 
+08:19:45   ├─ /guides/tiled-printing/index.html (+1ms) 
+08:19:45   ├─ /guides/index.html (+6ms) 
+08:19:45   ├─ /patterns/free/index.html (+6ms) 
+08:19:45   ├─ /patterns/beginner/index.html (+2ms) 
+08:19:45   ├─ /patterns/geometric/index.html (+2ms) 
+08:19:45   ├─ /patterns/flowers/index.html (+1ms) 
+08:19:45   ├─ /patterns/butterflies/index.html (+2ms) 
+08:19:45   ├─ /patterns/birds/index.html (+2ms) 
+08:19:45   ├─ /patterns/botanical/index.html (+2ms) 
+08:19:45   ├─ /patterns/seasonal/index.html (+1ms) 
+08:19:45   ├─ /patterns/golden-bloom/index.html (+15ms) 
+08:19:45   ├─ /patterns/alpine-morning/index.html (+3ms) 
+08:19:45   ├─ /patterns/painted-wings/index.html (+4ms) 
+08:19:45   ├─ /patterns/fern-and-light/index.html (+3ms) 
+08:19:45   ├─ /patterns/daisy-day/index.html (+4ms) 
+08:19:45   ├─ /patterns/blue-hour/index.html (+3ms) 
+08:19:45   ├─ /patterns/rose-window/index.html (+37ms) 
+08:19:45   ├─ /patterns/little-wren/index.html (+4ms) 
+08:19:45   ├─ /patterns/amber-leaf/index.html (+4ms) 
+08:19:45   ├─ /patterns/monarch-study/index.html (+19ms) 
+08:19:45   ├─ /patterns/winter-star/index.html (+3ms) 
+08:19:45   ├─ /patterns/petal-pink/index.html (+2ms) 
+08:19:45   ├─ /patterns/tidal-window/index.html (+2ms) 
+08:19:45   ├─ /patterns/garden-orbit/index.html (+3ms) 
+08:19:45   ├─ /patterns/sunflower-hour/index.html (+5ms) 
+08:19:45   ├─ /patterns/swallow-sky/index.html (+2ms) 
+08:19:45   ├─ /patterns/solstice/index.html (+2ms) 
+08:19:45   ├─ /patterns/copper-wings/index.html (+3ms) 
+08:19:45   ├─ /patterns/desert-ridge/index.html (+2ms) 
+08:19:45   ├─ /patterns/clover-circle/index.html (+2ms) 
+08:19:45   ├─ /patterns/festival-light/index.html (+2ms) 
+08:19:45   ├─ /patterns/dove-at-dawn/index.html (+6ms) 
+08:19:45   ├─ /patterns/prairie-grid/index.html (+2ms) 
+08:19:45   ├─ /patterns/spring-wings/index.html (+7ms) 
+08:19:45   ├─ /patterns/index.html (+3ms) 
+08:19:45   ├─ /pricing/index.html (+2ms) 
+08:19:45   ├─ /robots.txt (+2ms) 
+08:19:45   ├─ /sandbox-checkout/index.html (+2ms) 
+08:19:45   ├─ /sitemap.xml (+2ms) 
+08:19:45   ├─ /tools/index.html (+1ms) 
+08:19:45   ├─ /about/index.html (+1ms) 
+08:19:45   ├─ /contact/index.html (+2ms) 
+08:19:45   ├─ /privacy-policy/index.html (+2ms) 
+08:19:45   ├─ /terms/index.html (+3ms) 
+08:19:45   ├─ /refund-policy/index.html (+1ms) 
+08:19:45   ├─ /license/index.html (+2ms) 
+08:19:45   ├─ /help/index.html (+1ms) 
+08:19:45   ├─ /index.html (+4ms) 
+08:19:45 ✓ Completed in 281ms.
+
+08:19:45 [build] ✓ Completed in 1.18s.
+08:19:45 [build] 55 page(s) built in 1.31s
+08:19:45 [build] Complete!

@@ -1,0 +1,206 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { readFile } from 'node:fs/promises';
+import { PDFDocument } from 'pdf-lib';
+test('home, responsive layouts, real screenshots and accessibility', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: width === 1440 ? 1000 : 800 });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Beautiful glass');
+    await expect(page.locator('img').first()).toBeVisible();
+    await page
+      .locator('img[loading=lazy]')
+      .evaluateAll((images) => images.forEach((img) => img.setAttribute('loading', 'eager')));
+    await page.evaluate(() =>
+      Promise.all(Array.from(document.images).map((i) => i.decode().catch(() => {}))),
+    );
+    await page.screenshot({ path: `artifacts/home-${width}.png`, fullPage: true });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  }
+  const axe = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(axe.violations.map((x) => ({ id: x.id, nodes: x.nodes.map((n) => n.target) }))).toEqual(
+    [],
+  );
+  expect(errors).toEqual([]);
+  await page.getByRole('button', { name: 'Preview coastal palette' }).click();
+  await expect(page.locator('#hero-pattern')).toHaveAttribute(
+    'src',
+    '/images/golden-bloom-coastal.svg',
+  );
+});
+test('discovery, favorites and detail sharing', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/patterns/');
+  await page.getByRole('searchbox', { name: 'Search patterns' }).fill('daisy');
+  await expect(page.locator('#pattern-results>div:visible')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Save Daisy day to favorites' }).click();
+  await page.getByRole('searchbox').fill('');
+  await page.getByLabel('My favorites').check();
+  await expect(page.locator('#pattern-results>div:visible')).toHaveCount(1);
+  await page.getByRole('link', { name: 'View Daisy day free pattern', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Daisy day');
+  await page.getByRole('button', { name: 'Copy link', exact: true }).click();
+  await expect(page.locator('#share-status')).toContainText('copied');
+  await page.getByRole('link', { name: 'Make this pattern yours' }).click();
+  await expect(page.locator('#pattern-select')).toHaveValue('daisy-day');
+});
+test('mobile editor color, undo, redo, palettes, resizing, project save/import and real exports', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/editor/?pattern=golden-bloom');
+  await expect(page.locator('.editable-pattern polygon')).toHaveCount(16);
+  const color = page.locator('input[type=color]');
+  const original = await color.inputValue();
+  await color.fill('#aa3311');
+  await expect(page.locator('.editable-pattern polygon').first()).toHaveAttribute(
+    'fill',
+    '#aa3311',
+  );
+  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(color).toHaveValue(original);
+  await page.getByRole('button', { name: 'Redo', exact: true }).click();
+  await expect(color).toHaveValue('#aa3311');
+  await page.getByRole('button', { name: 'Coastal calm', exact: true }).click();
+  await page.getByRole('button', { name: 'Toggle piece numbers' }).click();
+  await expect(page.locator('.editable-pattern text')).toHaveCount(16);
+  await page.getByRole('tab', { name: 'Size', exact: true }).click();
+  await page.getByLabel('UNITS', { exact: true }).selectOption('mm');
+  await page.getByLabel('PATTERN WIDTH', { exact: true }).fill('300');
+  await page.getByRole('button', { name: 'Rotate 90°' }).click();
+  await page.getByRole('button', { name: 'Mirror', exact: true }).click();
+  const projectDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export project', exact: true }).click();
+  const projectFile = await projectDownload;
+  const data = JSON.parse(await readFile((await projectFile.path())!, 'utf8'));
+  expect(data.widthMM).toBe(300);
+  expect(data.rotation).toBe(90);
+  expect(data.mirror).toBe(true);
+  await page.getByRole('button', { name: 'Reset', exact: true }).click();
+  await page
+    .locator('input[type=file]')
+    .last()
+    .setInputFiles({
+      name: 'project.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(data)),
+    });
+  await expect(page.getByLabel('PATTERN WIDTH', { exact: true })).toHaveValue('300');
+  await page.getByRole('tab', { name: 'Download', exact: true }).click();
+  await page.getByLabel('PAPER SIZE', { exact: true }).selectOption('A4');
+  const pdfDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download actual-size PDF' }).click();
+  const pdf = await pdfDownload;
+  expect(pdf.suggestedFilename()).toBe('golden-bloom-A4.pdf');
+  const doc = await PDFDocument.load(await readFile((await pdf.path())!));
+  expect(doc.getPageCount()).toBe(5);
+  const svgDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'SVG ↓', exact: true }).click();
+  const svg = await readFile((await (await svgDownload).path())!, 'utf8');
+  expect(svg).toContain('width="300mm"');
+  const pngDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'PNG ↓', exact: true }).click();
+  const png = await readFile((await (await pngDownload).path())!);
+  expect(png.subarray(1, 4).toString()).toBe('PNG');
+  await page.screenshot({ path: 'artifacts/editor-360.png', fullPage: true });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const axe = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(axe.violations.map((x) => ({ id: x.id, nodes: x.nodes.map((n) => n.target) }))).toEqual(
+    [],
+  );
+  expect(errors).toEqual([]);
+});
+test('desktop save, restore, share, malformed import and dark theme', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/editor/');
+  await page.getByRole('button', { name: 'Rose garden', exact: true }).click();
+  const chosen = await page.locator('input[type=color]').inputValue();
+  await page.getByRole('button', { name: 'Save project', exact: true }).click();
+  await page.getByRole('button', { name: 'Reset', exact: true }).click();
+  await page.getByRole('tab', { name: 'Size', exact: true }).click();
+  await page.getByRole('button', { name: 'Restore saved project' }).click();
+  await page.getByRole('tab', { name: 'Color', exact: true }).click();
+  await expect(page.locator('input[type=color]')).toHaveValue(chosen);
+  await page.getByRole('button', { name: 'Share →', exact: true }).click();
+  const share = await page.evaluate(() => navigator.clipboard.readText());
+  expect(share).toContain('colors=');
+  await page.goto(share);
+  await expect(page.locator('input[type=color]')).toHaveValue(chosen);
+  await page.getByRole('tab', { name: 'Size', exact: true }).click();
+  await page
+    .locator('input[type=file]')
+    .last()
+    .setInputFiles({
+      name: 'bad.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from('{"script":"<script>"}'),
+    });
+  await expect(page.locator('.editor-status')).toContainText('Invalid project file');
+  await page.getByRole('button', { name: 'Toggle color theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('tab', { name: 'Color', exact: true }).click();
+  await page.screenshot({ path: 'artifacts/editor-desktop-dark.png', fullPage: true });
+  await page.getByRole('button', { name: 'Toggle color theme' }).click();
+  await page.screenshot({ path: 'artifacts/editor-desktop.png', fullPage: true });
+});
+test('static HTML works without JavaScript; canonical, schema and 404', async ({
+  browser,
+  request,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/patterns/golden-bloom/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Golden bloom');
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+    'href',
+    'https://glasspattern.pages.dev/patterns/golden-bloom/',
+  );
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex, follow');
+  const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(schemas.map((s) => JSON.parse(s)['@type'])).toContain('ImageObject');
+  await expect(page.getByRole('link', { name: 'Make this pattern yours' })).toHaveAttribute(
+    'href',
+    '/editor/?pattern=golden-bloom',
+  );
+  const response = await request.get('/missing-page/');
+  expect(response.status()).toBe(404);
+  await context.close();
+});
+
+test('private definitions open locally and cannot leak geometry through sharing', async ({
+  page,
+}) => {
+  const { patterns } = await import('../../src/data/patterns');
+  await page.goto('/editor/');
+  await page.getByRole('tab', { name: 'Size', exact: true }).click();
+  const definition = {
+    ...patterns[0],
+    id: 'private-test-definition',
+    slug: 'private-test-definition',
+    title: 'Private test definition',
+    free: false,
+  };
+  await page
+    .locator('input[type=file]')
+    .first()
+    .setInputFiles({
+      name: 'purchased-pattern.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(definition)),
+    });
+  await expect(page.locator('#pattern-select')).toHaveValue('private-test-definition');
+  await expect(page.locator('.editable-pattern polygon')).toHaveCount(16);
+  await page.getByRole('button', { name: 'Share →', exact: true }).click();
+  await expect(page.locator('.editor-status')).toContainText('only for the public free library');
+});

@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Catalog from '../../components/Catalog.astro';
+import { patterns } from '../../data/patterns';
+---
+
+<Layout
+  title="Original stained glass patterns"
+  description="Browse 24 original free stained glass designs. Explore flowers, geometric panels, butterflies, birds and botanical patterns with printable templates."
+>
+  <Catalog
+    title="A little inspiration. Endless possibilities."
+    description="Find a shape that speaks to you. Bring it to life with your own colors."
+    items={patterns}
+  />
+</Layout>

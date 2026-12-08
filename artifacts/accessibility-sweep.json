@@ -1,0 +1,37 @@
+[
+  {
+    "path": "/",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "path": "/patterns/",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "path": "/patterns/golden-bloom/",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "path": "/guides/print-actual-size/",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "path": "/editor/",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "path": "/editor/",
+    "dark": true,
+    "violations": []
+  },
+  {
+    "path": "/sandbox-checkout/",
+    "dark": false,
+    "violations": []
+  }
+]

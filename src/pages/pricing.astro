@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+---
+
+<Layout
+  title="Free patterns & future premium collections"
+  description="Every current GlassPattern design and download is free. See what is included and the planned one-time premium pricing."
+>
+  <div class="container">
+    <div class="page-heading">
+      <span class="eyebrow">A LITTLE CREATIVITY, WITHIN REACH</span>
+      <h1>Start with something free.</h1>
+      <p>
+        Every pattern in our current library includes the full color studio and downloads. No
+        subscription, account or card required.
+      </p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card active">
+        <span class="eyebrow">READY TODAY</span>
+        <h2>The free collection</h2>
+        <div class="price">$0</div>
+        <ul>
+          <li>24 original digital pattern candidates</li>
+          <li>Individual colors & palette suggestions</li>
+          <li>Actual-size tiled PDFs, SVG & PNG</li>
+          <li>Device saves & project files</li>
+          <li>Personal & small-scale handmade use</li>
+        </ul>
+        <a class="button" href="/patterns/free/">
+          Find your free pattern →
+        </a>
+      </div>
+      <div class="price-card">
+        <span class="eyebrow">PLANNED · NOT FOR SALE</span>
+        <h2>Studio editions</h2>
+        <div class="price">${(site.pricing.individual / 100).toFixed(2)}</div>
+        <ul>
+          <li>Proposed one-time individual price (USD)</li>
+          <li>Subject to product quality review</li>
+          <li>Protected pattern delivery planned</li>
+          <li>No payment accepted at this time</li>
+        </ul>
+        <button class="button secondary" disabled>
+          Coming after review
+        </button>
+      </div>
+      <div class="price-card">
+        <span class="eyebrow">PLANNED · NOT FOR SALE</span>
+        <h2>Curated collections</h2>
+        <div class="price">${(site.pricing.collection / 100).toFixed(2)}</div>
+        <ul>
+          <li>Proposed one-time collection price (USD)</li>
+          <li>Future larger bundles: ${(site.pricing.bundle / 100).toFixed(2)}</li>
+          <li>Exact contents and terms before purchase</li>
+          <li>No recurring charges planned</li>
+        </ul>
+        <button class="button secondary" disabled>
+          Coming after review
+        </button>
+      </div>
+    </div>
+    <p class="notice">
+      Premium pricing is experimental, not an active offer. Merchant approval, supported currencies,
+      taxes, final product checks and customer support must be configured before launch. Free
+      features already promised here remain free.
+    </p>
+    <div class="prose">
+      <h2>What you can make</h2>
+      <p>
+        Use the files for personal projects and small-scale handmade pieces for sale. You may not
+        redistribute, sell or upload the digital templates as your own. See the{' '}
+        <a href="/license/">license</a>.
+      </p>
+      <h2>No surprise paywall</h2>
+      <p>
+        The current free library includes all export formats shown in the studio. Future premium
+        editions will be clearly labeled before you open checkout.
+      </p>
+    </div>
+  </div>
+</Layout>

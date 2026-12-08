@@ -1,0 +1,17 @@
+{
+  "id": "painted-wings",
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "left4: acute angle 22.4°",
+    "left4: acute angle 5.0°",
+    "left10: acute angle 17.9°",
+    "right2: acute angle 5.0°",
+    "right2: acute angle 22.4°",
+    "right5: acute angle 17.9°",
+    "body: acute angle 20.5°"
+  ],
+  "area": 7007.542102706299,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "clover-circle",
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "area": 7653.66871619558,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

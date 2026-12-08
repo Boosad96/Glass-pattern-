@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Editor from '../components/Editor';
+import { site, absolute } from '../config/site';
+---
+
+<Layout
+  title="Free stained glass color planner & pattern studio"
+  noindex={true}
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'GlassPattern color studio',
+    url: absolute('/editor/'),
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Web browser',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: site.currency },
+  }}
+>
+  <Editor client:only="react" />
+  <noscript>
+    <div class="container prose">
+      <h1>The color studio needs JavaScript</h1>
+      <p>
+        Editing and file generation happen privately in your browser. Enable JavaScript to use the
+        studio, or <a href="/patterns/">browse the fully readable pattern library</a>.
+      </p>
+    </div>
+  </noscript>
+</Layout>

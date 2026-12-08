@@ -1,0 +1,18 @@
+# Security and privacy notes
+## Controls in this release
+- No payment/analytics/ad secrets in browser bundles or repository. Public catalog has only free geometry and metadata. No premium seeds are included.
+- Strict Zod project parsing: known ID, exact color count, hex colors only, finite/bounded physical size, quarter turns, bounded seam, no extra properties; 100 KB file limit. Imported project files cannot carry SVG markup.
+- Server body bounds, prepared SQL, exact same-origin POST check, operator bearer gate for sandbox and HMAC-authenticated webhook. Do not substitute user-agent recognition for authentication.
+- Server-side pricing and captured status verification; immutable matching amount/currency/order; terminal refund state; unique order, event and entitlement constraints; transactional batches.
+- Thirty requests/minute per hashed IP-minute for operator APIs, bounded provider fetch timeout, no unbounded retries. CF-Connecting-IP is trusted only behind Cloudflare; local development is not public production.
+- Recovery secrets are random 256-bit client-generated tokens stored as hashes. Download tokens are server-generated, hashed, expire in ten minutes and are checked against current order/entitlement state every time. Tokens never appear in URL parameters.
+- Static security headers and a CSP; no arbitrary user HTML rendering. Current Astro inline scripts require 'unsafe-inline'; all such scripts are authored static code. This remains a documented hardening opportunity for nonce/hash CSP. No third-party scripts on free pages.
+
+## Boundaries and retention
+Local favorites/projects/preferences stay in localStorage. Browser storage can fail; export a backup. The server stores no raw card data and no generated PDF/image files. Payment webhooks are not logged with full payloads. D1 stores minimal order/product/payment IDs, amounts, states and hashed tokens; production retention and deletion policy must be reviewed with applicable accounting requirements. Rate-limit rows expire after two minutes; expired token rows are cleared during issuance. Order recovery expires after thirty days. No email dependency is configured.
+
+## Operations
+Disable new checkout before planned downtime, D1 migration or quota exhaustion. Preserve pending orders and reconcile after recovery. Never mark a payment successful merely to clear a queue. Restrict D1 and dashboard access. Keep encrypted backups out of the public repository. For a suspected leak, revoke/rotate keys and operator tokens, suspend checkout, audit access, then restore only after investigation.
+
+## Report an issue
+The public support mailbox is an owner launch prerequisite. Until configured, report through the owner's private project channel. Do not publish customer tokens, payloads or payment secrets in an issue. See TEST_REPORT.md for the actual dependency audit and verification results.

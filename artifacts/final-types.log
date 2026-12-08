@@ -1,0 +1,11 @@
+
+> glasspattern-studio@0.1.0 check
+> ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit -p tsconfig.server.json
+
+11:46:57 [types] Generated 125ms
+11:46:57 [check] Getting diagnostics for Astro files in /workspace/glasspattern...
+Result (35 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+

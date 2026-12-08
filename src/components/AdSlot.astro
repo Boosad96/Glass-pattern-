@@ -1,0 +1,26 @@
+---
+import { site } from '../config/site';
+interface Props {
+  slot: string;
+  minHeight?: number;
+}
+const { slot, minHeight = 250 } = Astro.props;
+const enabled = site.ads && /^ca-pub-\d{16}$/.test(site.publisherId) && /^\d+$/.test(slot);
+// No script is loaded here. A reviewed consent/CMP adapter is required before activation.
+---
+
+{enabled && (
+  <aside
+    aria-label="Advertisement"
+    style={`min-height:${Math.max(100, Math.min(600, minHeight))}px`}
+  >
+    <span>Advertisement</span>
+    <ins
+      class="adsbygoogle"
+      data-ad-client={site.publisherId}
+      data-ad-slot={slot}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    ></ins>
+  </aside>
+)}

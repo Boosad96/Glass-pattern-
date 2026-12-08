@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { info } from '../data/info';
+import { site } from '../config/site';
+export function getStaticPaths() {
+  return info.map((p) => ({ params: { page: p.slug }, props: { page: p } }));
+}
+const { page: p } = Astro.props;
+---
+
+<Layout title={p.title} description={p.sections[0][1]}>
+  <div class="container">
+    <article class="prose">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>{p.title}</span>
+      </nav>
+      <span class="eyebrow">GLASSPATTERN STUDIO</span>
+      <h1>{p.headline}</h1>
+      {p.sections
+        .filter((_, i) => !(p.slug === 'contact' && site.contact && i < 2))
+        .map(([title, body]) => (
+          <section>
+            <h2>{title}</h2>
+            <p>{body}</p>
+          </section>
+        ))}
+      {p.slug === 'contact' && site.contact && (
+        <p>
+          <a href={`mailto:${site.contact}`}>{site.contact}</a>
+        </p>
+      )}
+      <p>
+        <a href="/guides/">Explore practical guides →</a> ·{' '}
+        <a href="/patterns/">Find a pattern →</a>
+      </p>
+    </article>
+  </div>
+</Layout>

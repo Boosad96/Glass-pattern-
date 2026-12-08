@@ -1,0 +1,52 @@
+
+> glasspattern-studio@0.1.0 format
+> prettier --write src functions scripts tests *.ts *.mjs
+
+src/components/AdSlot.astro 89ms
+src/components/Catalog.astro 64ms
+src/components/Editor.tsx 327ms
+src/components/Logo.astro 5ms
+src/components/PatternCard.astro 25ms
+src/config/site.ts 7ms
+src/data/guides.ts 6ms
+src/data/info.ts 6ms
+src/data/patterns.ts 95ms
+src/layouts/Layout.astro 52ms
+src/lib/definition.ts 19ms
+src/lib/geometry.ts 36ms
+src/lib/pdf.ts 48ms
+src/lib/project.ts 14ms
+src/lib/svg.ts 9ms
+src/lib/types.ts 4ms
+src/pages/[page].astro 22ms
+src/pages/404.astro 3ms
+src/pages/catalog.json.ts 4ms
+src/pages/editor.astro 8ms
+src/pages/guides/[slug].astro 21ms
+src/pages/guides/index.astro 5ms
+src/pages/index.astro 47ms
+src/pages/patterns/[slug].astro 34ms
+src/pages/patterns/index.astro 2ms
+src/pages/pricing.astro 7ms
+src/pages/robots.txt.ts 2ms
+src/pages/sandbox-checkout.astro 75ms
+src/pages/sitemap.xml.ts 12ms
+src/pages/tools.astro 6ms
+src/styles/editor.css 131ms
+src/styles/global.css 233ms
+src/workers/export.worker.ts 6ms
+functions/api/[[path]].ts 2ms
+functions/lib/commerce.ts 109ms
+functions/lib/security.ts 10ms
+scripts/accessibility-sweep.ts 11ms
+scripts/assets.ts 11ms
+scripts/check-edge.ts 21ms
+scripts/check-site.ts 28ms
+scripts/keyword-map.ts 35ms
+scripts/validate.ts 6ms
+tests/browser/product.spec.ts 115ms
+tests/commerce.test.ts 172ms
+tests/geometry.test.ts 23ms
+playwright.config.ts 3ms
+vitest.config.ts 2ms
+astro.config.mjs 13ms

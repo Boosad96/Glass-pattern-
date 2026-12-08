@@ -1,0 +1,257 @@
+[
+  {
+    "id": "golden-bloom",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7803.612952793035,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "alpine-morning",
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "peak0: acute angle 15.2°",
+      "peak0: acute angle 20.5°",
+      "base0: acute angle 20.5°",
+      "peak2: acute angle 23.9°",
+      "peak2: acute angle 17.1°",
+      "base2: acute angle 17.1°"
+    ],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "painted-wings",
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "left4: acute angle 22.4°",
+      "left4: acute angle 5.0°",
+      "left10: acute angle 17.9°",
+      "right2: acute angle 5.0°",
+      "right2: acute angle 22.4°",
+      "right5: acute angle 17.9°",
+      "body: acute angle 20.5°"
+    ],
+    "area": 7007.542102706299,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "fern-and-light",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 9999.999999999998,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "daisy-day",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7764.57129348596,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "blue-hour",
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "peak0: acute angle 17.7°",
+      "peak0: acute angle 21.8°",
+      "base0: acute angle 21.8°",
+      "peak2: acute angle 19.6°",
+      "peak2: acute angle 15.9°",
+      "base2: acute angle 15.9°"
+    ],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "rose-window",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7821.723278649132,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "little-wren",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000.000000000002,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "amber-leaf",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "monarch-study",
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "left4: acute angle 22.9°",
+      "left4: acute angle 5.2°",
+      "left10: acute angle 17.2°",
+      "right2: acute angle 5.2°",
+      "right2: acute angle 22.9°",
+      "right5: acute angle 17.2°",
+      "body: acute angle 19.6°"
+    ],
+    "area": 6992.114943320966,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "winter-star",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7803.61295279304,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "petal-pink",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7725.424948017612,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "tidal-window",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "garden-orbit",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7821.723276603841,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "sunflower-hour",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7831.571513015396,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "swallow-sky",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000.000000000002,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "solstice",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7764.57129348596,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "copper-wings",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7821.723285906176,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "desert-ridge",
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "peak0: acute angle 13.2°",
+      "peak0: acute angle 19.3°",
+      "base0: acute angle 19.3°",
+      "peak2: acute angle 18.4°",
+      "base2: acute angle 18.4°"
+    ],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "clover-circle",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7653.66871619558,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "festival-light",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7814.167972499154,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "dove-at-dawn",
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "p14: acute angle 24.8°",
+      "p14: acute angle 20.2°"
+    ],
+    "area": 7821.7232792540235,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "prairie-grid",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 9999.999999999996,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "spring-wings",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 7821.723277506852,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  }
+]

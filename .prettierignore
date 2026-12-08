@@ -1,0 +1,8 @@
+node_modules
+dist
+.production
+.astro
+artifacts
+public
+references
+package-lock.json
