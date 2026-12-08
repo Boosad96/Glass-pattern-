@@ -2,6 +2,8 @@ import { hmac, verifySignature, sha256, randomToken, paymentMatches } from './se
 export interface Env {
   DB: D1Database;
   PAYMENTS_MODE?: string;
+  PUBLIC_CHECKOUT_ENABLED?: string;
+  LIVE_CHECKOUT_ENABLED?: string;
   RAZORPAY_KEY_ID?: string;
   RAZORPAY_KEY_SECRET?: string;
   RAZORPAY_WEBHOOK_SECRET?: string;
@@ -171,8 +173,12 @@ async function refund(
 export async function handleAPI(request: Request, env: Env): Promise<Response> {
   try {
     assert(
-      env.PAYMENTS_MODE === 'test' &&
-        env.RAZORPAY_KEY_ID?.startsWith('rzp_test_') &&
+      ((env.PAYMENTS_MODE === 'test' && env.RAZORPAY_KEY_ID?.startsWith('rzp_test_')) ||
+        (env.PAYMENTS_MODE === 'live' &&
+          env.LIVE_CHECKOUT_ENABLED === 'true' &&
+          env.PUBLIC_CHECKOUT_ENABLED === 'true' &&
+          env.RAZORPAY_KEY_ID?.startsWith('rzp_live_') &&
+          env.SITE_URL?.startsWith('https://'))) &&
         env.RAZORPAY_KEY_SECRET &&
         env.RAZORPAY_WEBHOOK_SECRET &&
         env.DB,
@@ -229,7 +235,7 @@ export async function handleAPI(request: Request, env: Env): Promise<Response> {
           .run();
       return json({ received: true });
     }
-    await authorizeOperator(request, env);
+    if (env.PUBLIC_CHECKOUT_ENABLED !== 'true') await authorizeOperator(request, env);
     if (request.method === 'POST') {
       const origin = request.headers.get('origin');
       assert(origin === env.SITE_URL, 403, 'Origin not allowed');
@@ -239,7 +245,7 @@ export async function handleAPI(request: Request, env: Env): Promise<Response> {
       const products = await env.DB.prepare(
         'SELECT id,title,amount,currency FROM products WHERE active=1',
       ).all();
-      return json({ mode: 'test', products: products.results });
+      return json({ mode: env.PAYMENTS_MODE, products: products.results });
     }
     if (path === '/api/orders' && request.method === 'POST') {
       let data: Record<string, unknown>;

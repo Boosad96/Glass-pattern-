@@ -16,6 +16,8 @@ for (const [path, dark] of [
   ['/editor/', false],
   ['/editor/', true],
   ['/sandbox-checkout/', false],
+  ['/checkout/', false],
+  ['/patterns/christmas/', false],
 ] as const) {
   await page.goto('http://127.0.0.1:3000' + path);
   await page.evaluate((theme) => {

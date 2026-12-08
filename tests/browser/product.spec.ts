@@ -204,3 +204,66 @@ test('private definitions open locally and cannot leak geometry through sharing'
   await page.getByRole('button', { name: 'Share →', exact: true }).click();
   await expect(page.locator('.editor-status')).toContainText('only for the public free library');
 });
+
+test('guest checkout verifies before automatic download and recovers without an account', async ({
+  page,
+}) => {
+  const id = '12345678-1234-1234-1234-123456789abc';
+  let verified = false;
+  await page.route('**/api/**', async (route) => {
+    const path = new URL(route.request().url()).pathname;
+    let data: any = {};
+    if (path === '/api/products')
+      data = {
+        mode: 'test',
+        products: [{ id: 'sample', title: 'Test edition', amount: 29900, currency: 'INR' }],
+      };
+    else if (path === '/api/orders')
+      data = {
+        orderId: id,
+        providerOrderId: 'order_fixture',
+        keyId: 'rzp_test_fixture',
+        amount: 29900,
+        currency: 'INR',
+      };
+    else if (path.endsWith('/verify')) {
+      verified = true;
+      data = { verified: true };
+    }
+    if (path.endsWith('/reconcile')) data = { status: verified ? 'captured' : 'pending' };
+    if (path.endsWith('/download-token')) {
+      expect(verified).toBe(true);
+      data = { token: 'a'.repeat(64) };
+    }
+    if (path === '/api/download') {
+      expect(verified).toBe(true);
+      data = { testOnly: true };
+    }
+    await route.fulfill({ json: data });
+  });
+  await page.route('https://checkout.razorpay.com/v1/checkout.js', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: 'window.Razorpay=class{constructor(o){this.o=o}on(){}open(){this.o.handler({razorpay_payment_id:"pay_fixture",razorpay_signature:"test-signature"})}}',
+    }),
+  );
+  await page.goto('/checkout/');
+  await expect(page.locator('#access')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Check available editions' }).click();
+  await expect(page.locator('#sandbox-status')).toContainText('TEST MODE');
+  const downloads: any[] = [];
+  page.on('download', (d) => downloads.push(d));
+  await page.getByRole('button', { name: 'Continue to secure checkout' }).click();
+  await expect(page.locator('#sandbox-status')).toContainText('purchased pattern was downloaded');
+  expect(downloads.map((d) => d.suggestedFilename())).toEqual([
+    'glasspattern-order-recovery.json',
+    'purchased-pattern.json',
+  ]);
+  const recovery = await readFile((await downloads[0].path())!);
+  await page.reload();
+  await page
+    .locator('#load-recovery')
+    .setInputFiles({ name: 'recovery.json', mimeType: 'application/json', buffer: recovery });
+  await page.getByRole('button', { name: 'Check payment status' }).click();
+  await expect(page.getByRole('button', { name: 'Download purchased pattern' })).toBeEnabled();
+});

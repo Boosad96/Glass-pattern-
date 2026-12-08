@@ -186,6 +186,94 @@ const bird = (s: number): Point[] => [
   [12, 90],
   [90, 90],
 ];
+function heartStudy() {
+  const boundary: Point[] = [
+    [50, 24],
+    [25, 5],
+    [7, 15],
+    [0, 35],
+    [10, 60],
+    [50, 98],
+    [90, 60],
+    [100, 35],
+    [93, 15],
+    [75, 5],
+  ];
+  return {
+    boundary,
+    pieces: boundary.map((p, i) => ({
+      id: `heart${i}`,
+      points: [[50, 45] as Point, p, boundary[(i + 1) % boundary.length]],
+      color: '',
+    })),
+  };
+}
+function firStudy() {
+  const boundary: Point[] = [
+    [50, 0],
+    [100, 80],
+    [60, 80],
+    [60, 100],
+    [40, 100],
+    [40, 80],
+    [0, 80],
+  ];
+  const shapes: Point[][] = [
+    [
+      [50, 0],
+      [70, 32],
+      [30, 32],
+    ],
+    [
+      [30, 32],
+      [70, 32],
+      [15, 56],
+    ],
+    [
+      [70, 32],
+      [85, 56],
+      [15, 56],
+    ],
+    [
+      [15, 56],
+      [85, 56],
+      [50, 80],
+    ],
+    [
+      [15, 56],
+      [50, 80],
+      [0, 80],
+    ],
+    [
+      [85, 56],
+      [100, 80],
+      [50, 80],
+    ],
+    [
+      [40, 80],
+      [60, 80],
+      [60, 100],
+      [40, 100],
+    ],
+  ];
+  return { boundary, pieces: shapes.map((points, i) => ({ id: `fir${i}`, points, color: '' })) };
+}
+function archStudy() {
+  const arc: Point[] = Array.from({ length: 9 }, (_, i) => [
+    50 + 50 * Math.cos(Math.PI + (i * Math.PI) / 8),
+    50 + 50 * Math.sin(Math.PI + (i * Math.PI) / 8),
+  ]);
+  const boundary: Point[] = [[0, 100], ...arc, [100, 100]];
+  const hub: Point = [50, 100];
+  return {
+    boundary,
+    pieces: Array.from({ length: boundary.length - 1 }, (_, i) => ({
+      id: `arch${i}`,
+      points: [hub, boundary[i], boundary[i + 1]],
+      color: '',
+    })),
+  };
+}
 const seeds: [string, string, string, string, ReturnType<typeof bloom>, number][] = [
   [
     'golden-bloom',
@@ -400,6 +488,32 @@ const seeds: [string, string, string, string, ReturnType<typeof bloom>, number][
     1,
   ],
 ];
+seeds.push(
+  [
+    'heart-of-light',
+    'Heart of light',
+    'valentines-day',
+    'A faceted heart with two broad lobes and a pointed base. The central notch and tip require careful fabrication review.',
+    heartStudy(),
+    2,
+  ],
+  [
+    'winter-fir',
+    'Winter fir',
+    'christmas',
+    'A seven-piece evergreen silhouette built from triangular tiers and a small trunk. Try alternating textured greens for a winter window.',
+    firStudy(),
+    0,
+  ],
+  [
+    'deco-fanfare',
+    'Deco fanfare',
+    'art-deco',
+    'A radiating arch inspired by the geometry of Art Deco fanlights. Ten tapered facets form a structured panel; narrow meeting points need review.',
+    archStudy(),
+    3,
+  ],
+);
 export const patterns: Pattern[] = seeds.map(
   ([id, title, category, description, geometry, pal], i) => {
     const palette = Object.values(palettes)[pal];
@@ -445,6 +559,12 @@ for (const p of patterns) {
     Math.round((((v[0] - x) * 100) / w) * 1e6) / 1e6,
     Math.round((((v[1] - y) * 100) / h) * 1e6) / 1e6,
   ];
+  if (['alpine-morning', 'blue-hour', 'desert-ridge'].includes(p.id)) p.tags.push('mountains');
+  if (['solstice', 'winter-star'].includes(p.id)) p.tags.push('sun-moon');
+  if (['prairie-grid', 'tidal-window', 'fern-and-light', 'deco-fanfare'].includes(p.id))
+    p.tags.push('window-panels');
+  if (['garden-orbit', 'tidal-window', 'copper-wings'].includes(p.id)) p.tags.push('abstract');
+  if (['winter-fir', 'heart-of-light'].includes(p.id)) p.tags.push('seasonal');
   p.boundary = p.boundary.map(normalize);
   p.pieces = p.pieces.map((piece) => ({ ...piece, points: piece.points.map(normalize) }));
   if (['alpine-morning', 'blue-hour', 'desert-ridge'].includes(p.id))
@@ -481,6 +601,46 @@ export const categories = [
   ['birds', 'A window into the garden', 'Angular interpretations of familiar garden birds.'],
   ['botanical', 'Bring the outside in', 'Leafy facets, quiet greens and organic rhythms.'],
   ['seasonal', 'Mark the moment', 'Small celebrations of the changing seasons.'],
+  [
+    'mountains',
+    'A landscape in the light',
+    'Angular peaks and quiet valleys. Contrast pale sky glass with deeper mountain facets, and inspect tapered tips before cutting.',
+  ],
+  [
+    'sun-moon',
+    'A little celestial light',
+    'Sun wheels and cool night-sky rosettes for changing light. These geometric celestial studies explore radial symmetry rather than realistic astronomy.',
+  ],
+  [
+    'suncatchers',
+    'Small windows of color',
+    'Freestanding digital outlines to explore in a sunny window. Hanging hardware and structural suitability require a maker’s review.',
+  ],
+  [
+    'window-panels',
+    'Frame a different view',
+    'Grids, leafy mosaics and a radiating arch for decorative window projects. Account for framing and came beyond the pattern dimensions.',
+  ],
+  [
+    'abstract',
+    'Let color lead the way',
+    'Shape and rhythm take the lead in these abstract layouts. Experiment with repeated colors and quiet neutral pieces.',
+  ],
+  [
+    'christmas',
+    'A little winter tradition',
+    'An original evergreen silhouette in layered facets. Plan hanging, foil or came, and small tips with an experienced glass maker.',
+  ],
+  [
+    'valentines-day',
+    'Made with a little heart',
+    'An original faceted heart to personalize with rose, amber or a favorite color. Inspect the central notch before fabrication.',
+  ],
+  [
+    'art-deco',
+    'A fanfare of light',
+    'An original radiating arch inspired by Art Deco geometry. No historic or commercial pattern has been copied.',
+  ],
 ] as const;
 export const getPattern = (id: string) => patterns.find((p) => p.id === id);
 export const inCategory = (p: Pattern, c: string) => c === 'free' || p.tags.includes(c);

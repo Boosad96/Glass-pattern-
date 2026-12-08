@@ -33,5 +33,15 @@
     "path": "/sandbox-checkout/",
     "dark": false,
     "violations": []
+  },
+  {
+    "path": "/checkout/",
+    "dark": false,
+    "violations": []
+  },
+  {
+    "path": "/patterns/christmas/",
+    "dark": false,
+    "violations": []
   }
 ]

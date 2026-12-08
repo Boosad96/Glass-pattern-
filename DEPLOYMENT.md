@@ -12,7 +12,7 @@
 npx wrangler pages functions build functions --outdir /tmp/glasspattern-functions
 npx wrangler pages dev dist --port 3000
 ```
-To test D1, create the free database, uncomment and fill `[[d1_databases]]` in wrangler.toml, and run `npx wrangler d1 migrations apply glasspattern-orders --local`. Apply remotely only to the intended owner database. Keep actual provider keys in Cloudflare secrets or ignored `.dev.vars`. See PAYMENT_SETUP.md. Production live mode is rejected by code.
+To test D1, create the free database, uncomment and fill `[[d1_databases]]` in wrangler.toml, and run `npx wrangler d1 migrations apply glasspattern-orders --local`. Apply remotely only to the intended owner database. Keep actual provider keys in Cloudflare secrets or ignored `.dev.vars`. See PAYMENT_SETUP.md. Production live mode requires the explicit release flags, live key and HTTPS origin described in PAYMENT_SETUP.md.
 
 ## Verified documentation (December 8, 2026)
 Official Markdown snapshots are in `references/`. Relevant free limits:

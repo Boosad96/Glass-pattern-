@@ -1,0 +1,16 @@
+{
+  "id": "heart-of-light",
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "heart0: acute angle 20.6°",
+    "heart1: acute angle 23.0°",
+    "heart2: acute angle 24.7°",
+    "heart7: acute angle 24.7°",
+    "heart8: acute angle 23.0°",
+    "heart9: acute angle 20.6°"
+  ],
+  "area": 6274.193545,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

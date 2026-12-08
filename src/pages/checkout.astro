@@ -1,0 +1,246 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Checkout & recover your downloads" noindex>
+  <div class="container">
+    <article class="prose">
+      <span class="eyebrow">YOUR PATTERNS, WITHOUT AN ACCOUNT</span>
+      <h1>A little closer to your next project.</h1>
+      <p>
+        Choose an available edition and review its total before opening secure checkout. Payment
+        details are handled by Razorpay. Keep your recovery file to retrieve your downloads without
+        an account.
+      </p>
+
+      <p>
+        <button class="button" id="load-products">
+          Check available editions
+        </button>
+      </p>
+      <label for="product">Available edition</label>
+      <select class="search-input" id="product" disabled>
+        <option>Connect to load products</option>
+      </select>
+      <p>
+        <button class="button" id="start-checkout" disabled>
+          Continue to secure checkout
+        </button>
+      </p>
+      <p>
+        One-time digital download. No subscription. The listed amount is the checkout total; any
+        applicable tax treatment must be stated in the product terms before activation. See the{' '}
+        <a href="/license/">license</a> and <a href="/refund-policy/">refund terms</a>. Recovery
+        files are valid for 30 days. No email delivery is currently provided.
+      </p>
+      <p class="notice">
+        Keep a recovery file before opening checkout. It contains a secret token that grants access
+        to your order. Do not share it or put it in a URL.
+      </p>
+      <div class="inline-tools">
+        <button class="button secondary" id="save-recovery" disabled>
+          Save recovery file
+        </button>
+        <label class="button secondary" for="load-recovery">
+          Load recovery file
+        </label>
+        <input id="load-recovery" type="file" accept=".json" hidden />
+      </div>
+      <p>
+        <button class="button secondary" id="reconcile" disabled>
+          Check payment status
+        </button>{' '}
+        <button class="button secondary" id="download-purchase" disabled>
+          Download purchased pattern
+        </button>
+      </p>
+      <p role="status" id="sandbox-status">
+        Paid editions are unavailable until the studio activates checkout. The free library remains
+        available.
+      </p>
+      <p>
+        <a href="/patterns/free/">Return to the free collection →</a>
+      </p>
+    </article>
+  </div>
+  <script>
+    import { fileDownload } from '../lib/project';
+    type Recovery = { orderId: string; token: string; requestKey: string };
+    let recovery: Recovery | null = null;
+    let mode = 'test';
+    let checkoutActive = false;
+    const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const message = (text: string) => {
+      get('sandbox-status').textContent = text;
+    };
+    async function api(
+      path: string,
+      method = 'GET',
+      data?: unknown,
+      extra: Record<string, string> = {},
+    ) {
+      const response = await fetch(path, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          ...(recovery ? { 'x-recovery-token': recovery.token } : {}),
+          ...extra,
+        },
+        body: data === undefined ? undefined : JSON.stringify(data),
+      });
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error || 'Request failed');
+      return result;
+    }
+    const action = (id: string, fn: () => Promise<void>) =>
+      get(id).addEventListener('click', async () => {
+        const button = get<HTMLButtonElement>(id);
+        button.disabled = true;
+        try {
+          await fn();
+        } catch (e) {
+          message(e instanceof Error ? e.message : 'Action failed');
+        } finally {
+          button.disabled = false;
+        }
+      });
+    action('load-products', async () => {
+      const catalog = await api('/api/products');
+      const products = catalog.products;
+      mode = catalog.mode;
+      const select = get<HTMLSelectElement>('product');
+      select.replaceChildren();
+      for (const p of products) {
+        const option = document.createElement('option');
+        option.value = p.id;
+        option.textContent = `${p.title} · ${(p.amount / 100).toFixed(2)} ${p.currency}${mode === 'test' ? ' (TEST — no real charge)' : ''}`;
+        select.append(option);
+      }
+      select.disabled = !products.length;
+      get<HTMLButtonElement>('start-checkout').disabled = !products.length;
+      message(
+        products.length
+          ? mode === 'test'
+            ? 'TEST MODE: no real money is charged.'
+            : 'Review the listed one-time total and terms before continuing.'
+          : 'No paid editions are available yet. Explore the free library.',
+      );
+    });
+    function activateRecovery() {
+      for (const id of ['save-recovery', 'reconcile']) get<HTMLButtonElement>(id).disabled = false;
+    }
+    action('start-checkout', async () => {
+      if (checkoutActive)
+        throw Error('Finish or close the current checkout before starting another.');
+      const bytes = crypto.getRandomValues(new Uint8Array(32));
+      const token = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join(''),
+        requestKey = crypto.randomUUID();
+      recovery = { orderId: '', token, requestKey };
+      const order = await api('/api/orders', 'POST', {
+        productId: get<HTMLSelectElement>('product').value,
+        requestKey,
+        recoveryToken: token,
+      });
+      recovery.orderId = order.orderId;
+      activateRecovery();
+      fileDownload(
+        new Blob([JSON.stringify(recovery)], { type: 'application/json' }),
+        'glasspattern-order-recovery.json',
+      );
+      message(
+        mode === 'test'
+          ? 'Recovery file generated. Opening TEST checkout…'
+          : 'Recovery file generated. Opening secure checkout…',
+      );
+      if (!(window as any).Razorpay)
+        await new Promise<void>((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+          script.onload = () => resolve();
+          script.onerror = () =>
+            reject(Error('Razorpay checkout could not load. Keep your recovery file.'));
+          document.head.append(script);
+        });
+      const checkout = new (window as any).Razorpay({
+        key: order.keyId,
+        order_id: order.providerOrderId,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'GlassPattern Studio',
+        description:
+          mode === 'test' ? 'TEST MODE — no real sale' : 'One-time digital pattern purchase',
+        handler: async (response: any) => {
+          try {
+            await api(`/api/orders/${recovery!.orderId}/verify`, 'POST', {
+              paymentId: response.razorpay_payment_id,
+              signature: response.razorpay_signature,
+            });
+            await refresh();
+            if (!get<HTMLButtonElement>('download-purchase').disabled) await downloadPurchase();
+          } catch (e) {
+            message((e as Error).message + ' Use Check payment status to retry.');
+          } finally {
+            checkoutActive = false;
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            checkoutActive = false;
+            message('Checkout closed. Keep the recovery file if payment is pending.');
+          },
+        },
+      });
+      checkout.on('payment.failed', () =>
+        message('Payment failed. No download was granted. Reconcile to confirm status.'),
+      );
+      checkoutActive = true;
+      checkout.open();
+    });
+    async function refresh() {
+      if (!recovery?.orderId) throw Error('Load a recovery file first.');
+      const result = await api(`/api/orders/${recovery.orderId}/reconcile`, 'POST', {});
+      message('Server-confirmed order status: ' + result.status);
+      get<HTMLButtonElement>('download-purchase').disabled = result.status !== 'captured';
+    }
+    action('reconcile', refresh);
+    action('save-recovery', async () => {
+      if (recovery)
+        fileDownload(
+          new Blob([JSON.stringify(recovery)], { type: 'application/json' }),
+          'glasspattern-order-recovery.json',
+        );
+    });
+    get<HTMLInputElement>('load-recovery').addEventListener('change', async (e) => {
+      try {
+        const file = (e.target as HTMLInputElement).files?.[0];
+        if (!file || file.size > 2048) throw Error('Invalid recovery file');
+        const data = JSON.parse(await file.text());
+        if (
+          !/^[a-f0-9-]{36}$/.test(data.orderId) ||
+          !/^[a-f0-9]{64}$/.test(data.token) ||
+          !/^[a-f0-9-]{36}$/.test(data.requestKey)
+        )
+          throw Error('Invalid recovery file');
+        recovery = data;
+        activateRecovery();
+        message('Recovery file loaded. Check payment status to retrieve your purchase.');
+      } catch {
+        message('Invalid recovery file.');
+      }
+    });
+    async function downloadPurchase() {
+      const result = await api(`/api/orders/${recovery!.orderId}/download-token`, 'POST', {});
+      const definition = await api('/api/download', 'GET', undefined, {
+        'x-download-token': result.token,
+      });
+      fileDownload(
+        new Blob([JSON.stringify(definition)], { type: 'application/json' }),
+        'purchased-pattern.json',
+      );
+      message(
+        'Your purchased pattern was downloaded. Open it in the studio using Size → Open purchased definition. Keep your recovery file for future access.',
+      );
+    }
+    action('download-purchase', downloadPurchase);
+  </script>
+</Layout>

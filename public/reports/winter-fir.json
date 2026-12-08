@@ -1,0 +1,12 @@
+{
+  "id": "winter-fir",
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "fir1: acute angle 23.6°",
+    "fir2: acute angle 23.6°"
+  ],
+  "area": 4400,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}

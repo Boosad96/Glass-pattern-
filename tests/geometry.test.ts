@@ -14,9 +14,9 @@ import { createPDF, tilePlan, transformPoint, papers } from '../src/lib/pdf';
 import { PDFDocument, PDFName, PDFRawStream, decodePDFRawStream } from 'pdf-lib';
 import { writeFile } from 'node:fs/promises';
 describe('original catalog', () => {
-  it('contains 24 unique original validated patterns', () => {
-    expect(patterns).toHaveLength(24);
-    expect(new Set(patterns.map((p) => p.slug)).size).toBe(24);
+  it('contains 27 unique original validated patterns', () => {
+    expect(patterns).toHaveLength(27);
+    expect(new Set(patterns.map((p) => p.slug)).size).toBe(27);
     for (const p of patterns) {
       expect(validatePattern(p).errors, p.slug).toEqual([]);
       expect(p.pieces.length).toBeGreaterThan(3);

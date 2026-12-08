@@ -344,3 +344,92 @@ describe('server commerce integration with real SQLite', () => {
     expect(() => sql.exec(readFileSync('migrations/0001_initial.sql', 'utf8'))).not.toThrow();
   });
 });
+
+describe('public guest checkout gates', () => {
+  it('allows configured guests but keeps recovery and downloads authenticated', async () => {
+    env.PUBLIC_CHECKOUT_ENABLED = 'true';
+    const token = randomToken(),
+      requestKey = crypto.randomUUID();
+    const response = await handleAPI(
+      req(
+        '/api/orders',
+        'POST',
+        { productId: 'test-product', requestKey, recoveryToken: token },
+        { Authorization: '' },
+      ),
+      env,
+    );
+    expect(response.status).toBe(201);
+    const o = (await response.json()) as any;
+    expect(
+      (
+        await handleAPI(
+          req(`/api/orders/${o.orderId}`, 'GET', undefined, { Authorization: '' }),
+          env,
+        )
+      ).status,
+    ).toBe(401);
+    expect(
+      (
+        await handleAPI(
+          req(
+            `/api/orders/${o.orderId}/verify`,
+            'POST',
+            {
+              paymentId: payment.id,
+              signature: await hmac(env.RAZORPAY_KEY_SECRET!, 'order_123|pay_123'),
+            },
+            { Authorization: '', 'x-recovery-token': token },
+          ),
+          env,
+        )
+      ).status,
+    ).toBe(200);
+    const grant = await handleAPI(
+      req(
+        `/api/orders/${o.orderId}/download-token`,
+        'POST',
+        {},
+        { Authorization: '', 'x-recovery-token': token },
+      ),
+      env,
+    );
+    const { token: downloadToken } = (await grant.json()) as any;
+    expect(
+      (
+        await handleAPI(
+          req('/api/download', 'GET', undefined, {
+            Authorization: '',
+            'x-download-token': downloadToken,
+          }),
+          env,
+        )
+      ).status,
+    ).toBe(200);
+    expect(
+      (
+        await handleAPI(
+          req('/api/download', 'GET', undefined, {
+            Authorization: '',
+            'x-download-token': randomToken(),
+          }),
+          env,
+        )
+      ).status,
+    ).toBe(403);
+  });
+  it('requires explicit live activation, matching key type and HTTPS', async () => {
+    env.PUBLIC_CHECKOUT_ENABLED = 'true';
+    env.PAYMENTS_MODE = 'live';
+    env.RAZORPAY_KEY_ID = 'rzp_live_fixture';
+    expect((await handleAPI(req('/api/products'), env)).status).toBe(503);
+    env.LIVE_CHECKOUT_ENABLED = 'true';
+    expect((await handleAPI(req('/api/products'), env)).status).toBe(503);
+    env.SITE_URL = 'https://studio.example';
+    expect(
+      (await handleAPI(req('/api/products', 'GET', undefined, { Authorization: '' }), env)).status,
+    ).toBe(200);
+    env.RAZORPAY_KEY_ID = 'rzp_test_fixture';
+    expect((await handleAPI(req('/api/products'), env)).status).toBe(503);
+  });
+});

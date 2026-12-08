@@ -12,3 +12,7 @@ SITE_URL = "https://glasspattern.pages.dev"
 # database_name = "glasspattern-orders"
 # database_id = "replace-with-your-database-id"
 # migrations_dir = "migrations"
+
+# Guest checkout flags default to false when absent. Set server variables only after review:
+# PUBLIC_CHECKOUT_ENABLED = "true"
+# LIVE_CHECKOUT_ENABLED = "true" # requires live key, HTTPS SITE_URL and PAYMENTS_MODE=live

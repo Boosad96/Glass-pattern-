@@ -19,7 +19,7 @@ Edit `src/data/guides.ts` for useful original guidance. Do not add thin category
 Proposed premium prices live centrally in cents. They are displayed as planned, not active offers. Every existing free feature remains free. Follow PAYMENT_SETUP.md and ADSENSE_SETUP.md before changing commercial behavior. Do not paste payment secrets into source files or chats.
 
 ## Orders and recovery
-Only an operator with the sandbox access token can use `/sandbox-checkout/`. Save its generated recovery file before proceeding. It contains a bearer credential and must stay private. Reconcile retrieves the actual provider state; a browser success event alone never creates entitlement. There is no automatic email delivery in this release.
+The operator sandbox uses `/sandbox-checkout/`. Configured guest checkout uses `/checkout/` without an account or operator token; enable and test it according to PAYMENT_SETUP.md. Save its generated recovery file before proceeding. It contains a bearer credential and must stay private. Reconcile retrieves the actual provider state; a browser success event alone never creates entitlement. There is no automatic email delivery in this release.
 
 ## Periodic maintenance
 Review quota dashboards, security dependency alerts and contact/legal accuracy. Export backups before database changes. Check representative URLs in Search Console/Bing after genuine publishing changes. Use the Pages deployment history for rollbacks. Record outcomes, not assumed rankings or revenue. See MUSE_AUTOMATION.md for proposed content workflows.

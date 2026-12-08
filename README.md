@@ -11,11 +11,11 @@ npm run dev
 Open localhost:3000 on your own machine. In Codex Cloud, use its authenticated port-3000 preview. `npm run preview` serves the built output. Astro 7 preview runs a managed background process; `npx astro preview stop` stops it. Set `ASTRO_TELEMETRY_DISABLED=1` for direct Astro commands in restricted environments.
 
 ## What works
-- 24 original, digitally validated free designs; categories, search, favorites, detail pages and eight original guides.
+- 27 original, digitally validated free designs; categories, search, favorites, detail pages and eight original guides.
 - Individual piece colors, four palettes, deterministic color suggestions, undo/redo/reset, zoom/pan/fit, numbered/monochrome previews, rotation/mirroring and physical units.
 - Browser-local saves, strict project import/export, palette links and downloads: tiled actual-size A4/Letter/A3 PDFs, SVG and 2000px PNG.
 - Static metadata, image previews, canonical routes, image sitemap, public metadata JSON, staged indexing and search/training crawler separation.
-- Disabled-by-default Razorpay test integration, operator sandbox page, D1 migrations, server-side price/signature/capture checks, idempotent entitlement, refund revocation and expiring downloads.
+- Disabled-by-default Razorpay integration, guest checkout with automatic download/recovery, operator sandbox, D1 migrations, server-side price/signature/capture checks, idempotent entitlement, refund revocation and expiring downloads.
 
 ## Verify
 ```sh

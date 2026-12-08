@@ -1,0 +1,18 @@
+{
+  "id": "deco-fanfare",
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "arch1: acute angle 11.2°",
+    "arch2: acute angle 11.3°",
+    "arch3: acute angle 11.2°",
+    "arch4: acute angle 11.3°",
+    "arch5: acute angle 11.3°",
+    "arch6: acute angle 11.2°",
+    "arch7: acute angle 11.3°",
+    "arch8: acute angle 11.2°"
+  ],
+  "area": 8826.83435809779,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}
