@@ -2,7 +2,9 @@ import type { APIRoute } from 'astro';
 import { absolute } from '../config/site';
 export const GET: APIRoute = () =>
   new Response(
-    `# GlassPattern Studio
+    `# Stainora
+
+Design. Color. Create.
 
 Original stained glass patterns and a browser-based color planner. All 27 public patterns are free and digitally validated, not physically tested. Geometry checks do not establish fabrication safety. No account is required for free downloads; PDF, SVG and PNG generation runs locally.
 

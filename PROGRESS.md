@@ -1,4 +1,4 @@
-# GlassPattern Studio — resumable status
+# Stainora — resumable status
 
 Updated December 10, 2026. Audit started from `c32a1d8`. Authoritative specification: [GlassPattern_Codex_Master_Prompt.md](GlassPattern_Codex_Master_Prompt.md).
 
@@ -12,10 +12,15 @@ This audit fixed concave PDF clipping, inside-piece numbering, public-catalog pr
 
 ## External launch gates
 
-Cloudflare account authorization and final assigned pages.dev address are absent; no public deployment is claimed. Owner must provide a real support email and review legal/licensing/content details. Actual Razorpay test transactions, webhook delivery, merchant approval, tax/refund decisions and professionally reviewed premium products remain unverified. AdSense approval and a certified consent/ad adapter are not implemented or activated. No physical glass fabrication has been performed.
+Cloudflare account authorization and its assigned nameservers/Pages target are absent; the intended canonical domain is https://stainora.com; no public deployment is claimed. Owner must provide a real support email and review legal/licensing/content details. Actual Razorpay test transactions, webhook delivery, merchant approval, tax/refund decisions and professionally reviewed premium products remain unverified. AdSense approval and a certified consent/ad adapter are not implemented or activated. No physical glass fabrication has been performed.
 
 ## Resume instructions
 
 Inspect Git status and history before editing. Run `npm run verify`, `npm run check:site`, `npm run test:e2e`; the browser test server uses `--ignore-lock` to remain in the foreground. For edge checks start `npx wrangler pages dev dist --port 3002`, then run `npm run check:edge`. Build an indexable variant with `PUBLIC_INDEXING_ENABLED=true BUILD_OUT_DIR=.production npm run build` and inspect it separately. Use `LAUNCH_CHECKLIST.md` for remaining work, `MUSE_DEPLOYMENT_A_TO_Z.md` for browser-based deployment, and `PAYMENT_SETUP.md` before touching commerce.
 
 GitHub destination authorized by owner: `Boosad96/Glass-pattern-`. Confirm the final commit and push result rather than assuming the upload succeeded. No secrets belong in the repository or Muse prompts.
+
+## Stainora rebrand — December 10, 2026
+Resumed from 3287774. Rebranded the existing application (no rebuild) to Stainora / Design. Color. Create. Default production canonical and server origin: https://stainora.com. Added original leaded-glass logo/favicon/touch icon, regenerated social and download branding, exact homepage SEO title, permanent host-specific www redirect preparation, NORTHWEST_DNS_SETUP.md, SEARCH_LAUNCH.md and BRAND_GUIDE.md. Preserved patterns, project formats, local storage keys, commerce/security and disabled payment/ad flags. All 36 unit/integration tests and nine browser tests passed; production build/edge verification recorded in TEST_REPORT.md. No owner DNS/account change or live HTTPS validation has been performed.
+
+The fresh dependency audit found new css-what advisories. Pinned transitive override 8.1.0, exercised SVGO selector processing, and reran all checks; post-fix audit is clean. Stainora local mobile Lighthouse: 99/100/100/100, LCP 1.1s, CLS 0, TBT 120ms. These replace prior-brand measurements for this release and do not prove live-domain behavior.

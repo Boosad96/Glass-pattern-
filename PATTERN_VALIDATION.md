@@ -47,3 +47,6 @@ All 27 patterns were rerun through the geometry checker. No errors; cautions are
 | heart-of-light | Pass | 6 | No |
 | winter-fir | Pass | 2 | No |
 | deco-fanfare | Pass | 8 | No |
+
+## Stainora update
+Stainora rebrand, December 10: all 27 pattern geometries, piece IDs, dimensions and fabrication warnings are unchanged. Displayed provenance/publisher and PDF branding now use Stainora. Digital validation is still not physical testing.

@@ -67,7 +67,7 @@ export async function createPDF(
 ) {
   const doc = await PDFDocument.create();
   doc.setTitle(`${p.title} — actual-size glass pattern`);
-  doc.setAuthor('GlassPattern Studio');
+  doc.setAuthor('Stainora');
   const font = await doc.embedFont(StandardFonts.Helvetica);
   // Standard PDF fonts cannot encode arbitrary imported Unicode. Preserve the full
   // title in document metadata; use a bounded printable fallback on paper.
@@ -205,7 +205,7 @@ export async function createPDF(
     'Allow for waste, glass direction, foil/came, solder and your chosen technique.',
     'Use eye protection; handle sharp glass and solder with suitable training/ventilation.',
     'Personal and small-scale handmade use. Do not redistribute the digital files.',
-    'GlassPattern Studio | Pattern version ' + p.version + ' | ' + p.modified,
+    'Stainora | Pattern version ' + p.version + ' | ' + p.modified,
   ];
   lines.forEach((line, i) =>
     legend.drawText(line, { x: pt(15), y: pt(88 - i * 7), font, size: 8, color: ink }),

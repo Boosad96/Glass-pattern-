@@ -171,10 +171,7 @@ test('static HTML works without JavaScript; canonical, schema and 404', async ({
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Golden bloom');
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
     'href',
-    new URL(
-      '/patterns/golden-bloom/',
-      process.env.PUBLIC_SITE_URL || 'https://glasspattern.pages.dev',
-    ).href,
+    new URL('/patterns/golden-bloom/', process.env.PUBLIC_SITE_URL || 'https://stainora.com').href,
   );
   await expect(page.locator('meta[name=robots]')).toHaveAttribute(
     'content',
@@ -271,7 +268,7 @@ test('guest checkout verifies before automatic download and recovers without an 
   await page.getByRole('button', { name: 'Continue to secure checkout' }).click();
   await expect(page.locator('#sandbox-status')).toContainText('purchased pattern was downloaded');
   expect(downloads.map((d) => d.suggestedFilename())).toEqual([
-    'glasspattern-order-recovery.json',
+    'stainora-order-recovery.json',
     'purchased-pattern.json',
   ]);
   const recovery = await readFile((await downloads[0].path())!);
@@ -313,4 +310,16 @@ test('accessibility sweep across public pages, editor and checkout states', asyn
   await (
     await import('node:fs/promises')
   ).writeFile('artifacts/accessibility-sweep.json', JSON.stringify(results, null, 2));
+});
+
+test('Stainora branding, exact home title and canonical origin', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle('Stainora – Free Stained Glass Patterns & Pattern Maker');
+  await expect(page.getByRole('link', { name: 'Stainora home' })).toBeVisible();
+  await expect(page.locator('footer')).toContainText('Design. Color. Create.');
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+    'href',
+    new URL('/', process.env.PUBLIC_SITE_URL || 'https://stainora.com').href,
+  );
+  expect(await page.locator('body').innerText()).not.toContain('GlassPattern');
 });

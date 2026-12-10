@@ -7,6 +7,7 @@ import Logo from '../components/Logo.astro';
 import { site, absolute } from '../config/site';
 interface Props {
   title: string;
+  exactTitle?: boolean;
   description?: string;
   noindex?: boolean;
   image?: string;
@@ -14,6 +15,7 @@ interface Props {
 }
 const {
   title,
+  exactTitle = false,
   description = 'Discover original stained glass patterns. Make them your own with free color planning and printable templates, right in your browser.',
   noindex = false,
   image = '/images/social-preview.png',
@@ -47,8 +49,9 @@ const schemas = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#28594e" />
     <meta name="description" content={description} />
-    <title>{title} | {site.fullName}</title>
+    <title>{exactTitle ? title : `${title} | ${site.fullName}`}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
     <meta
       name="robots"
@@ -82,11 +85,9 @@ const schemas = [
     </a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="/" aria-label="GlassPattern. home">
+        <a class="brand" href="/" aria-label="Stainora home">
           <Logo />
-          <span>
-            GlassPattern<span class="brand-dot">.</span>
-          </span>
+          <span>Stainora</span>
         </a>
         <nav aria-label="Main navigation">
           {nav.map(([href, label]) => (
@@ -131,13 +132,9 @@ const schemas = [
         <div>
           <a class="brand" href="/">
             <Logo />
-            <span>GlassPattern.</span>
+            <span>Stainora</span>
           </a>
-          <p>
-            A little color. A little light.
-            <br />
-            Something you made.
-          </p>
+          <p>{site.tagline}</p>
         </div>
         <div>
           <h2>Make something</h2>
@@ -155,7 +152,7 @@ const schemas = [
         </div>
         <div>
           <h2>Our studio</h2>
-          <a href="/about/">About GlassPattern</a>
+          <a href="/about/">About Stainora</a>
           <a href="/contact/">Get in touch</a>
           <a href="/privacy-policy/">Privacy</a>
           <a href="/terms/">Terms</a>
@@ -163,7 +160,7 @@ const schemas = [
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>© {new Date().getFullYear()} GlassPattern Studio</span>
+        <span>© {new Date().getFullYear()} Stainora</span>
         <span>Made for curious hands & colorful windows.</span>
       </div>
     </footer>

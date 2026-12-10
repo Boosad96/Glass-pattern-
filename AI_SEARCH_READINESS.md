@@ -11,3 +11,6 @@ Keep private APIs protected regardless of crawler identity. Configure Cloudflare
 
 ## December 10 independent verification
 Public HTML, metadata and sitemap checks pass locally. Googlebot, Bingbot and OAI-SearchBot requests are tested against the local Cloudflare runtime without authentication; private APIs remain disabled/protected. Actual hosted crawl access and WAF policies require the owner deployment. No search indexing, AI citation or referral result has been observed or claimed. Small/duplicate collections are noindex; public detail pages provide original geometry specifications, cautions, provenance and related guidance.
+
+## Stainora production preparation — December 10, 2026
+Brand: Stainora. Tagline: Design. Color. Create. Intended canonical origin: https://stainora.com. All generated canonical, OG, schema, sitemap and public discovery URLs use this configured origin. See [SEARCH_LAUNCH.md](SEARCH_LAUNCH.md) for exact Search Console/Bing verification fields, crawler checks and disabled-by-default advertising requirements. See [NORTHWEST_DNS_SETUP.md](NORTHWEST_DNS_SETUP.md) for owner DNS/HTTPS verification; no live connection or indexing is claimed.

@@ -1,9 +1,9 @@
 export const site = {
-  name: 'GlassPattern',
-  fullName: 'GlassPattern Studio',
-  tagline: 'A little color. A little light. Something you made.',
+  name: 'Stainora',
+  fullName: 'Stainora',
+  tagline: 'Design. Color. Create.',
   owner: 'Abhishek Debsharma',
-  url: (import.meta.env.PUBLIC_SITE_URL || 'https://glasspattern.pages.dev').replace(/\/$/, ''),
+  url: (import.meta.env.PUBLIC_SITE_URL || 'https://stainora.com').replace(/\/$/, ''),
   contact: import.meta.env.PUBLIC_CONTACT_EMAIL || '',
   currency: 'USD',
   logo: '/favicon.svg',
@@ -19,6 +19,6 @@ export const site = {
   ads: false,
   analytics: false,
   social: { pinterest: '', instagram: '' },
-  updated: '2026-12-08',
+  updated: '2026-12-10',
 } as const;
 export const absolute = (path: string) => new URL(path, site.url).href;

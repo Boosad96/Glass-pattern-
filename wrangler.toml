@@ -1,10 +1,10 @@
-name = "glasspattern-studio"
+name = "stainora-studio"
 compatibility_date = "2026-12-08"
 pages_build_output_dir = "dist"
 
 [vars]
 PAYMENTS_MODE = "disabled"
-SITE_URL = "https://glasspattern.pages.dev"
+SITE_URL = "https://stainora.com"
 
 # Bind only after creating a free D1 database. Never commit actual secrets.
 # [[d1_databases]]

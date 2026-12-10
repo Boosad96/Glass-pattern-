@@ -538,7 +538,7 @@ export const patterns: Pattern[] = seeds.map(
         'Digital concept; fabrication review required. Inspect acute tips and concave cuts before choosing glass. The 250 mm minimum is a conservative digital screening size, not a physically verified minimum. Leading width is a preview, not a foil or came allowance.',
       license: 'Personal and small-scale handmade use; no redistribution of digital files.',
       provenance:
-        'Original procedural polygon layout authored for GlassPattern Studio. No third-party pattern or image used.',
+        'Original procedural polygon layout authored for Stainora. No third-party pattern or image used.',
       validation: 'Digitally validated',
       version: 1,
       created: '2026-12-08',

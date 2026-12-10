@@ -1,4 +1,4 @@
-# GlassPattern Studio
+# Stainora
 An original, static-first stained glass library and browser color studio for Abhishek Debsharma. Built from the supplied master prompt and warm ivory/teal visual references.
 
 ## Run locally
@@ -35,4 +35,7 @@ Browser checks use installed Chromium at `/usr/bin/chromium`, overridable with `
 - [SEO strategy](SEO_STRATEGY.md), [keyword map](KEYWORD_MAP.md), [AI search](AI_SEARCH_READINESS.md)
 
 ## Release boundaries
-No Cloudflare or GitHub account was connected to publish this project. The configured pages.dev origin is a placeholder until deployed. Staging is `noindex` by default. No real payment, merchant approval, tax setup, advertising approval, search indexing, physical glass test or revenue is claimed. All current patterns are free digital candidates. Production paid products require private reviewed definitions, operational support and a separate live-mode release review.
+Source is published at https://github.com/Boosad96/Glass-pattern-. The selected production origin is https://stainora.com; Cloudflare deployment, DNS and HTTPS are not yet verified. Staging is `noindex` by default. No real payment, merchant approval, tax setup, advertising approval, search indexing, physical glass test or revenue is claimed. All current patterns are free digital candidates. Production paid products require private reviewed definitions, operational support and a separate live-mode release review.
+
+## Stainora production identity
+**Design. Color. Create.** The exact home SEO title is “Stainora – Free Stained Glass Patterns & Pattern Maker”. See [NORTHWEST_DNS_SETUP.md](NORTHWEST_DNS_SETUP.md) for the custom-domain launch. Original project IDs, saved-project format and browser storage keys are preserved for compatibility. The historical master prompt remains unchanged; the owner’s December 10 Stainora naming/domain instruction supersedes its temporary branding.

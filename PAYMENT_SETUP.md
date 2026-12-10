@@ -39,3 +39,6 @@ Live mode is now implemented behind **all** of: `PAYMENTS_MODE=live`, `LIVE_CHEC
 ## Version-specific product approval
 
 Apply `migrations/0002_quality_approval.sql` after 0001. Products without a matching `pattern_approvals(pattern_id, version)` row are neither listed nor orderable, and current unapproved definitions are not downloadable. Record the real reviewer, evidence reference and approval date only after QA; no approval rows are supplied. Keep definitions immutable per version and increment version on every geometry change. Do not insert synthetic test approvals into production. All current 27 public designs remain free and have no commercial signoff.
+
+## Stainora update
+Stainora production preparation: SITE_URL=https://stainora.com; future webhook URL https://stainora.com/api/webhook. Hosted checkout branding and new recovery download filenames use Stainora. Existing recovery JSON formats and authorization checks remain compatible. Do not set live flags or add credentials merely because the domain was selected; actual merchant approval and sandbox verification remain required.

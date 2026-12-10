@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
+import { logoSVG } from '../src/lib/brand';
 import { patterns, palettes } from '../src/data/patterns';
 import { svgMarkup } from '../src/lib/svg';
 import { validatePattern } from '../src/lib/geometry';
@@ -19,7 +20,7 @@ for (const p of patterns) {
     .png()
     .toFile(`public/images/${p.slug}.png`);
   const base = Buffer.from(
-    `<svg width="600" height="900" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="900" fill="#f6f2e7"/><text x="300" y="90" font-family="Georgia" font-size="36" fill="#28594e" text-anchor="middle">${p.title.replace(/&/g, '&amp;')}</text><text x="300" y="760" font-family="sans-serif" font-size="20" fill="#526851" text-anchor="middle">Original stained glass pattern</text><text x="300" y="810" font-family="sans-serif" font-size="25" fill="#28594e" text-anchor="middle">GlassPattern Studio</text></svg>`,
+    `<svg width="600" height="900" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="900" fill="#f6f2e7"/><text x="300" y="90" font-family="Georgia" font-size="36" fill="#28594e" text-anchor="middle">${p.title.replace(/&/g, '&amp;')}</text><text x="300" y="760" font-family="sans-serif" font-size="20" fill="#526851" text-anchor="middle">Original stained glass pattern</text><text x="300" y="855" font-family="sans-serif" font-size="18" fill="#28594e" text-anchor="middle">stainora.com</text><text x="300" y="810" font-family="sans-serif" font-size="25" fill="#28594e" text-anchor="middle">Stainora</text></svg>`,
   );
   await sharp(base)
     .composite([
@@ -47,10 +48,15 @@ for (const [name, pal] of [
 await writeFile('public/images/print-study.svg', svgMarkup(patterns[4], undefined, true, true));
 await sharp(
   Buffer.from(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#faf8f2"/><text x="70" y="180" font-family="Georgia" font-size="58" fill="#28594e">Beautiful glass.</text><text x="70" y="255" font-family="Georgia" font-size="58" fill="#28594e">Made yours.</text><text x="70" y="380" font-family="sans-serif" font-size="26" fill="#28594e">Original patterns. Your colors.</text><text x="70" y="550" font-family="sans-serif" font-size="28" fill="#28594e">GlassPattern Studio</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#faf8f2"/><text x="70" y="180" font-family="Georgia" font-size="58" fill="#28594e">Beautiful glass.</text><text x="70" y="255" font-family="Georgia" font-size="58" fill="#28594e">Made yours.</text><text x="70" y="380" font-family="sans-serif" font-size="26" fill="#28594e">Design. Color. Create.</text><text x="70" y="550" font-family="sans-serif" font-size="40" fill="#28594e">Stainora</text></svg>`,
   ),
 )
   .composite([
+    {
+      input: await sharp(Buffer.from(logoSVG)).resize(65, 76).png().toBuffer(),
+      left: 70,
+      top: 425,
+    },
     {
       input: await sharp(Buffer.from(svgMarkup(p)))
         .resize(480, 480)
@@ -62,10 +68,12 @@ await sharp(
   ])
   .png()
   .toFile('public/images/social-preview.png');
-await writeFile(
-  'public/favicon.svg',
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 44"><path d="M20 2 38 12v20L20 42 2 32V12Z" fill="#e8d4a2" stroke="#28594e" stroke-width="2"/><path d="M20 2v40M2 12l36 20M38 12 2 32" stroke="#28594e" stroke-width="2"/></svg>',
-);
+await writeFile('public/favicon.svg', logoSVG);
+await writeFile('public/images/stainora-mark.svg', logoSVG);
+await sharp(Buffer.from(logoSVG))
+  .resize(180, 180, { fit: 'contain', background: '#faf8f2' })
+  .png()
+  .toFile('public/apple-touch-icon.png');
 console.log(
   `Generated previews, PNGs, share cards and validation reports for ${patterns.length} original patterns.`,
 );

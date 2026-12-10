@@ -3,7 +3,7 @@
 Open the site, choose a pattern, then Make this pattern yours. In the studio, tap a piece and use the color picker or a palette. The Size tab contains physical size, rotate/mirror and project import/export. Download contains paper size, overlap, piece numbering and monochrome templates. Save project stores one draft per pattern on that device; Export project creates a portable JSON backup.
 
 ## Branding and contact
-Edit `src/config/site.ts` through your editor or GitHub's file editor. The logo component is `src/components/Logo.astro`; favicon generation is in `scripts/assets.ts`. Configure PUBLIC_SITE_URL and PUBLIC_CONTACT_EMAIL in the Pages dashboard. No real domain, support mailbox, social profile, analytics ID or publisher ID has been invented.
+Edit `src/config/site.ts` through your editor or GitHub's file editor. The logo component is `src/components/Logo.astro`; favicon generation is in `scripts/assets.ts`. Configure PUBLIC_SITE_URL and PUBLIC_CONTACT_EMAIL in the Pages dashboard. The selected domain is https://stainora.com. Support mailbox, social profiles, analytics and publisher IDs still require real owner values. The shared logo source is src/lib/brand.ts; it generates the header mark, favicon and social-card mark.
 
 ## Add a pattern safely
 1. Add a unique original definition and useful description in `src/data/patterns.ts`. Use the types in `src/lib/types.ts`. Describe shape, color rhythm and construction constraints honestly.

@@ -145,7 +145,7 @@ import Layout from '../layouts/Layout.astro';
       activateRecovery();
       fileDownload(
         new Blob([JSON.stringify(recovery)], { type: 'application/json' }),
-        'glasspattern-order-recovery.json',
+        'stainora-order-recovery.json',
       );
       message(
         mode === 'test'
@@ -166,7 +166,7 @@ import Layout from '../layouts/Layout.astro';
         order_id: order.providerOrderId,
         amount: order.amount,
         currency: order.currency,
-        name: 'GlassPattern Studio',
+        name: 'Stainora',
         description:
           mode === 'test' ? 'TEST MODE — no real sale' : 'One-time digital pattern purchase',
         handler: async (response: any) => {
@@ -207,7 +207,7 @@ import Layout from '../layouts/Layout.astro';
       if (recovery)
         fileDownload(
           new Blob([JSON.stringify(recovery)], { type: 'application/json' }),
-          'glasspattern-order-recovery.json',
+          'stainora-order-recovery.json',
         );
     });
     get<HTMLInputElement>('load-recovery').addEventListener('change', async (e) => {

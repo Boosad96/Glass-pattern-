@@ -1,0 +1,2 @@
+# Host-specific static fallback; configure the zone redirect rule for /api/* too.
+https://www.stainora.com/* https://stainora.com/:splat 301

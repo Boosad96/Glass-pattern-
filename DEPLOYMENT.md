@@ -1,7 +1,7 @@
 # Deployment and free-tier operation
 ## Free static release
 1. Create an owner-controlled GitHub repository and push this source. Connect it in Cloudflare Pages; choose no framework preset if necessary, build `npm ci && npm run build`, output `dist`, Node 24+.
-2. Set `PUBLIC_SITE_URL` to the exact assigned `https://YOUR-PROJECT.pages.dev` origin. This changes canonicals, schema, sharing and sitemap URLs at build time. Set `PUBLIC_CONTACT_EMAIL` to a verified public support mailbox and review public legal pages.
+2. Set `PUBLIC_SITE_URL=https://stainora.com` and server `SITE_URL=https://stainora.com`. The assigned pages.dev address is a hosting endpoint, not the canonical brand domain. This changes canonicals, schema, sharing and sitemap URLs at build time. Set `PUBLIC_CONTACT_EMAIL` to a verified public support mailbox and review public legal pages.
 3. Leave `PUBLIC_INDEXING_ENABLED=false` for previews. Set it to `true` only for the reviewed production branch. Leave all payment/ad/analytics flags disabled for the free launch.
 4. Deploy after `npm run verify`, browser and link checks pass. Inspect real production HTML, status codes and `_headers`. The `_routes.json` invokes functions only for `/api/*`; ordinary page views and editing do not access D1.
 5. Configure Pages preview deployments to remain noindex. Check both the HTML robot directive and any Cloudflare `X-Robots-Tag`. Staging sitemap is intentionally empty. Never block CSS/JS/images to implement noindex.
@@ -32,6 +32,9 @@ Use the Pages dashboard to restore the last known good deployment. Keep database
 
 ## Browser-only owner handoff and audit update
 
-Follow [MUSE_DEPLOYMENT_A_TO_Z.md](MUSE_DEPLOYMENT_A_TO_Z.md) for the exact GitHub repository, dashboard fields, production/preview indexing separation and the optional manual Actions workflow. Cloudflare credentials are absent here: the public production deployment and its real host remain unverified. No custom domain, payment credentials or D1 database is required for the free site.
+Follow [MUSE_DEPLOYMENT_A_TO_Z.md](MUSE_DEPLOYMENT_A_TO_Z.md) for the exact GitHub repository, dashboard fields, production/preview indexing separation and the optional manual Actions workflow. Cloudflare credentials are absent here: the public production deployment and its real host remain unverified. No payment credentials or D1 database is required for the free site. The selected custom domain is stainora.com; DNS and HTTPS remain unverified.
 
 On December 8, 2026 the official Pages, Workers and D1 limits pages were fetched again: Pages Free 500 builds/month, 20,000 files, 25 MiB per asset; Workers Free 100,000 requests/day and 10 ms CPU; D1 Free 10 databases, 500 MB each, 5 GB account storage and 7-day Time Travel. Do not upgrade automatically. Static public requests bypass Functions through `_routes.json`; browser exports use no server generation. Free-tier saturation can still reject requests. The commerce workload has not been benchmarked on live Cloudflare CPU and is disabled.
+
+## Stainora production domain
+Follow [NORTHWEST_DNS_SETUP.md](NORTHWEST_DNS_SETUP.md) for registrar delegation, exact DNS record types, apex/www Pages bindings, a path/query-preserving 301 rule, TLS, rollback considerations and live verification. Keep the selected canonical origin fixed while testing pages.dev. The brand is Stainora; tagline: Design. Color. Create. Nameservers and the Pages target must come from the owner dashboard.

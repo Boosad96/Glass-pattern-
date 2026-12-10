@@ -1,0 +1,98 @@
+
+> stainora-studio@0.1.0 build
+> node --import tsx scripts/assets.ts && ASTRO_TELEMETRY_DISABLED=1 astro build
+
+Generated previews, PNGs, share cards and validation reports for 27 original patterns.
+08:12:00 [types] Generated 49ms
+08:12:00 [build] output: "static"
+08:12:00 [build] mode: "static"
+08:12:00 [build] directory: /workspace/glasspattern/.production/
+08:12:00 [build] Collecting build info...
+08:12:00 [build] ✓ Completed in 96ms.
+08:12:00 [build] Building static entrypoints...
+08:12:01 [vite] ✓ built in 240ms
+08:12:01 [vite] ✓ built in 353ms
+08:12:01 [build] Rearranging server assets...
+
+ generating static routes
+08:12:01   ├─ /404.html (+20ms)
+08:12:01   ├─ /catalog.json (+3ms)
+08:12:01   ├─ /checkout/index.html (+3ms)
+08:12:01   ├─ /editor/index.html (+4ms)
+08:12:01   ├─ /guides/choosing-your-first-pattern/index.html (+3ms)
+08:12:01   ├─ /guides/print-actual-size/index.html (+2ms)
+08:12:01   ├─ /guides/choosing-a-palette/index.html (+2ms)
+08:12:01   ├─ /guides/reading-a-pattern/index.html (+2ms)
+08:12:01   ├─ /guides/resizing-patterns/index.html (+2ms)
+08:12:01   ├─ /guides/numbering-and-materials/index.html (+2ms)
+08:12:01   ├─ /guides/geometric-patterns/index.html (+1ms)
+08:12:01   ├─ /guides/tiled-printing/index.html (+1ms)
+08:12:01   ├─ /guides/index.html (+2ms)
+08:12:01   ├─ /llms.txt (+1ms)
+08:12:01   ├─ /patterns/free/index.html (+4ms)
+08:12:01   ├─ /patterns/beginner/index.html (+2ms)
+08:12:01   ├─ /patterns/geometric/index.html (+2ms)
+08:12:01   ├─ /patterns/flowers/index.html (+1ms)
+08:12:01   ├─ /patterns/butterflies/index.html (+1ms)
+08:12:01   ├─ /patterns/birds/index.html (+1ms)
+08:12:01   ├─ /patterns/botanical/index.html (+1ms)
+08:12:01   ├─ /patterns/seasonal/index.html (+1ms)
+08:12:01   ├─ /patterns/mountains/index.html (+1ms)
+08:12:01   ├─ /patterns/sun-moon/index.html (+1ms)
+08:12:01   ├─ /patterns/suncatchers/index.html (+2ms)
+08:12:01   ├─ /patterns/window-panels/index.html (+1ms)
+08:12:01   ├─ /patterns/abstract/index.html (+1ms)
+08:12:01   ├─ /patterns/christmas/index.html (+1ms)
+08:12:01   ├─ /patterns/valentines-day/index.html (+1ms)
+08:12:01   ├─ /patterns/art-deco/index.html (+1ms)
+08:12:01   ├─ /patterns/golden-bloom/index.html (+39ms)
+08:12:01   ├─ /patterns/alpine-morning/index.html (+3ms)
+08:12:01   ├─ /patterns/painted-wings/index.html (+19ms)
+08:12:01   ├─ /patterns/fern-and-light/index.html (+4ms)
+08:12:01   ├─ /patterns/daisy-day/index.html (+3ms)
+08:12:01   ├─ /patterns/blue-hour/index.html (+2ms)
+08:12:01   ├─ /patterns/rose-window/index.html (+3ms)
+08:12:01   ├─ /patterns/little-wren/index.html (+2ms)
+08:12:01   ├─ /patterns/amber-leaf/index.html (+2ms)
+08:12:01   ├─ /patterns/monarch-study/index.html (+2ms)
+08:12:01   ├─ /patterns/winter-star/index.html (+2ms)
+08:12:01   ├─ /patterns/petal-pink/index.html (+2ms)
+08:12:01   ├─ /patterns/tidal-window/index.html (+2ms)
+08:12:01   ├─ /patterns/garden-orbit/index.html (+3ms)
+08:12:01   ├─ /patterns/sunflower-hour/index.html (+2ms)
+08:12:01   ├─ /patterns/swallow-sky/index.html (+1ms)
+08:12:01   ├─ /patterns/solstice/index.html (+2ms)
+08:12:01   ├─ /patterns/copper-wings/index.html (+2ms)
+08:12:01   ├─ /patterns/desert-ridge/index.html (+2ms)
+08:12:01   ├─ /patterns/clover-circle/index.html (+2ms)
+08:12:01   ├─ /patterns/festival-light/index.html (+3ms)
+08:12:01   ├─ /patterns/dove-at-dawn/index.html (+8ms)
+08:12:01   ├─ /patterns/prairie-grid/index.html (+2ms)
+08:12:01   ├─ /patterns/spring-wings/index.html (+4ms)
+08:12:01   ├─ /patterns/heart-of-light/index.html (+2ms)
+08:12:01   ├─ /patterns/winter-fir/index.html (+3ms)
+08:12:01   ├─ /patterns/deco-fanfare/index.html (+4ms)
+08:12:01   ├─ /patterns/index.html (+3ms)
+08:12:01   ├─ /pricing/index.html (+2ms)
+08:12:01   ├─ /robots.txt (+1ms)
+08:12:01   ├─ /sandbox-checkout/index.html (+2ms)
+08:12:01   ├─ /sitemap.xml (+2ms)
+08:12:01   ├─ /tools/index.html (+2ms)
+08:12:01   ├─ /about/index.html (+2ms)
+08:12:01   ├─ /contact/index.html (+1ms)
+08:12:01   ├─ /privacy-policy/index.html (+1ms)
+08:12:01   ├─ /terms/index.html (+1ms)
+08:12:01   ├─ /refund-policy/index.html (+1ms)
+08:12:01   ├─ /license/index.html (+1ms)
+08:12:01   ├─ /help/index.html (+1ms)
+08:12:01   ├─ /index.html (+3ms)
+08:12:01 ✓ Completed in 268ms.
+
+08:12:01 [build] ✓ Completed in 977ms.
+08:12:01 [build] 67 page(s) built in 1.08s
+08:12:01 [build] Complete!
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -131,7 +131,7 @@ import Layout from '../layouts/Layout.astro';
       activateRecovery();
       fileDownload(
         new Blob([JSON.stringify(recovery)], { type: 'application/json' }),
-        'glasspattern-test-recovery.json',
+        'stainora-test-recovery.json',
       );
       message('Recovery file generated. Opening Razorpay TEST checkout…');
       if (!(window as any).Razorpay)
@@ -148,7 +148,7 @@ import Layout from '../layouts/Layout.astro';
         order_id: order.providerOrderId,
         amount: order.amount,
         currency: order.currency,
-        name: 'GlassPattern test sandbox',
+        name: 'Stainora test sandbox',
         description: 'TEST MODE — no real sale',
         handler: async (response: any) => {
           try {
@@ -182,7 +182,7 @@ import Layout from '../layouts/Layout.astro';
       if (recovery)
         fileDownload(
           new Blob([JSON.stringify(recovery)], { type: 'application/json' }),
-          'glasspattern-test-recovery.json',
+          'stainora-test-recovery.json',
         );
     });
     get<HTMLInputElement>('load-recovery').addEventListener('change', async (e) => {

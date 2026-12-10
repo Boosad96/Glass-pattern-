@@ -2,11 +2,11 @@ export const info = [
   {
     slug: 'about',
     headline: 'Made for curious hands & colorful windows.',
-    title: 'About GlassPattern Studio',
+    title: 'About Stainora',
     sections: [
       [
         'A small studio, a useful tool',
-        'GlassPattern Studio is an English-first stained glass design project by Abhishek Debsharma. It combines original vector patterns with local browser tools for exploring colors and creating printable references.',
+        'Stainora is an English-first stained glass design project by Abhishek Debsharma. It combines original vector patterns with local browser tools for exploring colors and creating printable references.',
       ],
       [
         'Original by design',
@@ -29,7 +29,7 @@ export const info = [
     sections: [
       [
         'Studio owner',
-        'GlassPattern Studio is operated by Abhishek Debsharma. A public support address has not yet been configured for this prelaunch build.',
+        'Stainora is operated by Abhishek Debsharma. A public support address has not yet been configured for this prelaunch build.',
       ],
       [
         'For now, start with help',
@@ -83,7 +83,7 @@ export const info = [
       ],
       [
         'Ownership and permitted use',
-        'Original pattern files remain the intellectual property of GlassPattern Studio. The pattern license grants specified personal and small-scale handmade use. Do not redistribute digital files, impersonate the owner, abuse endpoints or use the site unlawfully.',
+        'Original pattern files remain the intellectual property of Stainora. The pattern license grants specified personal and small-scale handmade use. Do not redistribute digital files, impersonate the owner, abuse endpoints or use the site unlawfully.',
       ],
       [
         'Availability and legal rights',
@@ -125,7 +125,7 @@ export const info = [
     sections: [
       [
         'Permission granted',
-        'You may download, print, recolor and resize the current free patterns for personal projects. You may sell small-scale physical handmade glass pieces you personally make using these designs. Attribution to GlassPattern Studio is appreciated but not required for physical handmade pieces.',
+        'You may download, print, recolor and resize the current free patterns for personal projects. You may sell small-scale physical handmade glass pieces you personally make using these designs. Attribution to Stainora is appreciated but not required for physical handmade pieces.',
       ],
       [
         'What is not permitted',
@@ -141,7 +141,7 @@ export const info = [
       ],
       [
         'Scope and date',
-        'This license applies to the current free GlassPattern pattern library, version 1, published December 8, 2026. It does not override licenses for software dependencies. Future premium products must display their own applicable license before purchase.',
+        'This license applies to the current free Stainora pattern library, version 1, published December 8, 2026. It does not override licenses for software dependencies. Future premium products must display their own applicable license before purchase.',
       ],
     ],
   },

@@ -21,9 +21,11 @@
 
 ## 3. External requirements that only the owner can complete
 
-- Cloudflare Free account/project authorization and the actual pages.dev address. No paid service is required for free launch.
+- Cloudflare Free account/project authorization, assigned nameservers/Pages target, and verified stainora.com DNS/HTTPS with the www 301. No paid service is required for free launch.
 - Real monitored contact mailbox; factual owner/business identity; legal, licensing, tax and refund review appropriate to the markets served.
 - Physical pattern testing by a competent maker before making physical-testing claims; documented commercial product signoff before any sale.
 - Razorpay merchant/KYC/digital-product/international approval, supported currencies, settlement details and secure test/live credentials if selling later.
 - AdSense publisher approval and regional consent decisions if advertising later. Advertising stays disabled.
 - Search Console/Bing ownership verification and genuine query data for demand validation. Rankings, indexing, citations, traffic and revenue are not guaranteed.
+
+Stainora rebrand: completed in source with original logo/favicon, exact SEO title and intended https://stainora.com canonical origin. Domain connection is still unverified. Follow NORTHWEST_DNS_SETUP.md and SEARCH_LAUNCH.md.

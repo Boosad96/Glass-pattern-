@@ -1,0 +1,178 @@
+
+> stainora-studio@0.1.0 verify
+> npm run check && npm test && npm run validate && npm run build
+
+
+> stainora-studio@0.1.0 check
+> ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit -p tsconfig.server.json
+
+08:11:11 [vite] Re-optimizing dependencies because lockfile has changed
+08:11:11 [types] Generated 245ms
+08:11:11 [check] Getting diagnostics for Astro files in /workspace/glasspattern...
+Result (38 files):
+- 0 errors
+- 0 warnings
+- 0 hints
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> stainora-studio@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/glasspattern
+
+
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+   Start at  08:11:19
+   Duration  1.13s (tests 44%, import 32%, transform 23%, worker 1%)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> stainora-studio@0.1.0 validate
+> node --import tsx scripts/validate.ts
+
+PASS golden-bloom: 0 fabrication cautions
+PASS alpine-morning: 6 fabrication cautions
+PASS painted-wings: 7 fabrication cautions
+PASS fern-and-light: 0 fabrication cautions
+PASS daisy-day: 0 fabrication cautions
+PASS blue-hour: 6 fabrication cautions
+PASS rose-window: 0 fabrication cautions
+PASS little-wren: 0 fabrication cautions
+PASS amber-leaf: 0 fabrication cautions
+PASS monarch-study: 7 fabrication cautions
+PASS winter-star: 0 fabrication cautions
+PASS petal-pink: 0 fabrication cautions
+PASS tidal-window: 0 fabrication cautions
+PASS garden-orbit: 0 fabrication cautions
+PASS sunflower-hour: 0 fabrication cautions
+PASS swallow-sky: 0 fabrication cautions
+PASS solstice: 0 fabrication cautions
+PASS copper-wings: 0 fabrication cautions
+PASS desert-ridge: 5 fabrication cautions
+PASS clover-circle: 0 fabrication cautions
+PASS festival-light: 0 fabrication cautions
+PASS dove-at-dawn: 2 fabrication cautions
+PASS prairie-grid: 0 fabrication cautions
+PASS spring-wings: 0 fabrication cautions
+PASS heart-of-light: 6 fabrication cautions
+PASS winter-fir: 2 fabrication cautions
+PASS deco-fanfare: 8 fabrication cautions
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> stainora-studio@0.1.0 build
+> node --import tsx scripts/assets.ts && ASTRO_TELEMETRY_DISABLED=1 astro build
+
+Generated previews, PNGs, share cards and validation reports for 27 original patterns.
+08:11:23 [types] Generated 51ms
+08:11:23 [build] output: "static"
+08:11:23 [build] mode: "static"
+08:11:23 [build] directory: /workspace/glasspattern/dist/
+08:11:23 [build] Collecting build info...
+08:11:23 [build] ✓ Completed in 102ms.
+08:11:23 [build] Building static entrypoints...
+08:11:24 [vite] ✓ built in 365ms
+08:11:24 [vite] ✓ built in 362ms
+08:11:24 [build] Rearranging server assets...
+
+ generating static routes
+08:11:24   ├─ /404.html (+20ms)
+08:11:24   ├─ /catalog.json (+10ms)
+08:11:24   ├─ /checkout/index.html (+11ms)
+08:11:24   ├─ /editor/index.html (+7ms)
+08:11:24   ├─ /guides/choosing-your-first-pattern/index.html (+4ms)
+08:11:24   ├─ /guides/print-actual-size/index.html (+2ms)
+08:11:24   ├─ /guides/choosing-a-palette/index.html (+2ms)
+08:11:24   ├─ /guides/reading-a-pattern/index.html (+2ms)
+08:11:24   ├─ /guides/resizing-patterns/index.html (+2ms)
+08:11:24   ├─ /guides/numbering-and-materials/index.html (+2ms)
+08:11:24   ├─ /guides/geometric-patterns/index.html (+2ms)
+08:11:24   ├─ /guides/tiled-printing/index.html (+2ms)
+08:11:24   ├─ /guides/index.html (+3ms)
+08:11:24   ├─ /llms.txt (+2ms)
+08:11:24   ├─ /patterns/free/index.html (+6ms)
+08:11:24   ├─ /patterns/beginner/index.html (+3ms)
+08:11:24   ├─ /patterns/geometric/index.html (+3ms)
+08:11:24   ├─ /patterns/flowers/index.html (+2ms)
+08:11:24   ├─ /patterns/butterflies/index.html (+2ms)
+08:11:24   ├─ /patterns/birds/index.html (+2ms)
+08:11:24   ├─ /patterns/botanical/index.html (+2ms)
+08:11:24   ├─ /patterns/seasonal/index.html (+2ms)
+08:11:24   ├─ /patterns/mountains/index.html (+2ms)
+08:11:24   ├─ /patterns/sun-moon/index.html (+2ms)
+08:11:24   ├─ /patterns/suncatchers/index.html (+3ms)
+08:11:24   ├─ /patterns/window-panels/index.html (+2ms)
+08:11:24   ├─ /patterns/abstract/index.html (+2ms)
+08:11:24   ├─ /patterns/christmas/index.html (+2ms)
+08:11:24   ├─ /patterns/valentines-day/index.html (+2ms)
+08:11:24   ├─ /patterns/art-deco/index.html (+2ms)
+08:11:24   ├─ /patterns/golden-bloom/index.html (+53ms)
+08:11:24   ├─ /patterns/alpine-morning/index.html (+23ms)
+08:11:24   ├─ /patterns/painted-wings/index.html (+4ms)
+08:11:24   ├─ /patterns/fern-and-light/index.html (+3ms)
+08:11:24   ├─ /patterns/daisy-day/index.html (+5ms)
+08:11:24   ├─ /patterns/blue-hour/index.html (+3ms)
+08:11:24   ├─ /patterns/rose-window/index.html (+5ms)
+08:11:25   ├─ /patterns/little-wren/index.html (+3ms)
+08:11:25   ├─ /patterns/amber-leaf/index.html (+2ms)
+08:11:25   ├─ /patterns/monarch-study/index.html (+3ms)
+08:11:25   ├─ /patterns/winter-star/index.html (+4ms)
+08:11:25   ├─ /patterns/petal-pink/index.html (+2ms)
+08:11:25   ├─ /patterns/tidal-window/index.html (+2ms)
+08:11:25   ├─ /patterns/garden-orbit/index.html (+4ms)
+08:11:25   ├─ /patterns/sunflower-hour/index.html (+5ms)
+08:11:25   ├─ /patterns/swallow-sky/index.html (+2ms)
+08:11:25   ├─ /patterns/solstice/index.html (+3ms)
+08:11:25   ├─ /patterns/copper-wings/index.html (+3ms)
+08:11:25   ├─ /patterns/desert-ridge/index.html (+4ms)
+08:11:25   ├─ /patterns/clover-circle/index.html (+2ms)
+08:11:25   ├─ /patterns/festival-light/index.html (+2ms)
+08:11:25   ├─ /patterns/dove-at-dawn/index.html (+9ms)
+08:11:25   ├─ /patterns/prairie-grid/index.html (+2ms)
+08:11:25   ├─ /patterns/spring-wings/index.html (+7ms)
+08:11:25   ├─ /patterns/heart-of-light/index.html (+2ms)
+08:11:25   ├─ /patterns/winter-fir/index.html (+3ms)
+08:11:25   ├─ /patterns/deco-fanfare/index.html (+4ms)
+08:11:25   ├─ /patterns/index.html (+3ms)
+08:11:25   ├─ /pricing/index.html (+4ms)
+08:11:25   ├─ /robots.txt (+5ms)
+08:11:25   ├─ /sandbox-checkout/index.html (+5ms)
+08:11:25   ├─ /sitemap.xml (+5ms)
+08:11:25   ├─ /tools/index.html (+3ms)
+08:11:25   ├─ /about/index.html (+3ms)
+08:11:25   ├─ /contact/index.html (+2ms)
+08:11:25   ├─ /privacy-policy/index.html (+3ms)
+08:11:25   ├─ /terms/index.html (+2ms)
+08:11:25   ├─ /refund-policy/index.html (+2ms)
+08:11:25   ├─ /license/index.html (+1ms)
+08:11:25   ├─ /help/index.html (+2ms)
+08:11:25   ├─ /index.html (+4ms)
+08:11:25 ✓ Completed in 363ms.
+
+08:11:25 [build] ✓ Completed in 1.19s.
+08:11:25 [build] 67 page(s) built in 1.30s
+08:11:25 [build] Complete!
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

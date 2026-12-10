@@ -10,6 +10,7 @@ import {
   suggestColors,
   fileDownload,
 } from '../lib/project';
+import { site } from '../config/site';
 import { exportSVG } from '../lib/svg';
 import type { Paper } from '../lib/pdf';
 import { parseDefinition } from '../lib/definition';
@@ -142,7 +143,7 @@ export default function Editor() {
       setSelected(0);
       setStatus('Project imported.');
     } catch {
-      setStatus('Invalid project file. Please import an unmodified GlassPattern JSON project.');
+      setStatus('Invalid project file. Please import an unmodified Stainora JSON project.');
     }
     if (fileInput.current) fileInput.current.value = '';
   };
@@ -214,9 +215,9 @@ export default function Editor() {
         ctx.font = '60px sans-serif';
         ctx.fillText('My colors. My next glass project.', 1000, 2450, 1800);
         ctx.font = '72px Georgia';
-        ctx.fillText('GlassPattern Studio', 1000, 2640, 1800);
+        ctx.fillText('Stainora', 1000, 2640, 1800);
         ctx.font = '44px sans-serif';
-        ctx.fillText(window.location.host, 1000, 2760, 1800);
+        ctx.fillText(new URL(site.url).host, 1000, 2760, 1800);
         ctx.font = '34px sans-serif';
         ctx.fillText('Digital color study • review before cutting', 1000, 2880, 1800);
       } else ctx.drawImage(img, 0, 0, 2000, 2000);

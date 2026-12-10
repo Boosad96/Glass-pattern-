@@ -1,4 +1,12 @@
-# Independent verification report
+# Stainora rebrand verification — December 10, 2026
+
+Current rebrand results: 36 unit/integration tests pass; nine Playwright tests pass, including the exact homepage title, Stainora header/tagline and canonical URL. All nine accessibility states remain free of axe violations. Type checks: zero errors/warnings. All 27 geometry checks pass. Both staging and indexable production builds succeed; 67 HTML pages and 3,084 internal references pass the site checker. The indexable sitemap contains 57 canonical stainora.com URLs. No old GlassPattern branding/domain remains in generated public HTML. Robots references https://stainora.com/sitemap.xml; optional llms.txt and public metadata use Stainora. Local Cloudflare edge checks pass; live DNS, HTTPS and the actual zone redirect have not been verified.
+
+Branding updates do not change project/recovery formats, private geometry handling, approval gates or payment verification. Live payments, ads and analytics remain disabled. Public snapshots in docs/screenshots now show the actual Stainora build. New logs: artifacts/stainora-verification.log and artifacts/stainora-production-build.log.
+
+The sections below retain the prior audit's detailed scope and historical measurements; the current counts above supersede older browser/link counts.
+
+## Previous independent verification report
 
 Audit baseline: `c32a1d8`. Executed in the shared Linux workspace, December 8–10, 2026. Node 24, Chromium and pinned repository dependencies. Results describe local code/builds, not a deployed production service.
 
@@ -33,3 +41,7 @@ The first fresh Playwright startup exited early because Astro auto-backgrounded 
 ## Evidence and limits
 
 Actual screenshots are in `docs/screenshots/` and full generated artifacts in `artifacts/`; CI uploads verification artifacts. Payment tests use an actual SQLite schema with a mocked Razorpay API and a test-only hosted-checkout fixture. They do not establish actual merchant approval, provider sandbox/webhook connectivity or live delivery. Local Cloudflare emulation does not prove hosted WAF/bot access, CPU capacity or DNS/HTTPS configuration. No physical printing measurement or glass fabrication was performed; PDF dimensions were checked programmatically. Automated accessibility is not a complete manual assistive-technology audit. Search keyword demand was not independently measured. A third-party reference request returned 403 and was not used as evidence.
+
+## Final Stainora measurements and dependency check
+
+The rebranded indexable homepage measured **99 Performance / 100 Accessibility / 100 Best Practices / 100 SEO**, LCP **1.1s**, CLS **0**, TBT **120ms** in a local Lighthouse mobile simulation. Raw report: `artifacts/stainora-lighthouse-mobile.json`. These are local measurements, not live stainora.com results or real-user INP. A fresh npm audit initially identified four moderate transitive findings through css-what; the pinned 8.1.0 override resolves them. Post-fix audit: **zero vulnerabilities**, with SVGO selector integration exercised and the full suite rerun.

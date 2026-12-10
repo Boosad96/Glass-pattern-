@@ -4,7 +4,7 @@ Intent-led map, authored December 8, 2026. No search volume, keyword difficulty 
 
 | URL | Intent | Title | Primary term | Secondary terms | Useful content | Internal links | Monetization | Volume / source |
 |---|---|---|---|---|---|---|---|---|
-| / | Discover & begin | Beautiful stained glass patterns. Made yours. | stained glass patterns | free patterns, color planning | Original art, collections, editor, FAQs | Library, editor, guides | Free; future editions | Not verified |
+| / | Discover & begin | Stainora – Free Stained Glass Patterns & Pattern Maker | stained glass patterns | free patterns, color planning | Original art, collections, editor, FAQs | Library, editor, guides | Free; future editions | Not verified |
 | /patterns/ | Browse | Original stained glass patterns | stained glass patterns | printable stained glass patterns | 27 distinct designs and search | Categories, detail pages | Free | Not verified |
 | /editor/ | Create | Free stained glass color planner & pattern studio | stained glass pattern maker | color planner, printable PDF | Local editing & export; noindex variant route | Details, help | Free | Not verified |
 | /patterns/free/ | Browse specific collection | All free patterns | free stained glass patterns | original patterns, printable templates | Original designs, ready for your colors. | Relevant details, all collections | Free | Not verified |

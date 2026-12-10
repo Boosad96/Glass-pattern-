@@ -5,7 +5,7 @@ const rows = [
   [
     '/',
     'Discover & begin',
-    'Beautiful stained glass patterns. Made yours.',
+    'Stainora – Free Stained Glass Patterns & Pattern Maker',
     'stained glass patterns',
     'free patterns, color planning',
     'Original art, collections, editor, FAQs',
