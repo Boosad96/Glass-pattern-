@@ -240,3 +240,15 @@ it('rejects oversized authenticated input and expired action tokens', async () =
     409,
   );
 });
+
+it('does not report a revoked entitlement as unlocked on an idempotent retry', async () => {
+  const { owner } = await earned();
+  const redemption = { patternId: 'private', version: 1, requestKey: crypto.randomUUID() };
+  expect((await call('redeem', owner.cookie, redemption)).status).toBe(201);
+  sql.exec('UPDATE referral_entitlements SET revoked=1');
+  expect((await call('redeem', owner.cookie, redemption)).status).toBe(403);
+  expect(await (await call('status', owner.cookie)).json()).toMatchObject({
+    credits: 0,
+    entitlements: [],
+  });
+});

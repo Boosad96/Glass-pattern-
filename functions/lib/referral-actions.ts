@@ -138,6 +138,16 @@ export async function referralAction(request: Request, env: ActionEnv, path: str
         409,
         'Request conflict',
       );
+      const entitlement = await env.DB.prepare(
+        'SELECT revoked FROM referral_entitlements WHERE principal_id=? AND pattern_id=? AND pattern_version=?',
+      )
+        .bind(user.id, data.patternId, data.version)
+        .first<{ revoked: number }>();
+      requireCondition(
+        entitlement && !entitlement.revoked,
+        403,
+        'Access has been revoked; contact support',
+      );
       return referralJSON({ unlocked: true });
     }
     const owned = await env.DB.prepare(

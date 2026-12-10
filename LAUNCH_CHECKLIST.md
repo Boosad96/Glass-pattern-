@@ -6,7 +6,7 @@
 - [x] Server purchase suspension and past paid entitlement recovery regression tests.
 - [x] Secure referral sessions, signed actions, atomic award/redemption and protected downloads tested locally.
 - [x] Real local persisted D1/workerd earn/redeem/recover flow with synthetic fixture.
-- [x] 56 unit/integration tests, 11 browser journeys, nine additional axe states; production build and static checks.
+- [x] 57 unit/integration tests, 11 browser journeys, nine additional axe states; production build and static checks.
 - [x] Ten collection groups; 110 draft themes and 12 held draft studies accurately distinguished.
 - [x] No production domain/settings, paid infrastructure, payments or advertising activation.
 
