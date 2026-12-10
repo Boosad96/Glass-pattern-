@@ -1,3 +1,7 @@
+## December 10 referral update (supersedes earlier counts)
+
+Referral staging only: preserve existing production dashboard variables and domain configuration. Back up D1, create a separate test database, apply migrations 0001–0004 with Wrangler migrations runner, bind DB to that preview, set ACCESS_MODE/PUBLIC_ACCESS_MODE=FREE_REFERRAL, REFERRALS_ENABLED=true, exact preview SITE_URL and a new secret REFERRAL_SIGNING_SECRET. Keep PUBLIC_INDEXING_ENABLED=false, payment settings disabled and advertisements off. Test with synthetic private fixtures only. Do not apply fixture imports to production. Production remains FREE_ONLY until release conditions are met. Roll back flags, not earned data. Private generated SQL must run as a transaction-wrapped D1 migration, not raw execute. Existing _redirects absolute-host www rule is rejected by Wrangler; it is not proof of a working redirect. Use the previously documented Cloudflare zone Single Redirect and verify live HTTPS/301 independently; no DNS/zone changes were made here.
+
 # Deployment and free-tier operation
 ## Free static release
 1. Create an owner-controlled GitHub repository and push this source. Connect it in Cloudflare Pages; choose no framework preset if necessary, build `npm ci && npm run build`, output `dist`, Node 24+.

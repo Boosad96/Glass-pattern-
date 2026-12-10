@@ -48,7 +48,7 @@ export const info = [
     sections: [
       [
         'Current data practices',
-        'This prelaunch site does not use advertising scripts, analytics tags, marketing cookies or accounts. Static hosting may process request metadata such as IP address, user agent and timestamp under its own terms. Contact the deployed hosting provider for its current retention policy.',
+        'This source build keeps advertising and optional analytics disabled. The deployed owner configuration may differ and must have matching disclosures. Optional referral participation uses a pseudonymous guest session; free browsing and ordinary downloads do not require it. Static hosting may process request metadata such as IP address, user agent and timestamp under its own terms. Contact the deployed hosting provider for its current retention policy.',
       ],
       [
         'Projects and preferences',
@@ -57,6 +57,10 @@ export const info = [
       [
         'Exports and sharing',
         'PDF, SVG and PNG files are generated locally. Shared editor links include only the public pattern ID and selected hex colors. Anyone with the link can see those settings. Clicking a social sharing link opens the selected third-party service, which applies its own privacy practices.',
+      ],
+      [
+        'Optional referral participation',
+        'If enabled, the referral program stores random principal IDs, hashed session and recovery secrets, invitations, qualifying requests, credit history and earned access. Secure HttpOnly session cookies expire after 30 days; invitations expire after seven days and action tokens after five minutes. Credit and entitlement history is retained to preserve earned access. Rate limiting uses short-lived hashed IP/time-window keys, not raw IP records; expired keys are cleaned during later requests. Expiry does not automatically erase all database history. Save your recovery code privately. Recovery rotates it and revokes older sessions. Contact the owner for access disputes or deletion; deleting earned-access records removes recovery ability.',
       ],
       [
         'Future payments',

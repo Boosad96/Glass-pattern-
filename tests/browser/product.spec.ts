@@ -8,7 +8,7 @@ test('home, responsive layouts, real screenshots and accessibility', async ({ pa
   for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: width === 1440 ? 1000 : 800 });
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Beautiful glass');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Beautiful stained glass');
     await expect(page.locator('img').first()).toBeVisible();
     await page
       .locator('img[loading=lazy]')
@@ -260,6 +260,14 @@ test('guest checkout verifies before automatic download and recovers without an 
     }),
   );
   await page.goto('/checkout/');
+  if (process.env.PUBLIC_ACCESS_MODE !== 'PAID') {
+    await expect(page.getByRole('button', { name: 'Check available editions' })).toBeHidden();
+    await expect(
+      page.getByText('New purchases are temporarily suspended.', { exact: false }),
+    ).toBeVisible();
+    await expect(page.getByText('Load recovery file', { exact: true })).toBeVisible();
+    return;
+  }
   await expect(page.locator('#access')).toHaveCount(0);
   await page.getByRole('button', { name: 'Check available editions' }).click();
   await expect(page.locator('#sandbox-status')).toContainText('TEST MODE');
@@ -322,4 +330,80 @@ test('Stainora branding, exact home title and canonical origin', async ({ page }
     new URL('/', process.env.PUBLIC_SITE_URL || 'https://stainora.com').href,
   );
   expect(await page.locator('body').innerText()).not.toContain('GlassPattern');
+});
+
+test('referral invitation generates a real PDF without leaking its fragment to API requests', async ({
+  page,
+}) => {
+  const calls: string[] = [];
+  await page.route('**/api/referrals/**', async (route) => {
+    calls.push(new URL(route.request().url()).pathname);
+    expect(route.request().url()).not.toContain('#');
+    const path = new URL(route.request().url()).pathname;
+    const data = path.endsWith('/session')
+      ? { existing: true }
+      : path.endsWith('/action')
+        ? { actionToken: 'fixture-action' }
+        : { qualified: true };
+    await route.fulfill({ json: data });
+  });
+  await page.goto('/invite/#' + 'a'.repeat(64));
+  await expect(page).toHaveURL(/\/invite\/$/);
+  await page.getByRole('checkbox').check();
+  const download = page.waitForEvent('download');
+  await page
+    .getByRole('button', { name: 'Generate free PDF and submit qualifying request' })
+    .click();
+  const file = await download;
+  const pdf = await PDFDocument.load(await readFile((await file.path())!));
+  expect(pdf.getPageCount()).toBeGreaterThan(1);
+  await expect(page.getByRole('status')).toContainText('qualifying request accepted');
+  expect(calls).toEqual([
+    '/api/referrals/session',
+    '/api/referrals/action',
+    '/api/referrals/qualify',
+  ]);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.screenshot({ path: 'artifacts/invite-mobile.png', fullPage: true });
+});
+test('reward dashboard shows verified credit, recovery and unlock states with fallback sharing', async ({
+  page,
+}) => {
+  let credit = 1,
+    unlocked = false;
+  await page.route('**/api/referrals/**', async (route) => {
+    const path = new URL(route.request().url()).pathname;
+    let data: unknown = {};
+    if (path.endsWith('/session')) data = { existing: true };
+    if (path.endsWith('/status'))
+      data = {
+        credits: credit,
+        entitlements: unlocked ? [{ pattern_id: 'fixture', pattern_version: 1 }] : [],
+        invites: [],
+      };
+    if (path.endsWith('/catalog'))
+      data = {
+        releases: [{ pattern_id: 'fixture', version: 1, title: 'Reviewed test fixture' }],
+        cost: 1,
+      };
+    if (path.endsWith('/invites')) data = { url: 'https://stainora.com/invite/#' + 'b'.repeat(64) };
+    if (path.endsWith('/redeem')) {
+      credit = 0;
+      unlocked = true;
+      data = { unlocked: true };
+    }
+    await route.fulfill({ json: data });
+  });
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/referrals/');
+  await page.getByRole('button', { name: 'Create or resume guest session' }).click();
+  await expect(page.locator('#credits')).toContainText('1 credit');
+  await page.getByRole('button', { name: 'Create invitation', exact: true }).click();
+  await expect(page.getByLabel('Invitation link')).toHaveValue(/https:\/\/stainora.com\/invite\/#/);
+  await page.getByRole('button', { name: 'Unlock selected pattern' }).click();
+  await expect(page.locator('#credits')).toContainText('0 credit');
+  await expect(page.getByRole('status')).toContainText('unlocked');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.screenshot({ path: 'artifacts/referrals-mobile.png', fullPage: true });
 });

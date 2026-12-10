@@ -1,0 +1,263 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Referral rewards & recovery" noindex>
+  <article class="prose container">
+    <h1>Your invitations and pattern credits</h1>
+    <p>
+      Free patterns never require sharing. Only a qualifying new guest's explicit free-download
+      request can earn credit. No rewards for clicks, page views or ad interactions.{' '}
+      <a href="/referral-terms/">Read the conditions and limits</a> before creating an invitation.
+    </p>
+    <button id="join" class="button">
+      Create or resume guest session
+    </button>
+    <p role="status" id="reward-status">
+      The service may be unavailable until the owner enables it. No rewards are assumed.
+    </p>
+    <section aria-label="Private recovery">
+      <h2>Save access to your rewards</h2>
+      <label for="recovery">Private recovery code</label>
+      <input id="recovery" type="password" autocomplete="off" class="search-input" />
+      <button id="save-code" class="button secondary">
+        Download recovery file
+      </button>
+      <button id="recover" class="button secondary">
+        Recover and rotate code
+      </button>
+      <p>Keep your code private. Successful recovery replaces it and signs out older sessions.</p>
+    </section>
+    <section>
+      <h2>Invite a friend</h2>
+      <button id="invite" class="button secondary">
+        Create invitation
+      </button>
+      <label for="invite-url">Invitation link</label>
+      <input id="invite-url" readonly class="search-input" />
+      <button id="copy" class="button secondary">
+        Copy link
+      </button>
+      <button id="share" class="button secondary">
+        Share with your device
+      </button>
+      <p>
+        <a id="whatsapp" hidden rel="noopener noreferrer" target="_blank">
+          WhatsApp
+        </a>{' '}
+        <a id="facebook" hidden rel="noopener noreferrer" target="_blank">
+          Facebook
+        </a>{' '}
+        <a id="email" hidden>
+          Email
+        </a>
+      </p>
+    </section>
+    <section>
+      <h2>Invitation progress</h2>
+      <ul id="invitation-history"></ul>
+      <h2>Use a credit</h2>
+      <button id="refresh" class="button secondary">
+        Refresh credits and available releases
+      </button>
+      <p id="credits">Balance not loaded.</p>
+      <label for="release">Reviewed pattern</label>
+      <select id="release" class="search-input">
+        <option value="">No releases loaded</option>
+      </select>
+      <button id="redeem" class="button secondary">
+        Unlock selected pattern
+      </button>
+      <button id="definition" class="button secondary">
+        Download unlocked definition
+      </button>
+      <p>
+        Open the downloaded definition with the studio's private-pattern import. PDF, SVG and PNG
+        generation stays in your browser.
+      </p>
+    </section>
+    <p>
+      <a href="/patterns/">Browse free patterns</a> · <a href="/editor/">Open studio</a>
+    </p>
+  </article>
+  <style>
+    section {
+      margin-block: 2rem;
+      padding-block: 1rem;
+      border-top: 1px solid var(--line);
+    }
+    section .button {
+      margin: 0.4rem 0.3rem 0.4rem 0;
+    }
+    label {
+      display: block;
+      margin-top: 0.8rem;
+    }
+    input,
+    select {
+      width: 100%;
+    }
+    #reward-status {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      background: var(--soft);
+    }
+  </style>
+  <script>
+    import { fileDownload } from '../lib/project';
+    const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const status = (message: string) => (get('reward-status').textContent = message);
+    async function api(path: string, data?: unknown) {
+      const r = await fetch('/api/referrals/' + path, {
+        method: data === undefined ? 'GET' : 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: data === undefined ? undefined : JSON.stringify(data),
+      });
+      const body = await r.json();
+      if (!r.ok) throw Error(body.error || 'Request failed');
+      return body;
+    }
+    const action = (id: string, fn: () => Promise<void>) =>
+      get<HTMLButtonElement>(id).addEventListener('click', async () => {
+        const b = get<HTMLButtonElement>(id);
+        b.disabled = true;
+        try {
+          await fn();
+        } catch (e) {
+          status(e instanceof Error ? e.message : 'Request failed');
+        } finally {
+          b.disabled = false;
+        }
+      });
+    const save = () => {
+      const code = get<HTMLInputElement>('recovery').value;
+      if (!/^[a-f0-9]{64}$/.test(code)) throw Error('No valid recovery code to save');
+      fileDownload(
+        new Blob([JSON.stringify({ version: 1, recoveryCode: code })], {
+          type: 'application/json',
+        }),
+        'stainora-referral-recovery.json',
+      );
+    };
+    async function refresh() {
+      const result = await api('status');
+      get('credits').textContent =
+        `${result.credits} credit(s). ${result.entitlements.length} unlocked release(s).`;
+      const history = get('invitation-history');
+      history.replaceChildren();
+      for (const invite of result.invites || []) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '/invite/#' + invite.id;
+        a.textContent = `${invite.state} — invitation link`;
+        li.append(a);
+        history.append(li);
+      }
+      const catalog = await api('catalog');
+      const select = get<HTMLSelectElement>('release');
+      select.replaceChildren();
+      for (const r of catalog.releases) {
+        const o = document.createElement('option');
+        o.value = JSON.stringify({ patternId: r.pattern_id, version: r.version });
+        o.textContent = r.title;
+        select.append(o);
+      }
+      if (!catalog.releases.length) {
+        const o = document.createElement('option');
+        o.value = '';
+        o.textContent = 'No approved releases available';
+        select.append(o);
+      }
+    }
+    action('join', async () => {
+      const r = await api('session', {});
+      if (r.recoveryCode) {
+        get<HTMLInputElement>('recovery').value = r.recoveryCode;
+        save();
+      }
+      await refresh();
+      status('Session ready. Save your private recovery file.');
+    });
+    action('save-code', async () => {
+      save();
+      status('Recovery file generated locally.');
+    });
+    action('recover', async () => {
+      const previous = get<HTMLInputElement>('recovery').value.trim();
+      const replacement = [...crypto.getRandomValues(new Uint8Array(32))]
+        .map((n) => n.toString(16).padStart(2, '0'))
+        .join('');
+      get<HTMLInputElement>('recovery').value = replacement;
+      save();
+      try {
+        await api('recover', { recoveryCode: previous, newRecoveryCode: replacement });
+        await refresh();
+        status('Recovered. Save the new recovery file; the old code is revoked.');
+      } catch (error) {
+        status(
+          'Recovery was not confirmed. Keep both old and newly generated files: the new code may already be active. ' +
+            (error instanceof Error ? error.message : ''),
+        );
+      }
+    });
+    action('invite', async () => {
+      const r = await api('invites', {});
+      get<HTMLInputElement>('invite-url').value = r.url;
+      for (const [id, url] of [
+        ['whatsapp', 'https://wa.me/?text=' + encodeURIComponent(r.url)],
+        ['facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(r.url)],
+        ['email', 'mailto:?subject=Try%20Stainora&body=' + encodeURIComponent(r.url)],
+      ]) {
+        const a = get<HTMLAnchorElement>(id);
+        a.href = url;
+        a.hidden = false;
+      }
+      status('Invitation pending. It expires in seven days; sharing alone earns no credit.');
+    });
+    action('copy', async () => {
+      const url = get<HTMLInputElement>('invite-url').value;
+      if (!url) throw Error('Create an invitation first');
+      try {
+        await navigator.clipboard.writeText(url);
+        status('Link copied.');
+      } catch {
+        get<HTMLInputElement>('invite-url').select();
+        status('Copy the selected link manually.');
+      }
+    });
+    action('share', async () => {
+      const url = get<HTMLInputElement>('invite-url').value;
+      if (!url) throw Error('Create an invitation first');
+      if (navigator.share) await navigator.share({ title: 'Try Stainora', url });
+      else status('Use Copy link or a sharing link below.');
+    });
+    action('refresh', async () => {
+      await refresh();
+      status('Status loaded from the server.');
+    });
+    let requestKey = crypto.randomUUID(),
+      lastSelection = '';
+    action('redeem', async () => {
+      const selected = get<HTMLSelectElement>('release').value;
+      if (!selected) throw Error('No reviewed release selected');
+      if (selected !== lastSelection) {
+        requestKey = crypto.randomUUID();
+        lastSelection = selected;
+      }
+      await api('redeem', { ...JSON.parse(selected), requestKey });
+      await refresh();
+      status('Pattern access unlocked. Download its definition below.');
+    });
+    action('definition', async () => {
+      const selected = get<HTMLSelectElement>('release').value;
+      if (!selected) throw Error('Select an unlocked release');
+      const data = await api('download', JSON.parse(selected));
+      fileDownload(
+        new Blob([JSON.stringify(data)], { type: 'application/json' }),
+        'stainora-unlocked-pattern.json',
+      );
+      status('Authorized definition generated for download. Import it into the studio.');
+    });
+  </script>
+</Layout>

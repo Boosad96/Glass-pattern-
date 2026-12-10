@@ -1,3 +1,17 @@
+## Referral growth checkpoint — December 10, 2026
+
+This is a staged engineering release on `feature/referral-growth`, not a completed 330-pattern launch. Owner reports the live domain, Search Console and GA are configured; this session did not access or modify those settings. Earlier deployment statements below are historical. No remote D1 migrations, DNS changes or production deployment were performed.
+
+Implemented: server-enforced purchase suspension with preserved paid recovery; secure guest sessions and rotating recovery; expiring opaque invitations; HMAC-signed, session-bound download requests; atomic single-credit ledger and idempotent redemptions; per-version referral release gates; private authenticated downloads; dashboard, explicit recipient participation and client-side PDF generation; static collections directory and draft catalog pipeline. The ordinary 27 free patterns remain available without joining. Advertisements stay disabled.
+
+Exact catalog: 27 published/free/digitally validated patterns, 0 published referral-only patterns, 0 physically tested patterns; 10 qualifying collections based on existing designs; 110 unpublished theme plans; 12 generated geometric draft studies, 0 newly approved. Draft contact-sheet review found repetitive compositions, so none were published. Remaining numerical targets: 303 unique approved patterns and 100 meaningful collections. No private owner-approved premium release package is available.
+
+Verification: 56 unit/integration tests, 11 browser journeys, nine additional axe states, 71 static pages and 3,363 internal references passed. Local persisted Cloudflare D1/workerd referral flow passed using a synthetic private fixture; not hosted production verification. Dependency audit reports zero vulnerabilities. See TEST_REPORT.md and artifacts for measurements and limits.
+
+Still unfinished engineering: configurable reward thresholds/limits (currently fixed at one), broader collection filters/sorting/pagination, optional consent-aware growth events, rigorous mirror/scale/near-duplicate catalog detection, diverse curated design expansion, stronger structural craft review, hosted quota/CPU measurement and private import rehearsal against hosted D1. Current settings intentionally fail closed to FREE_ONLY. Do not enable referrals for users before release conditions, support/contact and genuine private release approvals are met.
+
+Resume with these gaps; do not repeat completed schema/API work or count drafts as released. Follow REFERRAL_SYSTEM.md for exact controls and DEPLOYMENT.md for staging/rollback. No claim of indexing, traffic, physical testing, paid merchant approval or AdSense approval is made.
+
 # Stainora — resumable status
 
 Updated December 10, 2026. Audit started from `c32a1d8`. Authoritative specification: [GlassPattern_Codex_Master_Prompt.md](GlassPattern_Codex_Master_Prompt.md).

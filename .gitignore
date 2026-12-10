@@ -11,3 +11,6 @@ artifacts/*.pdf
 artifacts/*.png
 
 .production/
+
+.private-candidates/
+.private-imports/

@@ -1,3 +1,7 @@
+## December 10 referral update (supersedes earlier counts)
+
+Referral endpoints enforce same-origin POSTs, bounded JSON, Secure HttpOnly SameSite cookies, hashed secrets, signed session-bound actions, uniqueness/replay prevention, atomic reward/grant triggers and no-store authenticated exact-version downloads. Withdrawal of version approval now blocks downloads even for prior referral entitlements. Tests cover concurrent qualification/redemption, expired tokens, CSRF, quota failure, recovery and unapproved access. Anonymous guests are not verified distinct humans; cookie clearing remains an abuse risk. No Turnstile or private owner-admin API enabled. Read REFERRAL_SYSTEM.md for limits and operational review.
+
 # Security and privacy notes
 ## Controls in this release
 - No payment/analytics/ad secrets in browser bundles or repository. Public catalog has only free geometry and metadata. No premium seeds are included.

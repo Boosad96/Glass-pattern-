@@ -64,6 +64,7 @@ const { title, description, items, category = 'all' } = Astro.props;
     </span>
   </div>
   <section class="catalog-section" aria-label="Pattern results">
+    <h2 class="results-heading">Explore the designs</h2>
     <div class="pattern-grid" id="pattern-results">
       {items.map((p, i) => (
         <div data-search={`${p.title} ${p.category} ${p.description}`.toLowerCase()} data-id={p.id}>

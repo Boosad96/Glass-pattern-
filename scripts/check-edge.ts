@@ -31,7 +31,10 @@ await page.getByRole('button', { name: 'Download actual-size PDF' }).click();
 assert.match((await download).suggestedFilename(), /\.pdf$/);
 await page.goto(base + '/sandbox-checkout/');
 await page.getByRole('button', { name: 'Load test products' }).click();
-await page.getByRole('status').filter({ hasText: 'Payments are disabled' }).waitFor();
+await page
+  .getByRole('status')
+  .filter({ hasText: /Payments are disabled|purchases are suspended/ })
+  .waitFor();
 assert.equal(await page.locator('script[src*="razorpay"]').count(), 0);
 assert.deepEqual(errors, []);
 await browser.close();

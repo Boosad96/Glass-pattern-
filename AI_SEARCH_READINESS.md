@@ -1,3 +1,7 @@
+## December 10 referral update (supersedes earlier counts)
+
+New collection directory is static HTML; private referral data and geometry require authorization and are not sitemap/llms feeds. Existing public crawler policy and owner training preferences were preserved. No Cloudflare dashboard bot/WAF settings were accessed, so hosted Googlebot/Bingbot/OAI-SearchBot accessibility is unverified. Do not bypass authorization for crawlers or claim AI citations.
+
 # AI search readiness
 Official references checked December 8, 2026:
 - https://developers.google.com/search/docs/fundamentals/ai-optimization-guide

@@ -1,3 +1,7 @@
+## December 10 referral update (supersedes earlier counts)
+
+The staged referral feature is not active on your live site. Existing domain, analytics and search settings were not changed. Test with a separate Cloudflare preview/D1 database first. Keep PUBLIC_ACCESS_MODE and ACCESS_MODE at FREE_ONLY for ordinary free launch, REFERRALS_ENABLED=false, payments/ads disabled. Referrals require reviewed private releases, support/legal review and the remaining engineering listed in LAUNCH_CHECKLIST.md. Never put private patterns, recovery files or secrets into public GitHub/Muse uploads.
+
 # Owner guide
 ## Daily use
 Open the site, choose a pattern, then Make this pattern yours. In the studio, tap a piece and use the color picker or a palette. The Size tab contains physical size, rotate/mirror and project import/export. Download contains paper size, overlap, piece numbering and monochrome templates. Save project stores one draft per pattern on that device; Export project creates a portable JSON backup.

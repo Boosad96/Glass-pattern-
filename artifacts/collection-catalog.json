@@ -1,0 +1,17 @@
+{
+  "publishedPatterns": 27,
+  "publishedFree": 27,
+  "publishedReferralOnly": 0,
+  "privateReleaseDeployment": "Not available in this workspace",
+  "validated": 27,
+  "physicallyTested": 0,
+  "publishedDistinctCollections": 10,
+  "draftCollectionThemes": 110,
+  "newGeneratedCandidates": 12,
+  "newlyApprovedCandidates": 0,
+  "candidateVisualReview": "12 geometric studies inspected; held as repetitive drafts, not distinct published designs",
+  "duplicateGeometry": [],
+  "remainingPatternTarget": 303,
+  "remainingCollectionTarget": 100,
+  "limitations": "Exact topology deduplication does not establish visual distinctness or craft feasibility. Draft themes are not published collections or approved designs."
+}

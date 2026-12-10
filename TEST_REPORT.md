@@ -1,3 +1,7 @@
+## December 10 referral update (supersedes earlier counts)
+
+Latest referral checkpoint: 56 unit/integration tests pass; 11 Playwright browser journeys pass; nine extra accessibility states have zero axe violations; static checker passes 71 pages/3,363 references. All 27 published geometries validate. npm audit reports zero vulnerabilities. `artifacts/referral-edge.json` records a real local workerd + persisted D1 flow with a synthetic private fixture, recovery and authorization; this is not a hosted or real-owner premium release. Browser referral APIs are mocked and actual PDF generation runs; distinguish these from the local edge checks. Private-import atomic SQL/retry tested with SQLite; the generated import also passed migrations 0001–0005 in a fresh real local D1 database using a synthetic fixture. Lighthouse results in `artifacts/referral-lighthouse.json` are local preview measurements; preview noindex intentionally lowers SEO scores, editor is always noindex. No production performance claim.
+
 # Stainora rebrand verification — December 10, 2026
 
 Current rebrand results: 36 unit/integration tests pass; nine Playwright tests pass, including the exact homepage title, Stainora header/tagline and canonical URL. All nine accessibility states remain free of axe violations. Type checks: zero errors/warnings. All 27 geometry checks pass. Both staging and indexable production builds succeed; 67 HTML pages and 3,084 internal references pass the site checker. The indexable sitemap contains 57 canonical stainora.com URLs. No old GlassPattern branding/domain remains in generated public HTML. Robots references https://stainora.com/sitemap.xml; optional llms.txt and public metadata use Stainora. Local Cloudflare edge checks pass; live DNS, HTTPS and the actual zone redirect have not been verified.
@@ -45,3 +49,17 @@ Actual screenshots are in `docs/screenshots/` and full generated artifacts in `a
 ## Final Stainora measurements and dependency check
 
 The rebranded indexable homepage measured **99 Performance / 100 Accessibility / 100 Best Practices / 100 SEO**, LCP **1.1s**, CLS **0**, TBT **120ms** in a local Lighthouse mobile simulation. Raw report: `artifacts/stainora-lighthouse-mobile.json`. These are local measurements, not live stainora.com results or real-user INP. A fresh npm audit initially identified four moderate transitive findings through css-what; the pinned 8.1.0 override resolves them. Post-fix audit: **zero vulnerabilities**, with SVGO selector integration exercised and the full suite rerun.
+
+## Local mobile Lighthouse — referral checkpoint
+
+Preview build (intentionally noindex), Chromium, simulated mobile defaults. These are lab results, not live-domain/Core Web Vitals field measurements.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| home | 100 | 100 | 100 | 69 | 0.91s | 0.0004 | 39ms |
+| directory | 100 | 100 | 100 | 69 | 1.14s | 0.0000 | 0ms |
+| collection | 100 | 98 | 100 | 69 | 0.76s | 0.0000 | 80ms |
+| pattern | 100 | 100 | 100 | 69 | 0.91s | 0.0001 | 56ms |
+| editor | 98 | 100 | 100 | 66 | 2.27s | 0.0000 | 101ms |
+
+Editor layout reservation reduced observed CLS from 0.748 to 0 and improved performance from 71 to 98. The collection heading-order issue (98 accessibility) was corrected after this measurement; no new score is assumed. An initial pattern audit used an incorrect singular route and returned 404; it was corrected to /patterns/golden-bloom/ and rerun successfully.

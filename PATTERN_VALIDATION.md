@@ -1,3 +1,7 @@
+## December 10 referral update (supersedes earlier counts)
+
+27 published patterns remain free and digitally validated, none physically tested. 12 additional generated free studies pass polygon checks but failed the distinct-composition publication review and remain drafts. No new premium release approved. See COLLECTION_CATALOG_REPORT.md for exact counts and deduplication limits. Current geometric heuristics are not structural certification or cutting feasibility proof.
+
 # Pattern validation and fabrication boundaries
 ## Data and algorithm
 The library contains 27 original candidates: radial floral partitions, curated Voronoi mosaics and simple geometric grids. Layouts are normalized to a 100 × 100 bounding box, with coordinates quantized to 1e-6 design units. Polygon rings are explicitly closed when submitted to polygon-clipping. Boolean union/difference checks use a 0.001 square-design-unit area tolerance to accommodate floating-point arithmetic. Preview and export use identical points.

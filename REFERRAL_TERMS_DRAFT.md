@@ -1,0 +1,5 @@
+# Referral terms — owner review required
+
+The visible draft is `/referral-terms/` (noindex). Participation is optional; all existing free patterns remain free. One eligible new guest's signed free-download request earns one noncash pattern credit. No award for a visit, social share or ad action. Five invitations/day, seven-day expiry, five-minute qualifying token and ten awards/day. One qualification per guest and invitation. One credit redeems one approved version; earned access requires a saved recovery secret. No email recovery is promised.
+
+Owner must identify the operator, monitored support contact, applicable jurisdiction, privacy retention/deletion process, fair dispute handling and program-change policy before activation. Explain anonymous verification limitations, shared-network rate limits and technical failure retry. Changes must not silently remove earned access or impose undisclosed post-success conditions. No multilevel, cash or advertisement incentives. Legal review is not supplied by these implementation notes.

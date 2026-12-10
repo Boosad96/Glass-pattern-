@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "runtime": "Local Cloudflare workerd + persisted local D1; synthetic private release fixture",
+  "checks": [
+    "secure HttpOnly session cookie",
+    "signed action qualification",
+    "replay rejection",
+    "atomic credit and redemption",
+    "unauthorized download denial",
+    "private cache controls",
+    "recovery rotation and revocation",
+    "paid acquisition suspension"
+  ],
+  "productionVerified": false
+}

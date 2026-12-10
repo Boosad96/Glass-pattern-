@@ -7,6 +7,7 @@ export const GET: APIRoute = () => {
   const paths = [
     '/',
     '/patterns/',
+    '/collections/',
     '/guides/',
     '/tools/',
     '/pricing/',
