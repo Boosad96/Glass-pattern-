@@ -44,6 +44,7 @@ beforeEach(() => {
   };
   env = {
     DB: db as any,
+    ACCESS_MODE: 'PAID',
     PAYMENTS_MODE: 'test',
     RAZORPAY_KEY_ID: 'rzp_test_fixture',
     RAZORPAY_KEY_SECRET: 'server-secret',
@@ -479,3 +480,15 @@ it('revokes access to newly unapproved geometry even with an unexpired download 
   );
   expect(download.status).toBe(403);
 });
+
+for (const mode of ['FREE_ONLY','FREE_REFERRAL','invalid',undefined]) {
+  it(`suspends acquisition in ${mode} without destroying existing purchases`, async () => {
+    const existing = await order();
+    await verify(existing);
+    env.ACCESS_MODE = mode;
+    expect((await handleAPI(req('/api/products'),env)).status).toBe(503);
+    expect((await handleAPI(req('/api/orders','POST',{}),env)).status).toBe(503);
+    expect((await handleAPI(req(`/api/orders/${existing.orderId}`,'GET',undefined,{'x-recovery-token':existing.token}),env)).status).toBe(200);
+    expect(sql.prepare('SELECT count(*) AS n FROM entitlements').get()!.n).toBe(1);
+  });
+}
