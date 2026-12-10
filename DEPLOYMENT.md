@@ -29,3 +29,9 @@ Add the domain through Cloudflare Pages, follow the DNS instructions and verify 
 
 ## Rollback
 Use the Pages dashboard to restore the last known good deployment. Keep database migrations backward compatible; a static rollback does not roll back D1 automatically. Disable payments first if schema compatibility is uncertain. Do not revert payment history to make the UI look successful.
+
+## Browser-only owner handoff and audit update
+
+Follow [MUSE_DEPLOYMENT_A_TO_Z.md](MUSE_DEPLOYMENT_A_TO_Z.md) for the exact GitHub repository, dashboard fields, production/preview indexing separation and the optional manual Actions workflow. Cloudflare credentials are absent here: the public production deployment and its real host remain unverified. No custom domain, payment credentials or D1 database is required for the free site.
+
+On December 8, 2026 the official Pages, Workers and D1 limits pages were fetched again: Pages Free 500 builds/month, 20,000 files, 25 MiB per asset; Workers Free 100,000 requests/day and 10 ms CPU; D1 Free 10 databases, 500 MB each, 5 GB account storage and 7-day Time Travel. Do not upgrade automatically. Static public requests bypass Functions through `_routes.json`; browser exports use no server generation. Free-tier saturation can still reject requests. The commerce workload has not been benchmarked on live Cloudflare CPU and is disabled.

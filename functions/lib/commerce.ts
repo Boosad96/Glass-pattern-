@@ -243,7 +243,7 @@ export async function handleAPI(request: Request, env: Env): Promise<Response> {
     await rateLimit(request, env);
     if (path === '/api/products' && request.method === 'GET') {
       const products = await env.DB.prepare(
-        'SELECT id,title,amount,currency FROM products WHERE active=1',
+        'SELECT p.id,p.title,p.amount,p.currency FROM products p JOIN premium_patterns g ON g.id=p.pattern_id JOIN pattern_approvals a ON a.pattern_id=g.id AND a.version=g.version WHERE p.active=1 AND length(trim(g.reviewed_at)) >= 10',
       ).all();
       return json({ mode: env.PAYMENTS_MODE, products: products.results });
     }
@@ -290,7 +290,7 @@ export async function handleAPI(request: Request, env: Env): Promise<Response> {
         });
       }
       const product = await env.DB.prepare(
-        'SELECT p.id,p.amount,p.currency FROM products p JOIN premium_patterns g ON g.id=p.pattern_id WHERE p.id=? AND p.active=1 AND g.reviewed_at IS NOT NULL',
+        'SELECT p.id,p.amount,p.currency FROM products p JOIN premium_patterns g ON g.id=p.pattern_id JOIN pattern_approvals a ON a.pattern_id=g.id AND a.version=g.version WHERE p.id=? AND p.active=1 AND length(trim(g.reviewed_at)) >= 10',
       )
         .bind(data.productId)
         .first<{ id: string; amount: number; currency: string }>();
@@ -421,7 +421,7 @@ export async function handleAPI(request: Request, env: Env): Promise<Response> {
       const token = request.headers.get('x-download-token') || '';
       assert(/^[a-f0-9]{64}$/.test(token), 401, 'Download token required');
       const record = await env.DB.prepare(
-        "SELECT p.definition FROM recovery_tokens t JOIN orders o ON o.id=t.order_id JOIN entitlements e ON e.order_id=o.id JOIN premium_patterns p ON p.id=e.pattern_id WHERE t.hash=? AND t.expires_at>? AND e.revoked=0 AND o.status='captured'",
+        "SELECT p.definition FROM recovery_tokens t JOIN orders o ON o.id=t.order_id JOIN entitlements e ON e.order_id=o.id JOIN premium_patterns p ON p.id=e.pattern_id JOIN pattern_approvals a ON a.pattern_id=p.id AND a.version=p.version WHERE t.hash=? AND t.expires_at>? AND e.revoked=0 AND o.status='captured'",
       )
         .bind(await sha256(token), now())
         .first<{ definition: string }>();

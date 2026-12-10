@@ -1,6 +1,6 @@
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import type { Pattern, Project, Point } from './types';
-import { centroid, clipCell } from './geometry';
+import { labelPoint, clipPolygonRect, validatePattern } from './geometry';
 import { mmToPt } from './project';
 export type Paper = 'A4' | 'Letter' | 'A3';
 export const papers = { A4: [210, 297], Letter: [215.9, 279.4], A3: [297, 420] } as const;
@@ -54,29 +54,6 @@ export function transformPoint(p: Point, project: Project): Point {
   }
   return [x + 50, y + 50];
 }
-function clipRect(poly: Point[], left: number, top: number, right: number, bottom: number) {
-  let result = poly;
-  const cuts: [Point, Point][] = [
-    [
-      [left + 1, 0],
-      [left - 1, 0],
-    ],
-    [
-      [right - 1, 0],
-      [right + 1, 0],
-    ],
-    [
-      [0, top + 1],
-      [0, top - 1],
-    ],
-    [
-      [0, bottom - 1],
-      [0, bottom + 1],
-    ],
-  ];
-  for (const [a, b] of cuts) result = clipCell(result, a, b);
-  return result;
-}
 const color = (hex: string) =>
   rgb(
     parseInt(hex.slice(1, 3), 16) / 255,
@@ -92,6 +69,9 @@ export async function createPDF(
   doc.setTitle(`${p.title} — actual-size glass pattern`);
   doc.setAuthor('GlassPattern Studio');
   const font = await doc.embedFont(StandardFonts.Helvetica);
+  // Standard PDF fonts cannot encode arbitrary imported Unicode. Preserve the full
+  // title in document metadata; use a bounded printable fallback on paper.
+  const printTitle = p.title.replace(/[^\x20-\x7e]/g, '?').slice(0, 55);
   const height = (project.widthMM * p.heightMM) / p.widthMM;
   const plan = tilePlan(project.widthMM, height, options.paper, options.overlap, options.landscape);
   const pt = mmToPt;
@@ -100,7 +80,7 @@ export async function createPDF(
     const page = doc.addPage([pt(plan.pageWidth), pt(plan.pageHeight)]);
     const text = (s: string, x: number, y: number, size = 9) =>
       page.drawText(s, { x: pt(x), y: pt(plan.pageHeight - y), font, size, color: ink });
-    text(p.title, 15, 13, 14);
+    text(printTitle, 15, 13, 14);
     text(
       `Tile ${index + 1}/${plan.tiles.length} | row ${tile.row + 1}, column ${tile.col + 1} | ${project.widthMM.toFixed(1)} x ${height.toFixed(1)} mm`,
       15,
@@ -113,26 +93,28 @@ export async function createPDF(
         const t = transformPoint(v, project);
         return [(t[0] * project.widthMM) / 100, (t[1] * height) / 100] as Point;
       });
-      const clipped = clipRect(
+      const components = clipPolygonRect(
         polygon,
         tile.x,
         tile.y,
         tile.x + plan.usableWidth,
         tile.y + plan.usableHeight,
       );
-      if (clipped.length < 3) continue;
-      const path =
-        clipped
-          .map((v, j) => `${j ? 'L' : 'M'} ${pt(v[0] - tile.x)} ${pt(v[1] - tile.y)}`)
-          .join(' ') + ' Z';
-      page.drawSvgPath(path, {
-        x: pt(offsetX),
-        y: pt(plan.pageHeight - offsetY),
-        color: options.mono ? rgb(1, 1, 1) : color(project.colors[i]),
-        borderColor: ink,
-        borderWidth: pt(0.25),
-      });
-      const c = centroid(polygon);
+      if (!components.length) continue;
+      for (const clipped of components) {
+        const path =
+          clipped
+            .map((v, j) => `${j ? 'L' : 'M'} ${pt(v[0] - tile.x)} ${pt(v[1] - tile.y)}`)
+            .join(' ') + ' Z';
+        page.drawSvgPath(path, {
+          x: pt(offsetX),
+          y: pt(plan.pageHeight - offsetY),
+          color: options.mono ? rgb(1, 1, 1) : color(project.colors[i]),
+          borderColor: ink,
+          borderWidth: pt(0.25),
+        });
+      }
+      const c = labelPoint(polygon);
       if (
         options.numbers &&
         c[0] >= tile.x &&
@@ -192,7 +174,7 @@ export async function createPDF(
   unique.forEach((hex, i) => {
     if (i > 0 && i % 14 === 0) legend = doc.addPage([pt(210), pt(297)]);
     if (i % 14 === 0)
-      legend.drawText(`${p.title} - color & construction reference`, {
+      legend.drawText(`${printTitle} - color reference`, {
         x: pt(15),
         y: pt(280),
         font,
@@ -228,5 +210,38 @@ export async function createPDF(
   lines.forEach((line, i) =>
     legend.drawText(line, { x: pt(15), y: pt(88 - i * 7), font, size: 8, color: ink }),
   );
+  const noteText = [p.notes, ...validatePattern({ ...p, widthMM: project.widthMM }).warnings];
+  const noteLines = noteText.flatMap((text) => {
+    const words = text.replace(/[^\x20-\x7e]/g, ' ').split(/\s+/);
+    const lines: string[] = [];
+    let line = '';
+    for (const word of words) {
+      if ((line + ' ' + word).length > 95) {
+        lines.push(line);
+        line = word;
+      } else line += (line ? ' ' : '') + word;
+    }
+    if (line) lines.push(line);
+    return [...lines, ''];
+  });
+  for (let offset = 0; offset < noteLines.length; offset += 36) {
+    const notes = doc.addPage([pt(210), pt(297)]);
+    notes.drawText('Construction notes - review before cutting', {
+      x: pt(15),
+      y: pt(280),
+      font,
+      size: 13,
+      color: ink,
+    });
+    noteLines
+      .slice(offset, offset + 36)
+      .forEach((line, index) =>
+        notes.drawText(line, { x: pt(15), y: pt(264 - index * 6.5), font, size: 9, color: ink }),
+      );
+    notes.drawText(
+      'Digitally validated, not physically tested. Screening is not fabrication approval.',
+      { x: pt(15), y: pt(15), font, size: 8, color: ink },
+    );
+  }
   return doc.save();
 }

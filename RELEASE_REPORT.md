@@ -1,20 +1,19 @@
-# Release report — free-product prelaunch build
+# GlassPattern Studio — free-release audit
 
-A working free GlassPattern Studio application has been implemented. This is not certification that every production requirement in the master specification is complete.
+The login-free free product is implemented and passes the local release checks. It is ready for owner-configured Cloudflare Free deployment, subject to real contact/legal/content review. **It has not been publicly deployed or commercially approved.** The older ChatGPT preview portal is not the public site.
 
-## Delivered
-Original warm ivory/teal responsive design; 27 free vector patterns; functional editor and physical-size downloads; static discovery/detail/guide content; SEO/GEO/AEO configuration and docs; protected test payment/fulfillment infrastructure; Cloudflare Pages/D1 setup; pinned dependencies and lockfile; tests, CI quality gates, original assets and owner documentation.
+## Changes from c32a1d8
 
-## Verified
-31 unit/integration tests, seven browser tests, 27 catalog validations, nine additional accessibility cases and 3,017 internal references passed. Lighthouse mobile production-mode scores were 95/100/100/100 for performance/accessibility/best-practices/SEO. The dependency audit reported zero vulnerabilities. Cloudflare local worker compiled and enforced disabled payments, private headers, 404 and PDF worker operation.
+Improved small text readability and actual mobile editor exports; fixed landscape social metadata artwork; added customized 2:3 share cards. Corrected concave PDF tile intersections and interior numbering, and included construction cautions in printable files. Added exact-version approval checks for private product listing, checkout and downloads, with no shipped approvals. Public asset builds reject premium catalog geometry.
 
-## Commercial launch gates
-Actual merchant approval/test credentials and live provider verification; independent security review of the implemented guest checkout/recovery; reviewed private premium products and physical fabrication evidence; owner contact/legal/tax/refund review; final domain/GitHub/Cloudflare configuration. AdSense needs an approved publisher and consent adapter before activation. Email delivery is not configured. No live money is accepted. No deployment, indexing, traffic or revenue has been verified.
+Removed small/duplicate collections from search targets without breaking navigation. Expanded static metadata/sitemap validation, added a factual optional llms.txt, incorporated nine-state accessibility checks into CI, and fixed the foreground preview-server test setup. Added the authoritative master prompt, free manual deployment workflow, browser-first Muse handoff and launch checklist.
 
-## Practical limits
-Current designs are digital candidates. The minimum-size recommendation and narrow-piece screening are heuristic. No technique-specific cut allowance is produced. Square-proportioned definitions are supported; the editor customizes existing geometry rather than generating arbitrary drawings. The requested thematic collections now have populated routes, including original Christmas, Valentine’s Day and Art Deco designs. Every existing free download remains free.
+## Verification
 
-## Owner next steps
-Review PROGRESS.md for exact outstanding work. Use OWNER_GUIDE.md for editing content, PAYMENT_SETUP.md for the isolated provider sandbox and DEPLOYMENT.md for free-tier publishing. Set the real origin and support contact before enabling indexing. Do not activate paid services automatically. Preserve pending orders during outages and reconcile server-side.
+36 unit/integration tests, eight browser tests, 27 geometry validations and all 67 static pages pass. Nine accessibility states report no axe violations. Local Cloudflare edge checks pass. Latest measured homepage mobile Lighthouse scores are 100/100/100/100, LCP 1.1s, CLS 0.001 and TBT 60ms. Read TEST_REPORT.md for methodology and limits; these are local lab measurements.
 
-Guest checkout and automatic browser delivery are now implemented at /checkout/, with portable recovery files and public API access explicitly gated. Defaults remain disabled. Remaining launch dependencies are merchant/provider verification, real support/legal/tax details, reviewed premium products, certified consent/ad-network configuration and owner deployment accounts.
+## Launch boundaries
+
+No live payments, advertising, analytics or paid infrastructure is enabled. All public patterns remain free and none is physically tested. Private premium geometry is not supplied. Actual provider transactions/webhooks, merchant approval, physical fabrication, legal/tax review, publisher/CMP configuration and hosted Cloudflare access require genuine external work. No search ranking, indexing, citation, traffic, revenue or AdSense approval is promised.
+
+Use [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md) to distinguish tested features, remaining engineering and owner-only requirements. Follow [MUSE_DEPLOYMENT_A_TO_Z.md](MUSE_DEPLOYMENT_A_TO_Z.md) for the public pages.dev launch without a custom domain or payment credentials.

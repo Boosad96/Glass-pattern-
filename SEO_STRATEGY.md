@@ -14,3 +14,11 @@ Descriptive page titles/H1s, original descriptions and previews, category naviga
 
 ## Performance and monetization
 Static pages carry no React runtime unless needed for an interactive island. Images have intrinsic dimensions; editor/PDF work loads separately. Premium and ads remain disabled. See TEST_REPORT.md for measured lab results; real-user Web Vitals require real traffic and consent-aware measurement, so are not claimed.
+
+## Independent audit — December 10, 2026
+
+All 67 generated HTML pages are checked for unique titles, server-rendered headings, descriptions, canonical metadata, robots policy and social images. All 3,017 internal references resolve. Sitemap entries must point to existing HTML with no conflicting noindex directive. Collections with fewer than three designs, or identical membership to the whole library, remain useful navigation but are noindex and excluded from the sitemap. Pattern detail pages remain the specific design destinations. This rule avoids publishing duplicate keyword targets; it is not a claim that Google requires a particular item count.
+
+The default social card is now 1200×630. Original vector previews remain compact, intrinsic-sized and crawlable; PNG downloads and 2:3 share cards serve raster export needs. The editor can export customized 2000×3000 cards locally. Public geometry never contains premium definitions.
+
+Keyword intent in KEYWORD_MAP.md is a product/editorial hypothesis grounded in the site's actual browsing, color-planning and printing tasks. It is **not independently validated search-demand data**. No verified volume, difficulty or ranking dataset is available. An attempted Delphi reference fetch returned HTTP 403, so it was not used as evidence. After launch, use actual Search Console queries and manual results review to distinguish pattern download, color planning and arbitrary pattern generation; the editor does not generate arbitrary drawings. Do not target “generator” with a misleading capability claim.

@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Catalog from '../../components/Catalog.astro';
 import PatternCard from '../../components/PatternCard.astro';
-import { patterns, categories, inCategory } from '../../data/patterns';
+import { patterns, categories, inCategory, indexableCategory } from '../../data/patterns';
 import { validatePattern } from '../../lib/geometry';
 import { absolute, site } from '../../config/site';
 export function getStaticPaths() {
@@ -29,6 +29,7 @@ const breadcrumbs = {
 
 <Layout
   title={title}
+  noindex={category ? !indexableCategory(category[0]) : false}
   description={description}
   image={p ? `/images/${p.slug}.png` : undefined}
   schema={

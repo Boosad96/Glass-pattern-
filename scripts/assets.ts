@@ -1,8 +1,11 @@
-import { mkdir, writeFile, copyFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { patterns, palettes } from '../src/data/patterns';
 import { svgMarkup } from '../src/lib/svg';
 import { validatePattern } from '../src/lib/geometry';
+// Public geometry is bundled in the editor. Never place premium definitions here.
+if (patterns.some((p) => !p.free))
+  throw Error('Premium geometry must remain in private D1 storage, never the public catalog.');
 for (const dir of ['patterns', 'images', 'reports', 'fonts'])
   await mkdir(`public/${dir}`, { recursive: true });
 for (const p of patterns) {
@@ -42,7 +45,23 @@ for (const [name, pal] of [
     ),
   );
 await writeFile('public/images/print-study.svg', svgMarkup(patterns[4], undefined, true, true));
-await copyFile('public/images/golden-bloom-pin.png', 'public/images/social-preview.png');
+await sharp(
+  Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#faf8f2"/><text x="70" y="180" font-family="Georgia" font-size="58" fill="#28594e">Beautiful glass.</text><text x="70" y="255" font-family="Georgia" font-size="58" fill="#28594e">Made yours.</text><text x="70" y="380" font-family="sans-serif" font-size="26" fill="#28594e">Original patterns. Your colors.</text><text x="70" y="550" font-family="sans-serif" font-size="28" fill="#28594e">GlassPattern Studio</text></svg>`,
+  ),
+)
+  .composite([
+    {
+      input: await sharp(Buffer.from(svgMarkup(p)))
+        .resize(480, 480)
+        .png()
+        .toBuffer(),
+      left: 670,
+      top: 75,
+    },
+  ])
+  .png()
+  .toFile('public/images/social-preview.png');
 await writeFile(
   'public/favicon.svg',
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 44"><path d="M20 2 38 12v20L20 42 2 32V12Z" fill="#e8d4a2" stroke="#28594e" stroke-width="2"/><path d="M20 2v40M2 12l36 20M38 12 2 32" stroke="#28594e" stroke-width="2"/></svg>',

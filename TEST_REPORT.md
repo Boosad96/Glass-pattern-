@@ -1,24 +1,35 @@
-# Test report — December 8, 2026
+# Independent verification report
 
-| Check | Observed result |
+Audit baseline: `c32a1d8`. Executed in the shared Linux workspace, December 8–10, 2026. Node 24, Chromium and pinned repository dependencies. Results describe local code/builds, not a deployed production service.
+
+| Check | Actual result |
 |---|---|
-| Astro/TypeScript + Cloudflare server type check | Zero errors or warnings |
-| Vitest geometry, units, projects, PDFs, commerce | 31 passed |
-| Original catalog geometry | 27 passed; fabrication cautions retained |
-| Playwright browser journeys | 7 passed |
-| Additional axe page/theme sweep | 9 cases, zero violations |
-| Static HTML links and structured JSON | 67 pages, 3,017 references, zero errors |
-| Dependency audit, full and runtime | Zero reported vulnerabilities |
-| Cloudflare Pages Functions compilation | Passed |
-| Local workerd runtime | Correct 503 disabled payments, private cache, CSP, actual 404, PDF worker under CSP, no provider script before authorization |
-| Production-mode mobile Lighthouse | Performance 95, Accessibility 100, Best Practices 100, SEO 100 |
+| Astro + server TypeScript | 0 errors, 0 warnings |
+| Vitest geometry, exports and commerce | 36 tests pass across 2 files |
+| Pattern validation | 27/27 pass; geometry cautions retained; none physically tested |
+| Playwright | 8 tests pass; actual downloads, sharing, private imports and guest checkout tested |
+| Accessibility | Nine page/theme states have zero axe WCAG A/AA violations; home/editor also checked in browser journeys |
+| Static HTML/link audit | 67 pages, 3,017 internal references, zero errors; staging and indexable builds checked |
+| Production builds | Staging and indexable variants succeed |
+| Cloudflare local runtime | Worker compiles; headers, 404, disabled payment API, PDF worker and search-crawler requests pass |
+| Dependency audit | 0 reported vulnerabilities in npm audit on December 8 |
 
-Lighthouse used local Chromium, simulated mobile, an indexable production-mode build and a local HTTP server. LCP 1.1 seconds; CLS 0.001; total blocking time 270ms. One measured production run, not field data or a guarantee. Staging deliberately has noindex and therefore a lower SEO score. INP and real-user CWV are unmeasured.
+## Measured mobile Lighthouse
 
-Browser tests cover discovery/favorites, details/sharing, 360px editor, piece colors, undo/redo, palettes, numbering, resize/rotation/mirror, local restore, valid/malicious imports, real PDF/SVG/PNG downloads, private definition import, no-JavaScript content, canonical/schema checks and 404. Screenshots at 360/768/1440px are in artifacts. PDF files were parsed for page dimensions, physical coordinate conversion and calibration geometry, then rasterized for inspection; no physical printer or glass fabrication test was performed.
+December 10, 2026, 07:53 UTC, indexable static homepage served locally on port 3001, headless Chromium, Lighthouse default mobile simulation: Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**. LCP **1.1 s**, CLS **0.001**, total blocking time **60 ms**. Raw output: `artifacts/lighthouse-production-mobile.json`. This measures the homepage; it is not a field INP measurement, a whole-site performance guarantee, or proof of search indexing. The later PDF notes change does not change homepage assets. Actual network/mobile-device behavior can differ.
 
-Commerce tests execute real SQLite schema/statements with a D1-style adapter and controlled provider responses. They cover pricing tampering, capture/signature mismatch, duplicate webhook fulfillment, missing/expired credentials, refunds and late captures, provider reconciliation, quota failure recovery, request size/rate bounds and migration reapplication. They are not real Razorpay sandbox transactions. Actual merchant keys and remote webhook evidence are external blockers.
+## New regression coverage and fixes
 
-Evidence: artifacts/browser-results.json, geometry-validation.json, site-validation.json, accessibility-sweep.json, edge-validation.json, npm-audit-all.json, lighthouse-production-mobile.json and actual-size-*.pdf. Reproduce using README.md commands. The final geometry hardening added a passing self-touching-boundary regression after the browser sweep; the affected catalog still passes all validation.
+- A concave U-shaped piece whose centroid is outside its boundary now receives an interior label; all catalog labels are checked inside their pieces.
+- A tile intersecting two disconnected parts of one concave piece preserves both components without a false bridge.
+- Products without exact-version approval are absent from listings and cannot create provider orders. Updating geometry invalidates approval, including downloads using existing unexpired tokens.
+- Browser export checks the customized Pinterest PNG is 2000×3000. PDF generation is real and parsed; print dimensions/calibration use exact mm-to-point conversion. Construction notes and size-specific cautions accompany PDFs.
+- Public source/content checks cover descriptions, H1, robots metadata, social metadata, canonical presence, structured JSON parsing, internal paths and sitemap exclusion of noindex pages.
 
-Continuation verification: new public guest API tests cover unauthenticated order rejection, authenticated delivery and guarded live-mode activation. The guest checkout browser test uses controlled API/provider fixtures; it verifies the UI never initiates the purchased download before server verification and supports recovery-file import. This does not establish actual merchant/provider approval.
+## Failures found and resolved
+
+The first fresh Playwright startup exited early because Astro auto-backgrounded its server in the agent environment. The test configuration now passes `--ignore-lock` to keep the server foregrounded. All eight tests subsequently passed. Earlier metadata gaps, concave clipping and approval issues are fixed in source. No currently failing test is concealed.
+
+## Evidence and limits
+
+Actual screenshots are in `docs/screenshots/` and full generated artifacts in `artifacts/`; CI uploads verification artifacts. Payment tests use an actual SQLite schema with a mocked Razorpay API and a test-only hosted-checkout fixture. They do not establish actual merchant approval, provider sandbox/webhook connectivity or live delivery. Local Cloudflare emulation does not prove hosted WAF/bot access, CPU capacity or DNS/HTTPS configuration. No physical printing measurement or glass fabrication was performed; PDF dimensions were checked programmatically. Automated accessibility is not a complete manual assistive-technology audit. Search keyword demand was not independently measured. A third-party reference request returned 403 and was not used as evidence.

@@ -18,7 +18,7 @@ const rows = [
     'Original stained glass patterns',
     'stained glass patterns',
     'printable stained glass patterns',
-    '24 distinct designs and search',
+    '27 distinct designs and search',
     'Categories, detail pages',
     'Free',
   ],

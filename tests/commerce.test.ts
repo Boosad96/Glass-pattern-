@@ -23,8 +23,9 @@ const origin = 'http://localhost:3000';
 beforeEach(() => {
   sql = new DatabaseSync(':memory:');
   sql.exec(readFileSync('migrations/0001_initial.sql', 'utf8'));
+  sql.exec(readFileSync('migrations/0002_quality_approval.sql', 'utf8'));
   sql.exec(
-    `INSERT INTO premium_patterns VALUES('fixture','{"testOnly":true}',1,'2026-12-08'); INSERT INTO products VALUES('test-product','Test fixture',29900,'INR','fixture',1)`,
+    `INSERT INTO premium_patterns VALUES('fixture','{"testOnly":true}',1,'2026-12-08'); INSERT INTO products VALUES('test-product','Test fixture',29900,'INR','fixture',1); INSERT INTO pattern_approvals VALUES('fixture',1,'Test reviewer','Synthetic test evidence only','2026-12-08')`,
   );
   const db = {
     prepare: statement,
@@ -432,4 +433,49 @@ describe('public guest checkout gates', () => {
     env.RAZORPAY_KEY_ID = 'rzp_test_fixture';
     expect((await handleAPI(req('/api/products'), env)).status).toBe(503);
   });
+});
+
+it('hides unapproved products and refuses purchase before provider calls', async () => {
+  sql.exec('DELETE FROM pattern_approvals');
+  const listing = await handleAPI(req('/api/products'), env);
+  expect(JSON.stringify(await listing.json())).not.toContain('test-product');
+  const response = await handleAPI(
+    req('/api/orders', 'POST', {
+      productId: 'test-product',
+      requestKey: crypto.randomUUID(),
+      recoveryToken: randomToken(),
+    }),
+    env,
+  );
+  expect(response.status).toBe(404);
+  expect(providerCalls).toBe(0);
+});
+it('requires renewed approval after a premium geometry version changes', async () => {
+  sql.exec('UPDATE premium_patterns SET version=2');
+  const response = await handleAPI(
+    req('/api/orders', 'POST', {
+      productId: 'test-product',
+      requestKey: crypto.randomUUID(),
+      recoveryToken: randomToken(),
+    }),
+    env,
+  );
+  expect(response.status).toBe(404);
+  expect(providerCalls).toBe(0);
+});
+
+it('revokes access to newly unapproved geometry even with an unexpired download token', async () => {
+  const o = await order();
+  expect((await verify(o)).status).toBe(200);
+  const response = await handleAPI(
+    req(`/api/orders/${o.orderId}/download-token`, 'POST', {}, { 'x-recovery-token': o.token }),
+    env,
+  );
+  const { token } = (await response.json()) as { token: string };
+  sql.exec('UPDATE premium_patterns SET version=2');
+  const download = await handleAPI(
+    req('/api/download', 'GET', undefined, { 'x-download-token': token }),
+    env,
+  );
+  expect(download.status).toBe(403);
 });

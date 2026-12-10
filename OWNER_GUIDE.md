@@ -9,7 +9,7 @@ Edit `src/config/site.ts` through your editor or GitHub's file editor. The logo 
 1. Add a unique original definition and useful description in `src/data/patterns.ts`. Use the types in `src/lib/types.ts`. Describe shape, color rhythm and construction constraints honestly.
 2. Run validation. Fix every error. Read acute-angle and narrow-span warnings; do not delete warnings to improve appearance.
 3. Inspect PDF and SVG at full physical size, try the editor on a small phone, and review the outline with an experienced maker.
-4. Record provenance, license, version and actual dates. Keep `physicallyTested=false` until there is real documented evidence. A successful build is not physical testing.
+4. Record provenance, license, version and actual dates. The generated reports explicitly record `physicallyTested=false`; do not change that claim without real documented evidence and an accompanying data-model/content review. A successful build is not physical testing.
 5. Generate assets with `npm run build`, inspect them and commit the change. Deploy only after CI passes.
 
 ## Guides and categories
@@ -23,3 +23,6 @@ The operator sandbox uses `/sandbox-checkout/`. Configured guest checkout uses `
 
 ## Periodic maintenance
 Review quota dashboards, security dependency alerts and contact/legal accuracy. Export backups before database changes. Check representative URLs in Search Console/Bing after genuine publishing changes. Use the Pages deployment history for rollbacks. Record outcomes, not assumed rankings or revenue. See MUSE_AUTOMATION.md for proposed content workflows.
+
+## Free launch and sharing update
+Start with [MUSE_DEPLOYMENT_A_TO_Z.md](MUSE_DEPLOYMENT_A_TO_Z.md) and [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md). Use the editor Download tab → Pinterest image to save a branded 2000×3000 preview in your selected colors. Posting is manual and optional. PDF downloads now carry construction cautions as well as calibration and color reference pages. Premium definitions must never be added to the public patterns array; the build rejects them. Read migration 0002 and PAYMENT_SETUP.md before any commercial activation.

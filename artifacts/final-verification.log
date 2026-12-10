@@ -6,13 +6,18 @@
 > glasspattern-studio@0.1.0 check
 > ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit -p tsconfig.server.json
 
-11:56:09 [types] Generated 147ms
-11:56:09 [check] Getting diagnostics for Astro files in /workspace/glasspattern...
-Result (36 files):
+07:55:44 [types] Generated 141ms
+07:55:44 [check] Getting diagnostics for Astro files in /workspace/glasspattern...
+Result (37 files):
 - 0 errors
 - 0 warnings
 - 0 hints
 
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
 
 > glasspattern-studio@0.1.0 test
 > vitest run
@@ -22,10 +27,15 @@ Result (36 files):
 
 
  Test Files  2 passed (2)
-      Tests  31 passed (31)
-   Start at  11:56:17
-   Duration  1.25s (tests 57%, import 28%, transform 14%, worker 1%)
+      Tests  35 passed (35)
+   Start at  07:55:51
+   Duration  1.18s (tests 50%, import 30%, transform 18%, worker 1%)
 
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
 
 > glasspattern-studio@0.1.0 validate
 > node --import tsx scripts/validate.ts
@@ -57,245 +67,111 @@ PASS spring-wings: 0 fabrication cautions
 PASS heart-of-light: 6 fabrication cautions
 PASS winter-fir: 2 fabrication cautions
 PASS deco-fanfare: 8 fabrication cautions
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
 
 > glasspattern-studio@0.1.0 build
 > node --import tsx scripts/assets.ts && ASTRO_TELEMETRY_DISABLED=1 astro build
 
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
-
-Fontconfig error: No writable cache directories
-	/var/cache/fontconfig
-	/home/agent/.cache/fontconfig
-	/home/agent/.fontconfig
 Generated previews, PNGs, share cards and validation reports for 27 original patterns.
-11:56:22 [types] Generated 56ms
-11:56:22 [build] output: "static"
-11:56:22 [build] mode: "static"
-11:56:22 [build] directory: /workspace/glasspattern/dist/
-11:56:22 [build] Collecting build info...
-11:56:22 [build] ✓ Completed in 121ms.
-11:56:22 [build] Building static entrypoints...
-11:56:22 [vite] ✓ built in 335ms
-11:56:23 [vite] ✓ built in 387ms
-11:56:23 [build] Rearranging server assets...
+07:55:56 [types] Generated 55ms
+07:55:56 [build] output: "static"
+07:55:56 [build] mode: "static"
+07:55:56 [build] directory: /workspace/glasspattern/dist/
+07:55:56 [build] Collecting build info...
+07:55:56 [build] ✓ Completed in 94ms.
+07:55:56 [build] Building static entrypoints...
+07:55:56 [vite] ✓ built in 322ms
+07:55:57 [vite] ✓ built in 405ms
+07:55:57 [build] Rearranging server assets...
 
  generating static routes
-11:56:23   ├─ /404.html (+17ms)
-11:56:23   ├─ /catalog.json (+4ms)
-11:56:23   ├─ /checkout/index.html (+4ms)
-11:56:23   ├─ /editor/index.html (+5ms)
-11:56:23   ├─ /guides/choosing-your-first-pattern/index.html (+3ms)
-11:56:23   ├─ /guides/print-actual-size/index.html (+2ms)
-11:56:23   ├─ /guides/choosing-a-palette/index.html (+2ms)
-11:56:23   ├─ /guides/reading-a-pattern/index.html (+2ms)
-11:56:23   ├─ /guides/resizing-patterns/index.html (+2ms)
-11:56:23   ├─ /guides/numbering-and-materials/index.html (+2ms)
-11:56:23   ├─ /guides/geometric-patterns/index.html (+1ms)
-11:56:23   ├─ /guides/tiled-printing/index.html (+1ms)
-11:56:23   ├─ /guides/index.html (+3ms)
-11:56:23   ├─ /patterns/free/index.html (+6ms)
-11:56:23   ├─ /patterns/beginner/index.html (+2ms)
-11:56:23   ├─ /patterns/geometric/index.html (+2ms)
-11:56:23   ├─ /patterns/flowers/index.html (+1ms)
-11:56:23   ├─ /patterns/butterflies/index.html (+2ms)
-11:56:23   ├─ /patterns/birds/index.html (+3ms)
-11:56:23   ├─ /patterns/botanical/index.html (+3ms)
-11:56:23   ├─ /patterns/seasonal/index.html (+2ms)
-11:56:23   ├─ /patterns/mountains/index.html (+2ms)
-11:56:23   ├─ /patterns/sun-moon/index.html (+1ms)
-11:56:23   ├─ /patterns/suncatchers/index.html (+2ms)
-11:56:23   ├─ /patterns/window-panels/index.html (+1ms)
-11:56:23   ├─ /patterns/abstract/index.html (+1ms)
-11:56:23   ├─ /patterns/christmas/index.html (+2ms)
-11:56:23   ├─ /patterns/valentines-day/index.html (+1ms)
-11:56:23   ├─ /patterns/art-deco/index.html (+1ms)
-11:56:23   ├─ /patterns/golden-bloom/index.html (+24ms)
-11:56:23   ├─ /patterns/alpine-morning/index.html (+5ms)
-11:56:23   ├─ /patterns/painted-wings/index.html (+9ms)
-11:56:23   ├─ /patterns/fern-and-light/index.html (+4ms)
-11:56:23   ├─ /patterns/daisy-day/index.html (+8ms)
-11:56:23   ├─ /patterns/blue-hour/index.html (+21ms)
-11:56:23   ├─ /patterns/rose-window/index.html (+7ms)
-11:56:23   ├─ /patterns/little-wren/index.html (+2ms)
-11:56:23   ├─ /patterns/amber-leaf/index.html (+2ms)
-11:56:23   ├─ /patterns/monarch-study/index.html (+3ms)
-11:56:23   ├─ /patterns/winter-star/index.html (+3ms)
-11:56:23   ├─ /patterns/petal-pink/index.html (+3ms)
-11:56:23   ├─ /patterns/tidal-window/index.html (+1ms)
-11:56:23   ├─ /patterns/garden-orbit/index.html (+3ms)
-11:56:23   ├─ /patterns/sunflower-hour/index.html (+5ms)
-11:56:23   ├─ /patterns/swallow-sky/index.html (+2ms)
-11:56:23   ├─ /patterns/solstice/index.html (+6ms)
-11:56:23   ├─ /patterns/copper-wings/index.html (+3ms)
-11:56:23   ├─ /patterns/desert-ridge/index.html (+4ms)
-11:56:23   ├─ /patterns/clover-circle/index.html (+2ms)
-11:56:23   ├─ /patterns/festival-light/index.html (+2ms)
-11:56:23   ├─ /patterns/dove-at-dawn/index.html (+4ms)
-11:56:23   ├─ /patterns/prairie-grid/index.html (+1ms)
-11:56:23   ├─ /patterns/spring-wings/index.html (+7ms)
-11:56:23   ├─ /patterns/heart-of-light/index.html (+2ms)
-11:56:23   ├─ /patterns/winter-fir/index.html (+3ms)
-11:56:23   ├─ /patterns/deco-fanfare/index.html (+4ms)
-11:56:23   ├─ /patterns/index.html (+3ms)
-11:56:23   ├─ /pricing/index.html (+2ms)
-11:56:23   ├─ /robots.txt (+1ms)
-11:56:23   ├─ /sandbox-checkout/index.html (+3ms)
-11:56:23   ├─ /sitemap.xml (+3ms)
-11:56:23   ├─ /tools/index.html (+2ms)
-11:56:23   ├─ /about/index.html (+3ms)
-11:56:23   ├─ /contact/index.html (+1ms)
-11:56:23   ├─ /privacy-policy/index.html (+1ms)
-11:56:23   ├─ /terms/index.html (+2ms)
-11:56:23   ├─ /refund-policy/index.html (+1ms)
-11:56:23   ├─ /license/index.html (+1ms)
-11:56:23   ├─ /help/index.html (+1ms)
-11:56:23   ├─ /index.html (+4ms)
-11:56:23 ✓ Completed in 299ms.
+07:55:57   ├─ /404.html (+31ms)
+07:55:57   ├─ /catalog.json (+5ms)
+07:55:57   ├─ /checkout/index.html (+5ms)
+07:55:57   ├─ /editor/index.html (+5ms)
+07:55:57   ├─ /guides/choosing-your-first-pattern/index.html (+4ms)
+07:55:57   ├─ /guides/print-actual-size/index.html (+2ms)
+07:55:57   ├─ /guides/choosing-a-palette/index.html (+3ms)
+07:55:57   ├─ /guides/reading-a-pattern/index.html (+2ms)
+07:55:57   ├─ /guides/resizing-patterns/index.html (+3ms)
+07:55:57   ├─ /guides/numbering-and-materials/index.html (+2ms)
+07:55:57   ├─ /guides/geometric-patterns/index.html (+1ms)
+07:55:57   ├─ /guides/tiled-printing/index.html (+1ms)
+07:55:57   ├─ /guides/index.html (+2ms)
+07:55:57   ├─ /llms.txt (+2ms)
+07:55:57   ├─ /patterns/free/index.html (+6ms)
+07:55:57   ├─ /patterns/beginner/index.html (+3ms)
+07:55:57   ├─ /patterns/geometric/index.html (+2ms)
+07:55:57   ├─ /patterns/flowers/index.html (+2ms)
+07:55:57   ├─ /patterns/butterflies/index.html (+2ms)
+07:55:57   ├─ /patterns/birds/index.html (+2ms)
+07:55:57   ├─ /patterns/botanical/index.html (+2ms)
+07:55:57   ├─ /patterns/seasonal/index.html (+2ms)
+07:55:57   ├─ /patterns/mountains/index.html (+1ms)
+07:55:57   ├─ /patterns/sun-moon/index.html (+1ms)
+07:55:57   ├─ /patterns/suncatchers/index.html (+2ms)
+07:55:57   ├─ /patterns/window-panels/index.html (+2ms)
+07:55:57   ├─ /patterns/abstract/index.html (+1ms)
+07:55:57   ├─ /patterns/christmas/index.html (+1ms)
+07:55:57   ├─ /patterns/valentines-day/index.html (+2ms)
+07:55:57   ├─ /patterns/art-deco/index.html (+2ms)
+07:55:57   ├─ /patterns/golden-bloom/index.html (+12ms)
+07:55:57   ├─ /patterns/alpine-morning/index.html (+3ms)
+07:55:57   ├─ /patterns/painted-wings/index.html (+4ms)
+07:55:57   ├─ /patterns/fern-and-light/index.html (+2ms)
+07:55:57   ├─ /patterns/daisy-day/index.html (+4ms)
+07:55:57   ├─ /patterns/blue-hour/index.html (+4ms)
+07:55:57   ├─ /patterns/rose-window/index.html (+4ms)
+07:55:57   ├─ /patterns/little-wren/index.html (+2ms)
+07:55:57   ├─ /patterns/amber-leaf/index.html (+2ms)
+07:55:57   ├─ /patterns/monarch-study/index.html (+2ms)
+07:55:57   ├─ /patterns/winter-star/index.html (+5ms)
+07:55:57   ├─ /patterns/petal-pink/index.html (+2ms)
+07:55:57   ├─ /patterns/tidal-window/index.html (+1ms)
+07:55:57   ├─ /patterns/garden-orbit/index.html (+4ms)
+07:55:57   ├─ /patterns/sunflower-hour/index.html (+6ms)
+07:55:57   ├─ /patterns/swallow-sky/index.html (+2ms)
+07:55:57   ├─ /patterns/solstice/index.html (+3ms)
+07:55:57   ├─ /patterns/copper-wings/index.html (+3ms)
+07:55:57   ├─ /patterns/desert-ridge/index.html (+2ms)
+07:55:57   ├─ /patterns/clover-circle/index.html (+2ms)
+07:55:57   ├─ /patterns/festival-light/index.html (+3ms)
+07:55:57   ├─ /patterns/dove-at-dawn/index.html (+12ms)
+07:55:57   ├─ /patterns/prairie-grid/index.html (+2ms)
+07:55:57   ├─ /patterns/spring-wings/index.html (+9ms)
+07:55:57   ├─ /patterns/heart-of-light/index.html (+2ms)
+07:55:57   ├─ /patterns/winter-fir/index.html (+3ms)
+07:55:57   ├─ /patterns/deco-fanfare/index.html (+3ms)
+07:55:57   ├─ /patterns/index.html (+3ms)
+07:55:57   ├─ /pricing/index.html (+2ms)
+07:55:57   ├─ /robots.txt (+2ms)
+07:55:57   ├─ /sandbox-checkout/index.html (+3ms)
+07:55:57   ├─ /sitemap.xml (+2ms)
+07:55:57   ├─ /tools/index.html (+2ms)
+07:55:57   ├─ /about/index.html (+2ms)
+07:55:57   ├─ /contact/index.html (+2ms)
+07:55:57   ├─ /privacy-policy/index.html (+2ms)
+07:55:57   ├─ /terms/index.html (+2ms)
+07:55:57   ├─ /refund-policy/index.html (+2ms)
+07:55:57   ├─ /license/index.html (+1ms)
+07:55:57   ├─ /help/index.html (+2ms)
+07:55:57   ├─ /index.html (+4ms)
+07:55:57 ✓ Completed in 288ms.
 
-11:56:23 [build] ✓ Completed in 1.14s.
-11:56:23 [build] 67 page(s) built in 1.27s
-11:56:23 [build] Complete!
+07:55:57 [build] ✓ Completed in 1.22s.
+07:55:57 [build] 67 page(s) built in 1.34s
+07:55:57 [build] Complete!
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { site, absolute } from '../config/site';
-import { patterns, categories } from '../data/patterns';
+import { patterns, categories, indexableCategory } from '../data/patterns';
 import { guides } from '../data/guides';
 import { info } from '../data/info';
 export const GET: APIRoute = () => {
@@ -11,7 +11,7 @@ export const GET: APIRoute = () => {
     '/tools/',
     '/pricing/',
     ...info.map((p) => `/${p.slug}/`),
-    ...categories.map((c) => `/patterns/${c[0]}/`),
+    ...categories.filter((c) => indexableCategory(c[0])).map((c) => `/patterns/${c[0]}/`),
     ...patterns.map((p) => `/patterns/${p.slug}/`),
     ...guides.map((g) => `/guides/${g.slug}/`),
   ];

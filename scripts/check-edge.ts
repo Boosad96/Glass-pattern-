@@ -6,6 +6,13 @@ const response = await fetch(base + '/api/products');
 assert.equal(response.status, 503);
 assert.equal(response.headers.get('cache-control'), 'private, no-store');
 assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
+for (const agent of ['Googlebot', 'Bingbot', 'OAI-SearchBot']) {
+  const publicPage = await fetch(base + '/patterns/golden-bloom/', {
+    headers: { 'User-Agent': agent },
+  });
+  assert.equal(publicPage.status, 200);
+  assert.match(await publicPage.text(), /Golden bloom/);
+}
 const home = await fetch(base + '/');
 assert.match(home.headers.get('content-security-policy') || '', /worker-src 'self'/);
 assert.equal((await fetch(base + '/does-not-exist/')).status, 404);

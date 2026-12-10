@@ -644,3 +644,9 @@ export const categories = [
 ] as const;
 export const getPattern = (id: string) => patterns.find((p) => p.id === id);
 export const inCategory = (p: Pattern, c: string) => c === 'free' || p.tags.includes(c);
+
+// Small or identical collections remain useful navigation, but are not separate search targets.
+export const indexableCategory = (category: string) => {
+  const count = patterns.filter((p) => inCategory(p, category)).length;
+  return count >= 3 && count < patterns.length;
+};

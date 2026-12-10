@@ -1,0 +1,13 @@
+
+> glasspattern-studio@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/glasspattern
+
+
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+   Start at  07:57:35
+   Duration  1.16s (tests 52%, import 34%, transform 12%, worker 1%)
+

@@ -101,7 +101,7 @@ test('mobile editor color, undo, redo, palettes, resizing, project save/import a
   const pdf = await pdfDownload;
   expect(pdf.suggestedFilename()).toBe('golden-bloom-A4.pdf');
   const doc = await PDFDocument.load(await readFile((await pdf.path())!));
-  expect(doc.getPageCount()).toBe(5);
+  expect(doc.getPageCount()).toBe(6);
   const svgDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'SVG ↓', exact: true }).click();
   const svg = await readFile((await (await svgDownload).path())!, 'utf8');
@@ -110,6 +110,13 @@ test('mobile editor color, undo, redo, palettes, resizing, project save/import a
   await page.getByRole('button', { name: 'PNG ↓', exact: true }).click();
   const png = await readFile((await (await pngDownload).path())!);
   expect(png.subarray(1, 4).toString()).toBe('PNG');
+  const shareDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Pinterest image ↓', exact: true }).click();
+  const shareFile = await shareDownload;
+  expect(shareFile.suggestedFilename()).toBe('golden-bloom-my-colors-pin.png');
+  const card = await readFile((await shareFile.path())!);
+  expect(card.readUInt32BE(16)).toBe(2000);
+  expect(card.readUInt32BE(20)).toBe(3000);
   await page.screenshot({ path: 'artifacts/editor-360.png', fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const axe = await new AxeBuilder({ page })
@@ -164,9 +171,17 @@ test('static HTML works without JavaScript; canonical, schema and 404', async ({
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Golden bloom');
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
     'href',
-    'https://glasspattern.pages.dev/patterns/golden-bloom/',
+    new URL(
+      '/patterns/golden-bloom/',
+      process.env.PUBLIC_SITE_URL || 'https://glasspattern.pages.dev',
+    ).href,
   );
-  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex, follow');
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute(
+    'content',
+    process.env.PUBLIC_INDEXING_ENABLED === 'true'
+      ? 'index, follow, max-image-preview:large'
+      : 'noindex, follow',
+  );
   const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(schemas.map((s) => JSON.parse(s)['@type'])).toContain('ImageObject');
   await expect(page.getByRole('link', { name: 'Make this pattern yours' })).toHaveAttribute(
@@ -266,4 +281,36 @@ test('guest checkout verifies before automatic download and recovers without an 
     .setInputFiles({ name: 'recovery.json', mimeType: 'application/json', buffer: recovery });
   await page.getByRole('button', { name: 'Check payment status' }).click();
   await expect(page.getByRole('button', { name: 'Download purchased pattern' })).toBeEnabled();
+});
+
+test('accessibility sweep across public pages, editor and checkout states', async ({ page }) => {
+  test.setTimeout(90000);
+  const results = [];
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const [path, dark] of [
+    ['/', true],
+    ['/patterns/', false],
+    ['/patterns/golden-bloom/', false],
+    ['/guides/print-actual-size/', false],
+    ['/editor/', false],
+    ['/editor/', true],
+    ['/sandbox-checkout/', false],
+    ['/checkout/', false],
+    ['/patterns/christmas/', false],
+  ] as const) {
+    await page.goto(path);
+    await page.evaluate((dark) => {
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    }, dark);
+    if (path === '/editor/')
+      await expect(page.locator('.editable-pattern polygon').first()).toBeVisible();
+    const result = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    results.push({ path, dark, violations: result.violations });
+    expect(result.violations, path + ' dark=' + dark).toEqual([]);
+  }
+  await (
+    await import('node:fs/promises')
+  ).writeFile('artifacts/accessibility-sweep.json', JSON.stringify(results, null, 2));
 });

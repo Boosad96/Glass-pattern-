@@ -1,0 +1,41 @@
+name: Deploy free Cloudflare site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-deployment
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+      PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
+      PUBLIC_INDEXING_ENABLED: ${{ vars.PUBLIC_INDEXING_ENABLED || 'false' }}
+      CLOUDFLARE_PROJECT_NAME: ${{ vars.CLOUDFLARE_PROJECT_NAME }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Validate deployment configuration
+        run: |
+          node -e "for (const k of ['PUBLIC_SITE_URL','CLOUDFLARE_PROJECT_NAME','CLOUDFLARE_API_TOKEN','CLOUDFLARE_ACCOUNT_ID']) if (!process.env[k]) throw Error('Missing '+k); const u=new URL(process.env.PUBLIC_SITE_URL); if(u.protocol!=='https:'||!u.hostname.endsWith('.pages.dev')) throw Error('Free deployment requires the assigned HTTPS pages.dev URL');"
+      - run: npm ci
+      - run: npm run verify && npm run check:site
+      - run: npx playwright install --with-deps chromium
+      - run: CHROMIUM_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())") npm run test:e2e
+      - run: npm audit --audit-level=high
+      - name: Deploy with payments disabled and no database binding
+        run: npx wrangler pages deploy dist --project-name "$CLOUDFLARE_PROJECT_NAME" --branch main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deployment-verification
+          path: artifacts/

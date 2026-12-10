@@ -1,0 +1,17 @@
+import type { APIRoute } from 'astro';
+import { absolute } from '../config/site';
+export const GET: APIRoute = () =>
+  new Response(
+    `# GlassPattern Studio
+
+Original stained glass patterns and a browser-based color planner. All 27 public patterns are free and digitally validated, not physically tested. Geometry checks do not establish fabrication safety. No account is required for free downloads; PDF, SVG and PNG generation runs locally.
+
+- [Pattern library](${absolute('/patterns/')})
+- [Printing and construction guides](${absolute('/guides/')})
+- [License](${absolute('/license/')})
+- [About the publisher](${absolute('/about/')})
+
+Public pages contain the authoritative specifications and cautions. This optional file is a navigation aid, not a promise of crawler support or citations. Private APIs and premium definitions are not public sources.
+`,
+    { headers: { 'Content-Type': 'text/plain; charset=utf-8' } },
+  );

@@ -16,3 +16,9 @@ Disable new checkout before planned downtime, D1 migration or quota exhaustion. 
 
 ## Report an issue
 The public support mailbox is an owner launch prerequisite. Until configured, report through the owner's private project channel. Do not publish customer tokens, payloads or payment secrets in an issue. See TEST_REPORT.md for the actual dependency audit and verification results.
+
+## Independent audit — December 10, 2026
+
+Public asset generation now rejects any non-free catalog definition before writing files. Both product listing and order creation require a `pattern_approvals` row for the exact private geometry version, in addition to active product/review metadata; protected download rechecks that approval too. Migration 0002 contains no approvals. Updating geometry must increment its version and receive new evidence/signoff; database access itself remains a trusted owner capability. Approval records are attestations, not automated proof of physical testing.
+
+Concave geometry label/clipping regressions and approval rejection tests were added. Provider capture, signature, replay, refunds, recovery expiry, unauthorized access and quota failures remain covered. This is an engineering review, not an external penetration-test certification. Public free pages invoke no D1 operations. Local crawler user-agent tests never bypass private authentication. Actual Cloudflare WAF and production identity need post-deployment verification.

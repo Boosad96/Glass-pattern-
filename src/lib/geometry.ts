@@ -156,3 +156,65 @@ export function clipCell(poly: Point[], site: Point, other: Point): Point[] {
       (p, i, arr) => i !== arr.length - 1 || Math.hypot(p[0] - arr[0][0], p[1] - arr[0][1]) > 1e-7,
     );
 }
+
+/** Ray crossing; used for label placement, not fabrication clearance. */
+export function pointInside(point: Point, polygon: Point[]): boolean {
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const a = polygon[i],
+      b = polygon[j];
+    if (
+      a[1] > point[1] !== b[1] > point[1] &&
+      point[0] < ((b[0] - a[0]) * (point[1] - a[1])) / (b[1] - a[1]) + a[0]
+    )
+      inside = !inside;
+  }
+  return inside;
+}
+/** Keep numbers inside concave pieces whose area centroid may lie outside. */
+export function labelPoint(polygon: Point[]): Point {
+  const center = centroid(polygon);
+  if (pointInside(center, polygon)) return center;
+  const ys = [...new Set(polygon.map((p) => p[1]))].sort((a, b) => a - b);
+  let best = polygon[0],
+    span = -1;
+  for (let k = 1; k < ys.length; k++) {
+    const y = (ys[k - 1] + ys[k]) / 2;
+    const xs: number[] = [];
+    for (let i = 0; i < polygon.length; i++) {
+      const a = polygon[i],
+        b = polygon[(i + 1) % polygon.length];
+      if (a[1] > y !== b[1] > y) xs.push(a[0] + ((y - a[1]) * (b[0] - a[0])) / (b[1] - a[1]));
+    }
+    xs.sort((a, b) => a - b);
+    for (let i = 0; i + 1 < xs.length; i += 2)
+      if (xs[i + 1] - xs[i] > span) {
+        span = xs[i + 1] - xs[i];
+        best = [(xs[i] + xs[i + 1]) / 2, y];
+      }
+  }
+  return best;
+}
+/** Boolean intersection preserves disconnected components of concave pieces. */
+export function clipPolygonRect(
+  poly: Point[],
+  left: number,
+  top: number,
+  right: number,
+  bottom: number,
+): Point[][] {
+  return polygonClipping
+    .intersection(
+      [poly],
+      [
+        [
+          [left, top],
+          [right, top],
+          [right, bottom],
+          [left, bottom],
+          [left, top],
+        ],
+      ],
+    )
+    .map((component) => component[0].slice(0, -1) as Point[]);
+}

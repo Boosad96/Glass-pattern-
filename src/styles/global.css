@@ -255,7 +255,7 @@ button {
   gap: 10px;
   align-items: center;
   color: #586c51;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 1.5px;
   margin-bottom: 25px;
 }
@@ -397,7 +397,7 @@ button {
   flex-direction: column;
 }
 .hero-label .eyebrow {
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 1.6px;
   color: var(--muted);
 }
@@ -571,7 +571,7 @@ button {
   position: absolute;
   left: 15px;
   top: 15px;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.4px;
   border: 1px solid #d0d5c3;
   background: #fafaf0de;
@@ -599,7 +599,7 @@ button {
 }
 .card-info .eyebrow {
   text-transform: uppercase;
-  font-size: 8px;
+  font-size: 10px;
 }
 .card-info h3 {
   font-size: 20px;
@@ -733,7 +733,7 @@ button {
   position: absolute;
   bottom: 12px;
   left: 18px;
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 1px;
   color: #52614f;
 }
@@ -775,7 +775,7 @@ button {
   transform: translateY(-12px);
 }
 .guide-card > .eyebrow {
-  font-size: 8px;
+  font-size: 10px;
 }
 .guide-card h3 {
   font-family: var(--serif);
@@ -836,7 +836,7 @@ details p {
 }
 .closing-cta .eyebrow {
   color: #bac5ae;
-  font-size: 9px;
+  font-size: 10px;
 }
 .closing-cta h2 {
   margin: 17px 0 28px;
@@ -1176,7 +1176,7 @@ details p {
   }
   .hero-reassurance {
     gap: 12px;
-    font-size: 9px;
+    font-size: 10px;
   }
   .window-scene {
     height: 420px;
@@ -1243,7 +1243,7 @@ details p {
   }
   .overline {
     justify-content: center;
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: 1px;
     margin-bottom: 16px;
   }
@@ -1273,7 +1273,7 @@ details p {
   }
   .hero-reassurance {
     justify-content: center;
-    font-size: 9px;
+    font-size: 10px;
     margin-top: 22px;
     gap: 17px;
   }
@@ -1303,7 +1303,7 @@ details p {
     width: 29px;
   }
   .scene-caption {
-    font-size: 9px;
+    font-size: 10px;
   }
   .handwritten {
     margin-right: 20px;
@@ -1332,7 +1332,7 @@ details p {
     letter-spacing: -1px;
   }
   .section-heading .eyebrow {
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: 1.2px;
   }
   .section-heading .text-link {
@@ -1368,7 +1368,7 @@ details p {
   .pill {
     left: 9px;
     top: 9px;
-    font-size: 8px;
+    font-size: 10px;
     padding: 2px 7px;
   }
   .art-open {
@@ -1384,10 +1384,10 @@ details p {
     font-size: 17px;
   }
   .card-info p {
-    font-size: 9px;
+    font-size: 10px;
   }
   .card-info .eyebrow {
-    font-size: 7px;
+    font-size: 10px;
   }
   .favorite {
     width: 35px;
@@ -1470,7 +1470,7 @@ details p {
   }
   .footer-bottom {
     display: block;
-    font-size: 9px;
+    font-size: 10px;
     margin-top: 25px;
   }
   .footer-bottom span {

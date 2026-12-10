@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import type { Pattern, Project } from '../lib/types';
 import { patterns, palettes, getPattern } from '../data/patterns';
-import { centroid, area } from '../lib/geometry';
+import { labelPoint, area } from '../lib/geometry';
 import {
   initialProject,
   parseProject,
@@ -191,7 +191,7 @@ export default function Editor() {
     };
     worker.postMessage({ pattern, project, options: { paper, overlap, landscape, numbers, mono } });
   };
-  const downloadPNG = async () => {
+  const downloadPNG = async (shareCard = false) => {
     setBusy(true);
     const svg = exportSVG(pattern, project, numbers, mono);
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
@@ -201,13 +201,33 @@ export default function Editor() {
       await img.decode();
       const canvas = document.createElement('canvas');
       canvas.width = 2000;
-      canvas.height = 2000;
+      canvas.height = shareCard ? 3000 : 2000;
       const ctx = canvas.getContext('2d')!;
-      ctx.drawImage(img, 0, 0, 2000, 2000);
+      if (shareCard) {
+        ctx.fillStyle = '#faf8f2';
+        ctx.fillRect(0, 0, 2000, 3000);
+        ctx.fillStyle = '#28594e';
+        ctx.textAlign = 'center';
+        ctx.font = '100px Georgia';
+        ctx.fillText(pattern.title, 1000, 270, 1800);
+        ctx.drawImage(img, 150, 500, 1700, 1700);
+        ctx.font = '60px sans-serif';
+        ctx.fillText('My colors. My next glass project.', 1000, 2450, 1800);
+        ctx.font = '72px Georgia';
+        ctx.fillText('GlassPattern Studio', 1000, 2640, 1800);
+        ctx.font = '44px sans-serif';
+        ctx.fillText(window.location.host, 1000, 2760, 1800);
+        ctx.font = '34px sans-serif';
+        ctx.fillText('Digital color study • review before cutting', 1000, 2880, 1800);
+      } else ctx.drawImage(img, 0, 0, 2000, 2000);
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
       if (!blob) throw Error();
-      fileDownload(blob, `${pattern.slug}.png`);
-      setStatus('2000 × 2000 PNG generated with a transparent background.');
+      fileDownload(blob, `${pattern.slug}${shareCard ? '-my-colors-pin' : ''}.png`);
+      setStatus(
+        shareCard
+          ? '2000 × 3000 share image generated locally with your colors.'
+          : '2000 × 2000 PNG generated with a transparent background.',
+      );
     } catch {
       setStatus('Image export failed. Try the SVG download.');
     } finally {
@@ -590,8 +610,15 @@ export default function Editor() {
                 >
                   SVG ↓
                 </button>
-                <button className="button secondary" onClick={downloadPNG} disabled={busy}>
+                <button className="button secondary" onClick={() => downloadPNG()} disabled={busy}>
                   PNG ↓
+                </button>
+                <button
+                  className="button secondary"
+                  onClick={() => downloadPNG(true)}
+                  disabled={busy}
+                >
+                  Pinterest image ↓
                 </button>
               </div>
               <div className="notice">
@@ -714,7 +741,7 @@ export default function Editor() {
                 ))}
                 {numbers &&
                   pattern.pieces.map((piece, i) => {
-                    const [x, y] = centroid(piece.points);
+                    const [x, y] = labelPoint(piece.points);
                     return (
                       <text
                         key={i}

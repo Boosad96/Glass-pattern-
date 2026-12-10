@@ -42,7 +42,7 @@
   border-right: 1px solid var(--line);
 }
 .field-label {
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 1.2px;
   display: block;
@@ -267,7 +267,7 @@
   position: absolute;
   top: 22px;
   left: 24px;
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 1.5px;
   color: #738168;
   z-index: 1;
@@ -493,7 +493,7 @@
   .canvas-label {
     top: 13px;
     left: 14px;
-    font-size: 7px;
+    font-size: 10px;
   }
   .zoom-tools {
     bottom: 12px;
@@ -511,7 +511,7 @@
   .workspace-bottom {
     padding: 10px 14px;
     min-height: 46px;
-    font-size: 9px;
+    font-size: 10px;
   }
   .scene-controls {
     gap: 13px;

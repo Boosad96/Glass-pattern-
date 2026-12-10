@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { patterns } from '../src/data/patterns';
-import { area, validatePattern, selfIntersects, centroid } from '../src/lib/geometry';
+import {
+  area,
+  validatePattern,
+  selfIntersects,
+  centroid,
+  labelPoint,
+  pointInside,
+  clipPolygonRect,
+} from '../src/lib/geometry';
 import {
   parseProject,
   initialProject,
@@ -130,7 +138,7 @@ describe('real PDF generation', () => {
         mono: true,
       });
       const doc = await PDFDocument.load(bytes);
-      expect(doc.getPageCount()).toBe(2);
+      expect(doc.getPageCount()).toBe(3);
       expect(doc.getPage(0).getWidth()).toBeCloseTo(mmToPt(papers[paper][0]), 6);
       expect(doc.getPage(0).getHeight()).toBeCloseTo(mmToPt(papers[paper][1]), 6);
       const contents = doc.getPage(0).node.Contents();
@@ -176,7 +184,7 @@ it('paginates a fully customized material legend', async () => {
     mono: false,
   });
   const doc = await PDFDocument.load(bytes);
-  expect(doc.getPageCount()).toBe(3);
+  expect(doc.getPageCount()).toBe(4);
 });
 it('rejects collinear self-touching boundaries', () => {
   const touching: [number, number][] = [
@@ -190,4 +198,28 @@ it('rejects collinear self-touching boundaries', () => {
   const p = structuredClone(patterns[22]);
   p.boundary = touching;
   expect(validatePattern(p).errors).toContain('Invalid outer boundary');
+});
+
+describe('concave piece regression checks', () => {
+  const u: [number, number][] = [
+    [0, 0],
+    [10, 0],
+    [10, 10],
+    [7, 10],
+    [7, 3],
+    [3, 3],
+    [3, 10],
+    [0, 10],
+  ];
+  it('places labels inside all catalog pieces and concave imported pieces', () => {
+    expect(pointInside(centroid(u), u)).toBe(false);
+    for (const polygon of [u, ...patterns.flatMap((p) => p.pieces.map((piece) => piece.points))])
+      expect(pointInside(labelPoint(polygon), polygon)).toBe(true);
+  });
+  it('keeps separated tile intersections separate instead of adding a bridge', () => {
+    const pieces = clipPolygonRect(u, 0, 5, 10, 10);
+    expect(pieces).toHaveLength(2);
+    expect(pieces.reduce((total, p) => total + area(p), 0)).toBeCloseTo(30);
+    for (const p of pieces) expect(selfIntersects(p)).toBe(false);
+  });
 });

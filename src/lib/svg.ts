@@ -1,5 +1,5 @@
 import type { Pattern, Project } from './types';
-import { centroid } from './geometry';
+import { labelPoint } from './geometry';
 export function svgMarkup(
   p: Pattern,
   colors = p.pieces.map((x) => x.color),
@@ -11,7 +11,7 @@ export function svgMarkup(
     numbers
       ? p.pieces
           .map((piece, i) => {
-            const [x, y] = centroid(piece.points);
+            const [x, y] = labelPoint(piece.points);
             return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" fill="#172e26" font-family="sans-serif" font-size="3" stroke="#fff" stroke-width="0.7" paint-order="stroke">${i + 1}</text>`;
           })
           .join('')
