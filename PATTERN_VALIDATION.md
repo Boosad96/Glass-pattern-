@@ -1,3 +1,7 @@
+## December 11 coastal/release continuation
+
+See artifacts/coastal-review.json and scripts/review-coastal.ts for the three new compositions and explicit digital review limits. Thirty pattern files validate; originality accounting groups them into 20 composition families. Geometry fingerprints alone do not establish independent originality: source-template review now also groups minor variations. No existing download was removed.
+
 ## December 10 continuation update
 
 Exact geometry fingerprints now normalize scale/translation, quarter turns, mirrors, ring direction/start, piece ordering and colors. The 27 published patterns have no duplicates under these transforms. This does not detect all near-duplicates or certify physical construction; the 12 repetitive studies remain unpublished.

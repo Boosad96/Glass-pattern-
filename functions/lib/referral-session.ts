@@ -101,9 +101,9 @@ export async function limit(request: Request, env: ReferralEnv, scope: string, m
   );
   await env.DB.prepare('DELETE FROM api_limits WHERE expires_at<?').bind(now).run();
   const row = await env.DB.prepare(
-    'INSERT INTO api_limits(key,count,expires_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1 RETURNING count',
+    'INSERT INTO api_limits(key,count,expires_at,max_allowed,scope) VALUES(?,1,?,?,?) ON CONFLICT(key) DO UPDATE SET count=count+1 RETURNING count',
   )
-    .bind(key, now + 120)
+    .bind(key, now + 120, maximum, scope)
     .first<{ count: number }>();
   requireCondition(row && row.count <= maximum, 429, 'Please wait a minute before trying again.');
 }
@@ -195,14 +195,16 @@ export async function recoverSession(
     env.DB.prepare(
       'UPDATE referral_principals SET recovery_hash=? WHERE id=? AND recovery_hash=? AND revoked=0',
     ).bind(replacementHash, row.id, previous),
+    // changes() ties issuance to THIS compare-and-swap, even when a concurrent
+    // request proposes the same replacement secret. D1.batch is transactional.
     env.DB.prepare(
-      'UPDATE guest_sessions SET revoked=1 WHERE principal_id=? AND EXISTS(SELECT 1 FROM referral_principals WHERE id=? AND recovery_hash=?)',
-    ).bind(row.id, row.id, replacementHash),
-    env.DB.prepare(
-      'INSERT INTO guest_sessions(token_hash,principal_id,created_at,expires_at) SELECT ?,id,?,? FROM referral_principals WHERE id=? AND recovery_hash=?',
+      'INSERT INTO guest_sessions(token_hash,principal_id,created_at,expires_at) SELECT ?,id,?,? FROM referral_principals WHERE id=? AND recovery_hash=? AND changes()=1',
     ).bind(await sha256(token), now, now + 2592000, row.id, replacementHash),
+    env.DB.prepare(
+      'UPDATE guest_sessions SET revoked=1 WHERE principal_id=? AND token_hash<>? AND EXISTS(SELECT 1 FROM guest_sessions WHERE token_hash=? AND principal_id=? AND revoked=0)',
+    ).bind(row.id, await sha256(token), await sha256(token), row.id),
   ]);
-  requireCondition(results[2].meta.changes === 1, 409, 'Recovery code was already used');
+  requireCondition(results[1].meta.changes === 1, 409, 'Recovery code was already used');
   return referralJSON(
     { principalId: row.id, recoveryCode: replacement },
     200,

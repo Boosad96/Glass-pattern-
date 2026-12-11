@@ -1,3 +1,7 @@
+## December 11 coastal/release continuation
+
+Live unauthenticated probes found the expected public canonical host, robots and sitemap. Search crawler user-agent probes returned 200; this is not proof of verified-source crawler accessibility or dashboard configuration. Private geometry stays outside public previews. Existing training-crawler preferences remain unchanged. Generic Python requests returned 403; no bypass attempted.
+
 ## December 10 continuation update
 
 All catalog entries remain readable and linked in static HTML despite client-side filters/pagination. Policy progress is authenticated and noindex; saved policy and reward data are not added to public feeds or AI crawler exceptions.

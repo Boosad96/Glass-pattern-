@@ -43,7 +43,9 @@ import { collections } from '../data/collections';
             <h2>{c.title}</h2>
           </a>
           <p>{c.description}</p>
-          <p>{c.members.length} free designs</p>
+          <p>
+            {c.members.length} free patterns · {c.independentCompositions} independent compositions
+          </p>
         </article>
       ))}
     </div>

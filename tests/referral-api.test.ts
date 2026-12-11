@@ -21,6 +21,7 @@ beforeEach(() => {
     '0003_referral_ledger.sql',
     '0004_referral_release_controls.sql',
     '0005_referral_policy.sql',
+    '0006_rate_observability.sql',
   ])
     sql.exec(readFileSync('migrations/' + file, 'utf8'));
   env = {
@@ -314,5 +315,12 @@ it('rate limits authenticated status polling without changing credits', async ()
   const owner = await guest();
   for (let i = 0; i < 60; i++) expect((await call('status', owner.cookie)).status).toBe(200);
   expect((await call('catalog', owner.cookie)).status).toBe(429);
+  expect(
+    sql
+      .prepare(
+        "SELECT SUM(MAX(count-max_allowed,0)) AS rejected FROM api_limits WHERE scope='read'",
+      )
+      .get()!.rejected,
+  ).toBe(1);
   expect(sql.prepare('SELECT count(*) AS n FROM reward_ledger').get()!.n).toBe(0);
 });

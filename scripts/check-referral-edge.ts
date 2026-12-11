@@ -38,23 +38,29 @@ const definition = await post(owner, 'download', { patternId: 'local-fixture', v
 assert.equal(definition.status(), 200);
 assert.equal(definition.headers()['cache-control'], 'private, no-store');
 assert.deepEqual(await definition.json(), { fixture: true });
-const fresh = await request.newContext(options);
+const candidates = [await request.newContext(options), await request.newContext(options)];
+const replacement =
+  crypto.randomUUID().replaceAll('-', '') + crypto.randomUUID().replaceAll('-', '');
+const recovered = await Promise.all(
+  candidates.map((context) =>
+    post(context, 'recover', { recoveryCode: recovery.recoveryCode, newRecoveryCode: replacement }),
+  ),
+);
 assert.equal(
-  (
-    await post(fresh, 'recover', {
-      recoveryCode: recovery.recoveryCode,
-      newRecoveryCode:
-        crypto.randomUUID().replaceAll('-', '') + crypto.randomUUID().replaceAll('-', ''),
-    })
-  ).status(),
-  200,
+  recovered.filter((r) => r.status() === 200).length,
+  1,
+  'A recovery secret can win only once, including identical concurrent replacements',
+);
+const fresh = candidates[recovered.findIndex((r) => r.status() === 200)];
+assert.ok(
+  recovered.filter((r) => r.status() !== 200).every((r) => [401, 409].includes(r.status())),
 );
 assert.equal((await owner.get('/api/referrals/status')).status(), 401);
 state = await (await fresh.get('/api/referrals/status')).json();
 assert.equal(state.credits, 0);
 assert.equal(state.entitlements.length, 1);
 assert.equal((await fresh.post('/api/orders', { data: {} })).status(), 503);
-await Promise.all([owner.dispose(), friend.dispose(), fresh.dispose()]);
+await Promise.all([owner.dispose(), friend.dispose(), ...candidates.map((c) => c.dispose())]);
 const report = {
   passed: true,
   runtime: 'Local Cloudflare workerd + persisted local D1; synthetic private release fixture',
@@ -66,6 +72,7 @@ const report = {
     'unauthorized download denial',
     'private cache controls',
     'recovery rotation and revocation',
+    'concurrent identical recovery retry admits one winner',
     'paid acquisition suspension',
   ],
   productionVerified: false,

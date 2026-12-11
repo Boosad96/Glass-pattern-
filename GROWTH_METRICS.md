@@ -1,3 +1,17 @@
+## Short-lived rate-rejection aggregates
+
+After migration 0006, the authenticated Cloudflare D1 console can report actual rate-limit rejections in the currently retained counters without identifiers or additional per-request writes:
+
+```sql
+SELECT scope, SUM(count) AS attempts,
+ SUM(CASE WHEN count>max_allowed THEN count-max_allowed ELSE 0 END) AS rate_rejections
+FROM api_limits
+WHERE scope IS NOT NULL AND max_allowed IS NOT NULL AND expires_at>=unixepoch()
+GROUP BY scope;
+```
+
+These are short-lived request counters (roughly two minutes), not unique people, proven fraud, daily totals, qualification-cap failures or all authorization rejections. Existing legacy counter rows lacking scope are excluded. Do not extrapolate traffic/growth from them. Historical retention/reporting needs owner decisions and quota measurement. Accepted qualification and redemption totals remain ledger queries below.
+
 # Growth metrics
 
 No traffic, conversion or growth measurements are claimed. Existing owner GA/Search Console configuration was not edited or accessed. The source build keeps optional analytics disabled. A consent-gated event adapter is implemented and tested with a stub provider; the real owner GA/CMP connection remains unverified. Do not enable a new tracking tag merely to measure referrals. Never send invite/session/recovery tokens, principal IDs, private geometry or recipient information to analytics.

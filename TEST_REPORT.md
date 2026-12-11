@@ -1,3 +1,19 @@
+## December 11 coastal verification
+
+69 unit/integration tests and 13 browser journeys cover the current release, including real PDFs for all three coastal patterns. Static build: 75 HTML pages. Real local D1 recovery concurrency and synthetic private import pass. Synthetic static premium-preview build passed and restored the empty real manifest. No real premium product was published.
+
+Local mobile Lighthouse on the indexable build (lab results, not live-site field data):
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| home | 87 | 100 | 100 | 100 | 0.94s | 0.0000 | 516ms |
+| directory | 100 | 100 | 100 | 100 | 1.27s | 0.0000 | 40ms |
+| collection | 98 | 100 | 100 | 100 | 0.78s | 0.0916 | 24ms |
+| pattern | 95 | 100 | 100 | 100 | 0.78s | 0.0001 | 270ms |
+| editor | 93 | 100 | 100 | 66 | 2.46s | 0.0000 | 235ms |
+
+A homepage repeat measured performance 100, LCP 0.92s and TBT 58.5ms versus initial 87/516.5ms TBT; this shared-machine variability is retained in both artifacts, not hidden. Editor is intentionally noindex, explaining its SEO score. The collection-count refinement occurred after this five-page measurement. Live HTTP evidence and crawler-probe limitations are in artifacts/live-readonly-check.json.
+
 ## December 11 verified checkpoint
 
 66 unit/integration tests pass, along with 12 browser journeys and the 71-page production build/static checks. The real local D1 referral flow passes after migration 0005. Optional analytics were tested in a separate opt-in build against a stub: no event before consent, safe payload after consent, no URL secrets, and no further events after withdrawal. No data was sent to GA. Evidence: `artifacts/growth-consent-browser.json`; reproduce with `PUBLIC_GROWTH_EVENTS_ENABLED=true BUILD_OUT_DIR=.metrics-testing npm run build`, serve with `ASTRO_TELEMETRY_DISABLED=1 BUILD_OUT_DIR=.metrics-testing npx astro preview --host 127.0.0.1 --port 3005 --ignore-lock`, then `node --import tsx scripts/check-growth-browser.ts`. A first temporary build under /tmp hit Astro's cross-filesystem rename limitation; rerunning in the ignored .metrics-testing directory succeeded. No production configuration was changed.

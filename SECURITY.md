@@ -1,3 +1,7 @@
+## December 11 coastal/release continuation
+
+Recovery session issuance now depends on changes() from its own compare-and-swap inside D1.batch, so concurrent requests proposing the same new secret cannot both succeed. Real local D1 concurrency rehearsal passed. Public release metadata uses a strict allowlist rejecting pieces/boundary/arbitrary image URLs; preview images are derived raster PNGs, not cutting SVGs. Public appearance remains copyable; no DRM claim. Rate-counter aggregate queries expose no IP hashes, session IDs or recovery secrets.
+
 ## December 10 continuation update
 
 Migration 0005 makes guest reward policy immutable at the database layer, preserving earned terms across environment changes. Award triggers issue one credit only every Nth accepted referral. Qualification caps count successful requests; failed capped requests roll back and do not consume partial progress. Authenticated status/catalog GETs now have bounded polling. Tests cover changed configuration, immutable policy, partial accrual, cap rollback, and polling exhaustion.

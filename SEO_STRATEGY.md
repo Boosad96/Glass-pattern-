@@ -1,3 +1,9 @@
+Legacy variation detail pages also remain accessible with self-canonicals, but are noindex and excluded from the sitemap. Representative compositions remain indexable; existing free downloads and URLs are preserved.
+
+## December 11 coastal/release continuation
+
+Collection indexing now requires three independent composition families, not merely three parameter variants. Existing category URLs remain accessible. Counts in library metadata/llms.txt are derived from data. Pattern sitemap lastmod uses each actual modified date; collection dates reflect their members. Static premium preview routes accept only strict public metadata and raster artwork and add no paid Offer markup. Live read-only evidence is in artifacts/live-readonly-check.json; no search ranking or indexing claim.
+
 ## December 10 continuation update
 
 Catalog pagination and filters operate locally with no new parameter URLs or duplicate landing pages. Every pattern link is present in server-rendered HTML when JavaScript is unavailable. Canonicals, sitemap, crawler policy and owner search/analytics settings remain unchanged.

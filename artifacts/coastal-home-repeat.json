@@ -1,0 +1,18 @@
+[
+  {
+    "name": "home",
+    "path": "/",
+    "url": "http://127.0.0.1:3001/",
+    "status": 1,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "lcp": 924.3875,
+    "cls": 0.0003738888375179336,
+    "tbt": 58.49999999999994,
+    "warnings": []
+  }
+]

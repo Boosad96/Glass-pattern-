@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "Synthetic static preview only; no real private release or approval",
+  "checks": [
+    "specifications and license visible in static HTML",
+    "raster preview",
+    "referral CTA",
+    "no serialized cutting geometry",
+    "no paid Offer markup"
+  ],
+  "sourceRestored": true
+}

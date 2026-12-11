@@ -1,2 +1,3 @@
-# Host-specific static fallback; configure the zone redirect rule for /api/* too.
-https://www.stainora.com/* https://stainora.com/:splat 301
+# www-to-apex forwarding is configured at the Cloudflare host/zone level.
+# Pages _redirects source patterns cannot contain an absolute hostname.
+# See NORTHWEST_DNS_SETUP.md. Do not add a universal /* redirect here.

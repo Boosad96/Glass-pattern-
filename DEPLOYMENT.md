@@ -1,3 +1,7 @@
+## December 11 coastal/release continuation
+
+Apply migrations 0001–0006 to a backed-up separate staging D1 before the latest API. Migration 0006 only annotates existing expiring rate-counter rows. A fresh local D1 rehearsal including a synthetic private import passed; no remote migration was applied. Public preview workflow: obtain genuine approval, run prepare-referral-import, inspect .private-imports/public/*.json and *.png, add only approved metadata to src/data/referral-previews.json and PNG to public/referral-previews/, build/review static preview, then apply the PRIVATE SQL as the next numbered D1 migration. Never commit SQL or full definitions. The invalid hostname-source _redirects rule was removed; live www 301 was independently observed and no dashboard settings changed.
+
 ## Optional event opt-in — disabled by default
 
 `PUBLIC_GROWTH_EVENTS_ENABLED` stays unset/false. Enable only after the existing owner GA function and real consent adapter have been verified; the adapter must set `window.stainoraAnalyticsConsent` to true only with valid consent and false on withdrawal. This code loads no GA/CMP script and changes no measurement ID. Do not interpret a stub-provider test as verification of the live owner installation. See GROWTH_METRICS.md.

@@ -2,12 +2,12 @@
 
 ## 1. Ready and independently tested
 
-- [x] 27 existing free designs, static pages and browser-generated PDF/SVG/PNG preserved.
+- [x] 30 free pattern files (including all 27 existing files), static pages and browser-generated PDF/SVG/PNG preserved.
 - [x] Server purchase suspension and past paid entitlement recovery regression tests.
 - [x] Secure referral sessions, signed actions, atomic award/redemption and protected downloads tested locally.
 - [x] Real local persisted D1/workerd earn/redeem/recover flow with synthetic fixture.
-- [x] 66 unit/integration tests, 12 browser journeys, nine additional axe states; production build and static checks.
-- [x] Ten collection groups; 110 draft themes and 12 held draft studies accurately distinguished.
+- [x] 69 unit/integration tests, 13 browser journeys, nine additional axe states; production build and static checks.
+- [x] Eight qualifying collections, 20 independent composition families across 30 files; 110 draft themes and 12 held studies are not counted as releases.
 - [x] No production domain/settings, paid infrastructure, payments or advertising activation.
 
 - [x] Configurable thresholds/daily limits with immutable saved guest policies and partial progress.
@@ -16,14 +16,14 @@
 
 ## 2. Remaining engineering work
 
-- [ ] Validate genuine owner GA/CMP integration before opt-in; implement aggregate rejection reporting.
-- [ ] Expand curated original designs: 303 additional approved unique patterns and 100 collections needed.
-- [ ] Near-duplicate artistic review, deeper structural checks, additional shape/format discovery where meaningful.
-- [ ] Add approved premium public previews/specifications and private release packages; current dashboard uses empty real catalog.
+- [ ] Validate genuine owner GA/CMP integration before opt-in; decide any historical rejection-report retention. Short-lived rate aggregates are implemented.
+- [ ] Expand curated original designs: 310 additional independent compositions and 102 qualifying collections needed after conservative legacy-family review.
+- [ ] Complete broader craft/structural review and meaningful shape discovery. Legacy source-template variations are now grouped conservatively.
+- [ ] Supply genuine owner-approved private release packages. Safe static public-preview/metadata tooling is implemented and tested; the real catalog remains empty.
 - [ ] Rehearse private imports/backups against hosted staging D1; measure actual CPU/rows and quota behavior.
-- [ ] Independently verify hosted crawler access, headers, canonical HTTPS and www redirect (Wrangler rejects absolute source in static _redirects).
-- [ ] Resolve remaining Lighthouse issues based on machine artifact; local preview SEO is deliberately noindex.
-- [ ] Verify GitHub CI for the final pushed commit; do not infer success from local tests.
+- [ ] Verify Cloudflare WAF settings/verified crawler origins in the owner account. Public HTTPS/canonical/robots/sitemap and path-preserving www 301 were observed read-only; invalid static fallback removed.
+- [x] Five-page mobile Lighthouse audit recorded for an indexable build; public SEO/accessibility scores 100, editor intentionally noindex, shared-machine performance variation disclosed.
+- [x] CI workflow enforces build, tests, browser checks, dependency audit and artifact upload on every push. The exact latest run must pass before merge.
 
 ## 3. External requirements that only the owner can complete
 

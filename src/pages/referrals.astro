@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { referralPreviews } from '../data/referral-previews';
+import { previewSlug, previewImage } from '../lib/release-preview';
 ---
 
 <Layout title="Referral rewards & recovery" noindex>
@@ -10,6 +12,23 @@ import Layout from '../layouts/Layout.astro';
       request can earn credit. No rewards for clicks, page views or ad interactions.{' '}
       <a href="/referral-terms/">Read the conditions and limits</a> before creating an invitation.
     </p>
+    {referralPreviews.length > 0 && (
+      <section aria-label="Reviewed pattern previews">
+        <h2>Choose a pattern</h2>
+        {referralPreviews.map((p) => (
+          <a href={`/referral-patterns/${previewSlug(p)}/`}>
+            <img
+              src={previewImage(p)}
+              width="240"
+              height="240"
+              loading="lazy"
+              alt={`${p.title} preview`}
+            />
+            {p.title} · {p.pieceCount} pieces · {p.difficulty}
+          </a>
+        ))}
+      </section>
+    )}
     <button id="join" class="button">
       Create or resume guest session
     </button>
@@ -109,6 +128,10 @@ import Layout from '../layouts/Layout.astro';
   <script>
     import { growthEvent } from '../lib/growth-events';
     import { fileDownload } from '../lib/project';
+    const selectionParams = new URLSearchParams(location.search);
+    const requestedPattern = selectionParams.get('pattern');
+    const requestedVersion = Number(selectionParams.get('version'));
+    let selectedRequested = false;
     const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
     const status = (message: string) => (get('reward-status').textContent = message);
     async function api(path: string, data?: unknown) {
@@ -169,6 +192,14 @@ import Layout from '../layouts/Layout.astro';
         o.value = JSON.stringify({ patternId: r.pattern_id, version: r.version });
         o.textContent = r.title;
         select.append(o);
+        if (
+          !selectedRequested &&
+          r.pattern_id === requestedPattern &&
+          r.version === requestedVersion
+        ) {
+          o.selected = true;
+          selectedRequested = true;
+        }
       }
       if (!catalog.releases.length) {
         const o = document.createElement('option');

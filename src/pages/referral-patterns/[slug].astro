@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { referralPreviews } from '../../data/referral-previews';
+import { previewSlug, previewImage } from '../../lib/release-preview';
+import { absolute } from '../../config/site';
+export function getStaticPaths() {
+  return referralPreviews.map((preview) => ({
+    params: { slug: previewSlug(preview) },
+    props: { preview },
+  }));
+}
+const { preview: p } = Astro.props;
+---
+
+<Layout
+  title={`${p.title} — referral pattern preview`}
+  description={p.description}
+  image={previewImage(p)}
+  schema={{
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: p.title,
+    description: p.description,
+    image: absolute(previewImage(p)),
+    license: absolute('/license/'),
+  }}
+>
+  <article class="container prose">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span>/</span>
+      <a href="/patterns/">Patterns</a>
+      <span>/</span>
+      <span>{p.title}</span>
+    </nav>
+    <h1>{p.title}</h1>
+    <img
+      src={previewImage(p)}
+      width="800"
+      height="800"
+      alt={`${p.title} stained glass pattern preview`}
+    />
+    <p>{p.description}</p>
+    <dl>
+      <dt>Pattern size</dt>
+      <dd>
+        {p.widthMM} × {p.heightMM} mm
+      </dd>
+      <dt>Pieces</dt>
+      <dd>{p.pieceCount}</dd>
+      <dt>Difficulty</dt>
+      <dd>{p.difficulty}</dd>
+      <dt>Validation</dt>
+      <dd>Digitally validated; not physically tested.</dd>
+      <dt>License</dt>
+      <dd>{p.license}</dd>
+      <dt>Version</dt>
+      <dd>{p.version}</dd>
+    </dl>
+    <h2>How referral access works</h2>
+    <p>
+      Browse this preview freely. A qualifying new guest’s explicit free-download request
+      contributes to your saved referral rule. The default is one accepted referral per credit. Your
+      dashboard shows your actual threshold and limits before sharing. One credit unlocks one
+      eligible version. Availability and approval are checked again by the server.
+    </p>
+    <a class="button" href={`/referrals/?pattern=${p.id}&version=${p.version}`}>
+      View access conditions and unlock
+    </a>
+    <p>
+      <a href="/patterns/">All existing free patterns remain free without referrals.</a>{' '}
+      <a href="/referral-terms/">Read the referral terms.</a>
+    </p>
+    <p>
+      Print at 100%, measure the calibration square, and review construction notes and framing with
+      a maker. A preview is publicly visible artwork, not uncopyable protection.
+    </p>
+  </article>
+</Layout>

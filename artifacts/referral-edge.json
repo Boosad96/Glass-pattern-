@@ -9,6 +9,7 @@
     "unauthorized download denial",
     "private cache controls",
     "recovery rotation and revocation",
+    "concurrent identical recovery retry admits one winner",
     "paid acquisition suspension"
   ],
   "productionVerified": false

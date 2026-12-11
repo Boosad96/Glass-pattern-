@@ -1,3 +1,9 @@
+## Preview/import and recovery update
+
+Apply migrations through 0006. Approved public previews are static HTML from strict src/data/referral-previews.json records and PNG artwork only. No real records are shipped. The private import package now also requires publicPreviewApproved:true; only its separately generated .private-imports/public metadata and PNG may be manually published after review. SQL/full geometry remain private. Import as the next numbered transactional migration after the current schema, never raw statements. Synthetic local import and static-preview tests pass.
+
+Recovery compare-and-swap, conditional session issuance and older-session revocation are one batch. A real local D1 test confirms that concurrent requests with identical old/new codes produce one successful recovery. Partial credits and entitlements survive. Migration 0006 rate counters permit the identifier-free aggregate query in GROWTH_METRICS.md; no raw IP history or new per-request metrics writes.
+
 ## Saved policy configuration (migration 0005)
 
 Environment variables apply only to NEW guest identities: `REFERRALS_PER_CREDIT` (1–10, default 1), `REFERRAL_DAILY_INVITES` (1–50, default 5), `REFERRAL_DAILY_QUALIFICATIONS` (1–100, default 10). Non-integer/out-of-range values fail closed for new sessions. Existing sessions and recovery retain their original immutable policy. Recovery does not reset progress. Partial qualifying requests carry forward; every Nth accepted request awards one credit atomically. Daily caps count accepted qualifying requests, not credits. Never edit the saved policy to retroactively increase requirements. Deleting identities is not a policy migration.

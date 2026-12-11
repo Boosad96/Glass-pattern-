@@ -450,3 +450,24 @@ test('catalog filters, real-data sorting and pagination preserve free discovery'
     await page.screenshot({ path: `artifacts/catalog-${width}.png`, fullPage: true });
   }
 });
+
+test('new coastal collection exposes distinct free designs and generates real PDFs', async ({
+  page,
+}) => {
+  await page.goto('/patterns/coastal/');
+  await expect(page.locator('#pattern-results > div:visible')).toHaveCount(3);
+  for (const id of ['harbor-lantern', 'quiet-sail', 'sunlit-inlet']) {
+    await page.goto('/editor/?pattern=' + id);
+    await page.getByRole('tab', { name: 'Download', exact: true }).click();
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download actual-size PDF' }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toContain(id);
+    const pdf = await PDFDocument.load(await readFile((await file.path())!));
+    expect(pdf.getPageCount()).toBeGreaterThan(1);
+  }
+  await page.goto('/patterns/coastal/');
+  await page.setViewportSize({ width: 360, height: 900 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: 'artifacts/coastal-mobile.png', fullPage: true });
+});

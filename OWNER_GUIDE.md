@@ -1,3 +1,7 @@
+## December 11 coastal/release continuation
+
+The new coastal patterns and all other changes are on the working branch, not automatically live. Real private preview metadata/PNG and per-version distribution approval are still required before activating referral products. Review prepared public metadata for sensitive text as well as geometry. Keep private SQL/definitions outside GitHub. The existing live domain was reachable during read-only checks; this does not mean these changes are deployed.
+
 ## Optional event opt-in — disabled by default
 
 `PUBLIC_GROWTH_EVENTS_ENABLED` stays unset/false. Enable only after the existing owner GA function and real consent adapter have been verified; the adapter must set `window.stainoraAnalyticsConsent` to true only with valid consent and false on withdrawal. This code loads no GA/CMP script and changes no measurement ID. Do not interpret a stub-provider test as verification of the live owner installation. See GROWTH_METRICS.md.

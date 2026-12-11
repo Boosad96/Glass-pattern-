@@ -1,17 +1,52 @@
 {
-  "publishedPatterns": 27,
-  "publishedFree": 27,
+  "publishedPatterns": 30,
+  "independentCompositionFamilies": 20,
+  "legacyVariantFamilies": [
+    [
+      "alpine-morning",
+      "blue-hour",
+      "desert-ridge"
+    ],
+    [
+      "painted-wings",
+      "monarch-study"
+    ],
+    [
+      "golden-bloom",
+      "winter-star"
+    ],
+    [
+      "daisy-day",
+      "solstice"
+    ],
+    [
+      "fern-and-light",
+      "amber-leaf",
+      "garden-orbit"
+    ],
+    [
+      "little-wren",
+      "swallow-sky",
+      "dove-at-dawn"
+    ],
+    [
+      "copper-wings",
+      "spring-wings"
+    ]
+  ],
+  "publishedFree": 30,
   "publishedReferralOnly": 0,
   "privateReleaseDeployment": "Not available in this workspace",
-  "validated": 27,
+  "validated": 30,
   "physicallyTested": 0,
-  "publishedDistinctCollections": 10,
+  "publishedDistinctCollections": 8,
   "draftCollectionThemes": 110,
   "newGeneratedCandidates": 12,
   "newlyApprovedCandidates": 0,
+  "newHandAuthoredFreeReleases": 3,
   "candidateVisualReview": "12 geometric studies inspected; held as repetitive drafts, not distinct published designs",
   "duplicateGeometry": [],
-  "remainingPatternTarget": 303,
-  "remainingCollectionTarget": 100,
+  "remainingPatternTarget": 310,
+  "remainingCollectionTarget": 102,
   "limitations": "Normalized topology deduplication includes quarter turns, reflections and resizing; it does not establish near-duplicate visual distinctness or craft feasibility. Draft themes are not published collections or approved designs."
 }

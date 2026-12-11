@@ -16,3 +16,5 @@ artifacts/*.png
 .private-imports/
 
 .metrics-testing/
+
+.preview-fixture/
