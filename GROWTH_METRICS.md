@@ -1,6 +1,6 @@
 # Growth metrics
 
-No traffic, conversion or growth measurements are claimed. Existing owner GA/Search Console configuration was not edited or accessed. The source build has optional analytics disabled; consent-aware event integration remains unfinished. Do not enable a new tracking tag merely to measure referrals. Never send invite/session/recovery tokens, principal IDs, private geometry or recipient information to analytics.
+No traffic, conversion or growth measurements are claimed. Existing owner GA/Search Console configuration was not edited or accessed. The source build keeps optional analytics disabled. A consent-gated event adapter is implemented and tested with a stub provider; the real owner GA/CMP connection remains unverified. Do not enable a new tracking tag merely to measure referrals. Never send invite/session/recovery tokens, principal IDs, private geometry or recipient information to analytics.
 
 The ledger is the source of truth. Cloudflare authenticated D1 console aggregate queries:
 
@@ -12,7 +12,7 @@ SELECT count(*) AS redemptions FROM reward_ledger WHERE delta=-1;
 SELECT count(*) AS active_access FROM referral_entitlements WHERE revoked=0;
 ```
 
-Use cohort/time-window denominators for qualification rates; these totals alone do not identify unique humans. Share initiated is not a successful referral; download requested is not proof of a saved file. Rejections are currently not persisted as aggregate metrics. Organic impressions/clicks require real Search Console data, repeat visits require consent-aware analytics, and free downloads need an optional event integration. No spam, automatic messages, artificial engagement or Indexing API submissions.
+Use cohort/time-window denominators for qualification rates; these totals alone do not identify unique humans. Share initiated is not a successful referral; download requested is not proof of a saved file. Rejections are currently not persisted as aggregate metrics. Organic impressions/clicks require real Search Console data, repeat visits require consent-aware analytics, and optional free-download events require the explicit deployment/consent gates below. No spam, automatic messages, artificial engagement or Indexing API submissions.
 
 ## Optional event adapter — December 11 continuation
 

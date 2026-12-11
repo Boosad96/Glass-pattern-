@@ -6,9 +6,9 @@
 > stainora-studio@0.1.0 check
 > ASTRO_TELEMETRY_DISABLED=1 astro check && tsc --noEmit -p tsconfig.server.json
 
-13:28:50 [types] Generated 117ms
-13:28:50 [check] Getting diagnostics for Astro files in /workspace/glasspattern...
-Result (44 files): 
+01:47:07 [types] Generated 84ms
+01:47:07 [check] Getting diagnostics for Astro files in /workspace/glasspattern...
+Result (46 files): 
 - 0 errors
 - 0 warnings
 - 0 hints
@@ -26,13 +26,13 @@ npm notice
  RUN  v5.1.2 /workspace/glasspattern
 
 
- Test Files  4 passed (4)
-      Tests  53 passed (53)
-   Start at  13:28:57
-   Duration  1.29s (tests 62%, import 30%, transform 5%, worker 2%)
+ Test Files  6 passed (6)
+      Tests  66 passed (66)
+   Start at  01:47:14
+   Duration  1.92s (tests 67%, import 25%, transform 5%, worker 3%)
 
-    Isolate  4 workers spawned · ~110ms startup each (spawn + environment, per file)
-             at least ~329ms faster with isolate: false — reuses workers across files instead of one per file
+    Isolate  6 workers spawned · ~128ms startup each (spawn + environment, per file)
+             at least ~640ms faster with isolate: false — reuses workers across files instead of one per file
 
 npm notice
 npm notice New major version of npm available! 11.19.1 -> 12.2.3
@@ -88,11 +88,13 @@ npm notice
   physicallyTested: 0,
   publishedDistinctCollections: 10,
   draftCollectionThemes: 110,
-  newGeneratedCandidates: 0,
+  newGeneratedCandidates: 12,
+  newlyApprovedCandidates: 0,
+  candidateVisualReview: '12 geometric studies inspected; held as repetitive drafts, not distinct published designs',
   duplicateGeometry: [],
   remainingPatternTarget: 303,
   remainingCollectionTarget: 100,
-  limitations: 'Exact topology deduplication does not establish visual distinctness or craft feasibility. Draft themes are not published collections or approved designs.'
+  limitations: 'Normalized topology deduplication includes quarter turns, reflections and resizing; it does not establish near-duplicate visual distinctness or craft feasibility. Draft themes are not published collections or approved designs.'
 }
 npm notice
 npm notice New major version of npm available! 11.19.1 -> 12.2.3
@@ -104,98 +106,98 @@ npm notice
 > node --import tsx scripts/assets.ts && ASTRO_TELEMETRY_DISABLED=1 astro build
 
 Generated previews, PNGs, share cards and validation reports for 27 original patterns.
-13:29:02 [types] Generated 48ms
-13:29:02 [build] output: "static"
-13:29:02 [build] mode: "static"
-13:29:02 [build] directory: /workspace/glasspattern/dist/
-13:29:02 [build] Collecting build info...
-13:29:02 [build] ✓ Completed in 95ms.
-13:29:02 [build] Building static entrypoints...
-13:29:03 [vite] ✓ built in 259ms
-13:29:03 [vite] ✓ built in 522ms
-13:29:03 [build] Rearranging server assets...
+01:47:19 [types] Generated 56ms
+01:47:19 [build] output: "static"
+01:47:19 [build] mode: "static"
+01:47:19 [build] directory: /workspace/glasspattern/dist/
+01:47:19 [build] Collecting build info...
+01:47:19 [build] ✓ Completed in 118ms.
+01:47:19 [build] Building static entrypoints...
+01:47:20 [vite] ✓ built in 396ms
+01:47:20 [vite] ✓ built in 424ms
+01:47:20 [build] Rearranging server assets...
 
  generating static routes 
-13:29:03   ├─ /404.html (+17ms) 
-13:29:03   ├─ /catalog.json (+8ms) 
-13:29:03   ├─ /checkout/index.html (+5ms) 
-13:29:03   ├─ /collections/index.html (+4ms) 
-13:29:03   ├─ /editor/index.html (+5ms) 
-13:29:03   ├─ /guides/choosing-your-first-pattern/index.html (+3ms) 
-13:29:03   ├─ /guides/print-actual-size/index.html (+2ms) 
-13:29:03   ├─ /guides/choosing-a-palette/index.html (+3ms) 
-13:29:03   ├─ /guides/reading-a-pattern/index.html (+2ms) 
-13:29:03   ├─ /guides/resizing-patterns/index.html (+3ms) 
-13:29:03   ├─ /guides/numbering-and-materials/index.html (+3ms) 
-13:29:03   ├─ /guides/geometric-patterns/index.html (+2ms) 
-13:29:03   ├─ /guides/tiled-printing/index.html (+1ms) 
-13:29:03   ├─ /guides/index.html (+2ms) 
-13:29:03   ├─ /invite/index.html (+2ms) 
-13:29:03   ├─ /llms.txt (+2ms) 
-13:29:03   ├─ /patterns/free/index.html (+7ms) 
-13:29:03   ├─ /patterns/beginner/index.html (+3ms) 
-13:29:03   ├─ /patterns/geometric/index.html (+2ms) 
-13:29:03   ├─ /patterns/flowers/index.html (+10ms) 
-13:29:03   ├─ /patterns/butterflies/index.html (+2ms) 
-13:29:03   ├─ /patterns/birds/index.html (+2ms) 
-13:29:03   ├─ /patterns/botanical/index.html (+2ms) 
-13:29:03   ├─ /patterns/seasonal/index.html (+1ms) 
-13:29:03   ├─ /patterns/mountains/index.html (+1ms) 
-13:29:03   ├─ /patterns/sun-moon/index.html (+1ms) 
-13:29:03   ├─ /patterns/suncatchers/index.html (+2ms) 
-13:29:03   ├─ /patterns/window-panels/index.html (+1ms) 
-13:29:03   ├─ /patterns/abstract/index.html (+2ms) 
-13:29:03   ├─ /patterns/christmas/index.html (+1ms) 
-13:29:03   ├─ /patterns/valentines-day/index.html (+2ms) 
-13:29:03   ├─ /patterns/art-deco/index.html (+3ms) 
-13:29:03   ├─ /patterns/golden-bloom/index.html (+12ms) 
-13:29:03   ├─ /patterns/alpine-morning/index.html (+4ms) 
-13:29:03   ├─ /patterns/painted-wings/index.html (+5ms) 
-13:29:03   ├─ /patterns/fern-and-light/index.html (+3ms) 
-13:29:03   ├─ /patterns/daisy-day/index.html (+6ms) 
-13:29:03   ├─ /patterns/blue-hour/index.html (+4ms) 
-13:29:03   ├─ /patterns/rose-window/index.html (+4ms) 
-13:29:03   ├─ /patterns/little-wren/index.html (+2ms) 
-13:29:03   ├─ /patterns/amber-leaf/index.html (+4ms) 
-13:29:03   ├─ /patterns/monarch-study/index.html (+6ms) 
-13:29:03   ├─ /patterns/winter-star/index.html (+9ms) 
-13:29:03   ├─ /patterns/petal-pink/index.html (+3ms) 
-13:29:03   ├─ /patterns/tidal-window/index.html (+2ms) 
-13:29:03   ├─ /patterns/garden-orbit/index.html (+5ms) 
-13:29:03   ├─ /patterns/sunflower-hour/index.html (+7ms) 
-13:29:04   ├─ /patterns/swallow-sky/index.html (+5ms) 
-13:29:04   ├─ /patterns/solstice/index.html (+2ms) 
-13:29:04   ├─ /patterns/copper-wings/index.html (+2ms) 
-13:29:04   ├─ /patterns/desert-ridge/index.html (+2ms) 
-13:29:04   ├─ /patterns/clover-circle/index.html (+6ms) 
-13:29:04   ├─ /patterns/festival-light/index.html (+5ms) 
-13:29:04   ├─ /patterns/dove-at-dawn/index.html (+9ms) 
-13:29:04   ├─ /patterns/prairie-grid/index.html (+3ms) 
-13:29:04   ├─ /patterns/spring-wings/index.html (+5ms) 
-13:29:04   ├─ /patterns/heart-of-light/index.html (+2ms) 
-13:29:04   ├─ /patterns/winter-fir/index.html (+3ms) 
-13:29:04   ├─ /patterns/deco-fanfare/index.html (+13ms) 
-13:29:04   ├─ /patterns/index.html (+7ms) 
-13:29:04   ├─ /pricing/index.html (+2ms) 
-13:29:04   ├─ /referral-terms/index.html (+72ms) 
-13:29:04   ├─ /referrals/index.html (+5ms) 
-13:29:04   ├─ /robots.txt (+2ms) 
-13:29:04   ├─ /sandbox-checkout/index.html (+2ms) 
-13:29:04   ├─ /sitemap.xml (+2ms) 
-13:29:04   ├─ /tools/index.html (+2ms) 
-13:29:04   ├─ /about/index.html (+2ms) 
-13:29:04   ├─ /contact/index.html (+1ms) 
-13:29:04   ├─ /privacy-policy/index.html (+1ms) 
-13:29:04   ├─ /terms/index.html (+1ms) 
-13:29:04   ├─ /refund-policy/index.html (+1ms) 
-13:29:04   ├─ /license/index.html (+1ms) 
-13:29:04   ├─ /help/index.html (+1ms) 
-13:29:04   ├─ /index.html (+3ms) 
-13:29:04 ✓ Completed in 389ms.
+01:47:20   ├─ /404.html (+18ms) 
+01:47:20   ├─ /catalog.json (+3ms) 
+01:47:20   ├─ /checkout/index.html (+4ms) 
+01:47:20   ├─ /collections/index.html (+3ms) 
+01:47:20   ├─ /editor/index.html (+5ms) 
+01:47:20   ├─ /guides/choosing-your-first-pattern/index.html (+44ms) 
+01:47:20   ├─ /guides/print-actual-size/index.html (+3ms) 
+01:47:20   ├─ /guides/choosing-a-palette/index.html (+2ms) 
+01:47:20   ├─ /guides/reading-a-pattern/index.html (+2ms) 
+01:47:20   ├─ /guides/resizing-patterns/index.html (+2ms) 
+01:47:20   ├─ /guides/numbering-and-materials/index.html (+1ms) 
+01:47:20   ├─ /guides/geometric-patterns/index.html (+1ms) 
+01:47:20   ├─ /guides/tiled-printing/index.html (+1ms) 
+01:47:20   ├─ /guides/index.html (+2ms) 
+01:47:20   ├─ /invite/index.html (+2ms) 
+01:47:20   ├─ /llms.txt (+1ms) 
+01:47:20   ├─ /patterns/free/index.html (+5ms) 
+01:47:20   ├─ /patterns/beginner/index.html (+2ms) 
+01:47:20   ├─ /patterns/geometric/index.html (+1ms) 
+01:47:20   ├─ /patterns/flowers/index.html (+1ms) 
+01:47:20   ├─ /patterns/butterflies/index.html (+1ms) 
+01:47:20   ├─ /patterns/birds/index.html (+1ms) 
+01:47:20   ├─ /patterns/botanical/index.html (+1ms) 
+01:47:20   ├─ /patterns/seasonal/index.html (+1ms) 
+01:47:20   ├─ /patterns/mountains/index.html (+1ms) 
+01:47:20   ├─ /patterns/sun-moon/index.html (+1ms) 
+01:47:20   ├─ /patterns/suncatchers/index.html (+2ms) 
+01:47:20   ├─ /patterns/window-panels/index.html (+1ms) 
+01:47:20   ├─ /patterns/abstract/index.html (+1ms) 
+01:47:20   ├─ /patterns/christmas/index.html (+1ms) 
+01:47:20   ├─ /patterns/valentines-day/index.html (+1ms) 
+01:47:20   ├─ /patterns/art-deco/index.html (+1ms) 
+01:47:20   ├─ /patterns/golden-bloom/index.html (+10ms) 
+01:47:20   ├─ /patterns/alpine-morning/index.html (+2ms) 
+01:47:20   ├─ /patterns/painted-wings/index.html (+3ms) 
+01:47:20   ├─ /patterns/fern-and-light/index.html (+2ms) 
+01:47:20   ├─ /patterns/daisy-day/index.html (+5ms) 
+01:47:20   ├─ /patterns/blue-hour/index.html (+3ms) 
+01:47:20   ├─ /patterns/rose-window/index.html (+6ms) 
+01:47:20   ├─ /patterns/little-wren/index.html (+3ms) 
+01:47:20   ├─ /patterns/amber-leaf/index.html (+2ms) 
+01:47:20   ├─ /patterns/monarch-study/index.html (+2ms) 
+01:47:20   ├─ /patterns/winter-star/index.html (+3ms) 
+01:47:20   ├─ /patterns/petal-pink/index.html (+2ms) 
+01:47:20   ├─ /patterns/tidal-window/index.html (+2ms) 
+01:47:20   ├─ /patterns/garden-orbit/index.html (+3ms) 
+01:47:20   ├─ /patterns/sunflower-hour/index.html (+3ms) 
+01:47:20   ├─ /patterns/swallow-sky/index.html (+1ms) 
+01:47:20   ├─ /patterns/solstice/index.html (+3ms) 
+01:47:20   ├─ /patterns/copper-wings/index.html (+2ms) 
+01:47:20   ├─ /patterns/desert-ridge/index.html (+2ms) 
+01:47:20   ├─ /patterns/clover-circle/index.html (+2ms) 
+01:47:20   ├─ /patterns/festival-light/index.html (+3ms) 
+01:47:20   ├─ /patterns/dove-at-dawn/index.html (+8ms) 
+01:47:20   ├─ /patterns/prairie-grid/index.html (+2ms) 
+01:47:20   ├─ /patterns/spring-wings/index.html (+4ms) 
+01:47:20   ├─ /patterns/heart-of-light/index.html (+2ms) 
+01:47:20   ├─ /patterns/winter-fir/index.html (+3ms) 
+01:47:20   ├─ /patterns/deco-fanfare/index.html (+3ms) 
+01:47:20   ├─ /patterns/index.html (+2ms) 
+01:47:20   ├─ /pricing/index.html (+2ms) 
+01:47:21   ├─ /referral-terms/index.html (+2ms) 
+01:47:21   ├─ /referrals/index.html (+2ms) 
+01:47:21   ├─ /robots.txt (+1ms) 
+01:47:21   ├─ /sandbox-checkout/index.html (+2ms) 
+01:47:21   ├─ /sitemap.xml (+2ms) 
+01:47:21   ├─ /tools/index.html (+2ms) 
+01:47:21   ├─ /about/index.html (+1ms) 
+01:47:21   ├─ /contact/index.html (+1ms) 
+01:47:21   ├─ /privacy-policy/index.html (+1ms) 
+01:47:21   ├─ /terms/index.html (+1ms) 
+01:47:21   ├─ /refund-policy/index.html (+1ms) 
+01:47:21   ├─ /license/index.html (+1ms) 
+01:47:21   ├─ /help/index.html (+1ms) 
+01:47:21   ├─ /index.html (+2ms) 
+01:47:21 ✓ Completed in 277ms.
 
-13:29:04 [build] ✓ Completed in 1.29s.
-13:29:04 [build] 71 page(s) built in 1.39s
-13:29:04 [build] Complete!
+01:47:21 [build] ✓ Completed in 1.20s.
+01:47:21 [build] 71 page(s) built in 1.32s
+01:47:21 [build] Complete!
 npm notice
 npm notice New major version of npm available! 11.19.1 -> 12.2.3
 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3

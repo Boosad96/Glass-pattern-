@@ -1,3 +1,7 @@
+## December 11 update
+
+The referral policy/discovery continuation and optional consent-gated growth events are implemented. Current checks: 66 unit/integration tests, 12 browser journeys, static build/link checks and local D1 referral flow pass. No tracking SDK was loaded and no live configuration changed. `feature/referral-growth` remains a staged branch: 27 published free patterns and ten collections, with the full catalog/launch gaps in LAUNCH_CHECKLIST.md. Merge authorization is conditional on completing those release requirements.
+
 ## Continuation: immutable policy and discovery — December 10, 2026
 
 Implemented configurable referral thresholds and rolling daily limits using migration 0005. Defaults stay one referral/credit, five invitations/day and ten qualifying requests/day. Every guest receives an immutable policy snapshot: future configuration changes cannot change that guest’s terms or erase partial progress/credits. Existing migrated guests keep the original defaults. The dashboard shows their rule and partial progress before sharing. Recipient success copy now correctly distinguishes an accepted request from a newly awarded credit. Authenticated status/catalog polling is limited to 60 requests/minute; rolling qualification-limit errors return 429 without consuming the request.
