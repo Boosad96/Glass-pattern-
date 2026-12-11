@@ -1,3 +1,7 @@
+## December 10 continuation update
+
+Catalog pagination and filters operate locally with no new parameter URLs or duplicate landing pages. Every pattern link is present in server-rendered HTML when JavaScript is unavailable. Canonicals, sitemap, crawler policy and owner search/analytics settings remain unchanged.
+
 ## December 10 referral update (supersedes earlier counts)
 
 Added static /collections/ with ten substantive existing groups; no empty draft-theme pages. Referral, invitation and terms dashboards are noindex and excluded from sitemap. Fragment tokens are removed from recipient URL; never submit personalized URLs. Preserve owner Search Console/GA settings. Official Google Indexing API documentation rechecked December 10, 2026: supported JobPosting or BroadcastEvent pages only, not this catalog. Use normal sitemap and representative URL Inspection. No query-volume data was available; 110 draft intents remain unvalidated.

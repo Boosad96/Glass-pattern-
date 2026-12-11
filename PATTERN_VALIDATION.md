@@ -1,3 +1,7 @@
+## December 10 continuation update
+
+Exact geometry fingerprints now normalize scale/translation, quarter turns, mirrors, ring direction/start, piece ordering and colors. The 27 published patterns have no duplicates under these transforms. This does not detect all near-duplicates or certify physical construction; the 12 repetitive studies remain unpublished.
+
 ## December 10 referral update (supersedes earlier counts)
 
 27 published patterns remain free and digitally validated, none physically tested. 12 additional generated free studies pass polygon checks but failed the distinct-composition publication review and remain drafts. No new premium release approved. See COLLECTION_CATALOG_REPORT.md for exact counts and deduplication limits. Current geometric heuristics are not structural certification or cutting feasibility proof.

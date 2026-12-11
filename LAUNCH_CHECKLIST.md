@@ -12,10 +12,12 @@
 
 ## 2. Remaining engineering work
 
-- [ ] Complete configurable thresholds/limits and immutable published policy behavior (current rule fixed at one).
-- [ ] Add consent-aware optional analytics events and rejection aggregates without token leakage.
+- [x] Configurable thresholds/daily limits with immutable saved guest policies and partial progress.
+- [x] Consent-gated optional event adapter, sanitized payloads and correct reward/retry semantics; stub-provider browser verification.
+- [ ] Validate genuine owner GA/CMP integration before opt-in; implement aggregate rejection reporting.
 - [ ] Expand curated original designs: 303 additional approved unique patterns and 100 collections needed.
-- [ ] Strengthen mirror/scale/near-duplicate detection, structural checks, discovery filters/sort/pagination.
+- [x] Exact mirror/quarter-turn/scale deduplication; difficulty/piece filters, real-data sorting and pagination.
+- [ ] Near-duplicate artistic review, deeper structural checks, additional shape/format discovery where meaningful.
 - [ ] Add approved premium public previews/specifications and private release packages; current dashboard uses empty real catalog.
 - [ ] Rehearse private imports/backups against hosted staging D1; measure actual CPU/rows and quota behavior.
 - [ ] Independently verify hosted crawler access, headers, canonical HTTPS and www redirect (Wrangler rejects absolute source in static _redirects).

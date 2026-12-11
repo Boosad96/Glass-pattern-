@@ -1,3 +1,4 @@
+import { growthEvent } from '../lib/growth-events';
 import { useState, useEffect, useRef } from 'react';
 import type { Pattern, Project } from '../lib/types';
 import { patterns, palettes, getPattern } from '../data/patterns';
@@ -167,6 +168,9 @@ export default function Editor() {
   const downloadPDF = () => {
     if (busy) return;
     setBusy(true);
+    growthEvent(pattern.free ? 'free_download_requested' : 'premium_download_requested', {
+      format: 'pdf',
+    });
     setStatus('Preparing your actual-size PDF…');
     const worker = new Worker(new URL('../workers/export.worker.ts', import.meta.url), {
       type: 'module',
@@ -183,6 +187,7 @@ export default function Editor() {
         new Blob([e.data.bytes], { type: 'application/pdf' }),
         `${pattern.slug}-${paper}.pdf`,
       );
+      growthEvent('file_generated', { format: 'pdf' });
       setStatus('PDF generated. Print at 100% and measure the calibration square.');
     };
     worker.onerror = () => {
@@ -193,6 +198,9 @@ export default function Editor() {
     worker.postMessage({ pattern, project, options: { paper, overlap, landscape, numbers, mono } });
   };
   const downloadPNG = async (shareCard = false) => {
+    growthEvent(pattern.free ? 'free_download_requested' : 'premium_download_requested', {
+      format: 'png',
+    });
     setBusy(true);
     const svg = exportSVG(pattern, project, numbers, mono);
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
@@ -223,6 +231,7 @@ export default function Editor() {
       } else ctx.drawImage(img, 0, 0, 2000, 2000);
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
       if (!blob) throw Error();
+      growthEvent('file_generated', { format: 'png' });
       fileDownload(blob, `${pattern.slug}${shareCard ? '-my-colors-pin' : ''}.png`);
       setStatus(
         shareCard
@@ -606,6 +615,11 @@ export default function Editor() {
                       }),
                       `${pattern.slug}.svg`,
                     );
+                    growthEvent(
+                      pattern.free ? 'free_download_requested' : 'premium_download_requested',
+                      { format: 'svg' },
+                    );
+                    growthEvent('file_generated', { format: 'svg' });
                     setStatus('SVG generated with physical millimeter dimensions.');
                   }}
                 >

@@ -20,6 +20,7 @@ beforeEach(() => {
     '0002_quality_approval.sql',
     '0003_referral_ledger.sql',
     '0004_referral_release_controls.sql',
+    '0005_referral_policy.sql',
   ])
     sql.exec(readFileSync('migrations/' + file, 'utf8'));
   env = {
@@ -78,10 +79,10 @@ async function earned() {
       patternId: 'golden-bloom',
     })
   ).json()) as any;
-  expect((await call('qualify', friend.cookie, { actionToken: action.actionToken })).status).toBe(
-    200,
-  );
-  return { owner, friend, invitation, action };
+  const response = await call('qualify', friend.cookie, { actionToken: action.actionToken });
+  expect(response.status).toBe(200);
+  const qualification = (await response.json()) as { qualified: boolean; creditAwarded: boolean };
+  return { owner, friend, invitation, action, qualification };
 }
 it('qualifies, credits, redeems idempotently and authorizes a private download', async () => {
   const { owner, friend, action } = await earned();
@@ -91,7 +92,10 @@ it('qualifies, credits, redeems idempotently and authorizes a private download',
   expect(await (await call('status', owner.cookie)).json()).toMatchObject({ credits: 1 });
   const redemption = { patternId: 'private', version: 1, requestKey: crypto.randomUUID() };
   expect((await call('redeem', owner.cookie, redemption)).status).toBe(201);
-  expect((await call('redeem', owner.cookie, redemption)).status).toBe(200);
+  expect(await (await call('redeem', owner.cookie, redemption)).json()).toMatchObject({
+    unlocked: true,
+    redeemed: false,
+  });
   expect(await (await call('status', owner.cookie)).json()).toMatchObject({ credits: 0 });
   const download = await call('download', owner.cookie, { patternId: 'private', version: 1 });
   expect(await download.json()).toEqual({ fixture: true });
@@ -251,4 +255,64 @@ it('does not report a revoked entitlement as unlocked on an idempotent retry', a
     credits: 0,
     entitlements: [],
   });
+});
+
+it('snapshots configurable thresholds and preserves partial progress across config changes', async () => {
+  env.REFERRALS_PER_CREDIT = '2';
+  env.REFERRAL_DAILY_INVITES = '3';
+  const { owner, qualification } = await earned();
+  expect(qualification).toMatchObject({ qualified: true, creditAwarded: false });
+  expect(await (await call('status', owner.cookie)).json()).toMatchObject({
+    credits: 0,
+    policy: { referralsPerCredit: 2, dailyInvites: 3 },
+    progress: { towardNextCredit: 1 },
+  });
+  env.REFERRALS_PER_CREDIT = '1';
+  const invite = (await (await call('invites', owner.cookie, {})).json()) as any;
+  const friend = await guest();
+  const action = (await (
+    await call('action', friend.cookie, { inviteId: invite.inviteId, patternId: 'golden-bloom' })
+  ).json()) as any;
+  expect((await call('qualify', friend.cookie, { actionToken: action.actionToken })).status).toBe(
+    200,
+  );
+  expect(await (await call('status', owner.cookie)).json()).toMatchObject({
+    credits: 1,
+    policy: { referralsPerCredit: 2 },
+    progress: { towardNextCredit: 0 },
+  });
+  expect(() => sql.exec('UPDATE referral_principals SET referrals_per_credit=3')).toThrow();
+});
+it('enforces snapshotted invitation limits and rejects malformed policy config', async () => {
+  env.REFERRAL_DAILY_INVITES = '1';
+  const owner = await guest();
+  expect((await call('invites', owner.cookie, {})).status).toBe(201);
+  env.REFERRAL_DAILY_INVITES = '50';
+  expect((await call('invites', owner.cookie, {})).status).toBe(429);
+  env.REFERRALS_PER_CREDIT = '0';
+  expect((await call('session', '', {})).status).toBe(503);
+});
+it('caps accepted qualifications without consuming a rejected action or partial progress', async () => {
+  env.REFERRAL_DAILY_QUALIFICATIONS = '1';
+  env.REFERRALS_PER_CREDIT = '2';
+  const { owner } = await earned();
+  const invite = (await (await call('invites', owner.cookie, {})).json()) as any;
+  const friend = await guest();
+  const action = (await (
+    await call('action', friend.cookie, { inviteId: invite.inviteId, patternId: 'golden-bloom' })
+  ).json()) as any;
+  expect((await call('qualify', friend.cookie, { actionToken: action.actionToken })).status).toBe(
+    429,
+  );
+  expect(sql.prepare('SELECT count(*) AS n FROM referral_qualifications').get()!.n).toBe(1);
+  expect(await (await call('status', owner.cookie)).json()).toMatchObject({
+    credits: 0,
+    progress: { towardNextCredit: 1 },
+  });
+});
+it('rate limits authenticated status polling without changing credits', async () => {
+  const owner = await guest();
+  for (let i = 0; i < 60; i++) expect((await call('status', owner.cookie)).status).toBe(200);
+  expect((await call('catalog', owner.cookie)).status).toBe(429);
+  expect(sql.prepare('SELECT count(*) AS n FROM reward_ledger').get()!.n).toBe(0);
 });

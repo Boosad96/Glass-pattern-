@@ -1,3 +1,11 @@
+## Optional event opt-in — disabled by default
+
+`PUBLIC_GROWTH_EVENTS_ENABLED` stays unset/false. Enable only after the existing owner GA function and real consent adapter have been verified; the adapter must set `window.stainoraAnalyticsConsent` to true only with valid consent and false on withdrawal. This code loads no GA/CMP script and changes no measurement ID. Do not interpret a stub-provider test as verification of the live owner installation. See GROWTH_METRICS.md.
+
+## December 10 continuation update
+
+Referral settings are now configurable for new guests only. Existing guests keep their saved threshold, daily limits and partial progress. See REFERRAL_SYSTEM.md; never change terms retroactively. Difficulty/piece-count filters and sorting/pagination are available for the free catalog. Merge authorization was received subject to completion; no merge or production activation is claimed.
+
 ## December 10 referral update (supersedes earlier counts)
 
 The staged referral feature is not active on your live site. Existing domain, analytics and search settings were not changed. Test with a separate Cloudflare preview/D1 database first. Keep PUBLIC_ACCESS_MODE and ACCESS_MODE at FREE_ONLY for ordinary free launch, REFERRALS_ENABLED=false, payments/ads disabled. Referrals require reviewed private releases, support/legal review and the remaining engineering listed in LAUNCH_CHECKLIST.md. Never put private patterns, recovery files or secrets into public GitHub/Muse uploads.

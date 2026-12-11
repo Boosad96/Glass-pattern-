@@ -48,12 +48,12 @@ const schemas = [
   <head>
     <meta charset="UTF-8" />
     {path === '/invite/' && <script is:inline>
-      try {
-        if (location.hash) {
-          sessionStorage.setItem('stainora-pending-invite', location.hash.slice(1));
+      if (location.hash) {
+        window.__stainoraPendingInvite = location.hash.slice(1);
+        try {
           history.replaceState(null, '', '/invite/');
-        }
-      } catch {}
+        } catch {}
+      }
     </script>}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#28594e" />

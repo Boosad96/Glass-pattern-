@@ -1,3 +1,7 @@
+## December 10 continuation update
+
+Migration 0005 adds indexes for qualification time and expired rate windows. Status/catalog polling is limited to 60 authenticated requests per IP-minute; these reads include rate-limit writes. Hosted row/CPU usage still needs measurement. Existing invitation-owner index is reused; no duplicate index is added.
+
 # Free-tier operation
 
 Official documentation fetched December 10, 2026:

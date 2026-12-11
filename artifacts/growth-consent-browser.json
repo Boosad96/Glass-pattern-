@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "realOptInBuild": true,
+  "provider": "stub only; no GA data sent",
+  "checks": [
+    "no event before consent",
+    "allowlisted event after consent",
+    "no query/fragment/referral token in event",
+    "withdrawal stops events"
+  ]
+}

@@ -4,28 +4,11 @@ import { validatePattern } from '../src/lib/geometry';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 const plan = JSON.parse(await readFile('catalog/collection-plan.json', 'utf8'));
-// Ignore colors, IDs, ordering and ring start/direction when detecting identical geometry.
-function ring(points: number[][]) {
-  const strings = [points, [...points].reverse()].flatMap((ps) =>
-    ps.map((_, i) =>
-      [...ps.slice(i), ...ps.slice(0, i)]
-        .map((p) => p.map((n) => Math.round(n * 1e6) / 1e6).join(','))
-        .join(';'),
-    ),
-  );
-  return strings.sort()[0];
-}
+import { geometryFingerprint } from '../src/lib/geometry-fingerprint';
 const hashes = new Map<string, string>();
 const duplicateGeometry: string[][] = [];
 for (const p of patterns) {
-  const key = createHash('sha256')
-    .update(
-      p.pieces
-        .map((x) => ring(x.points))
-        .sort()
-        .join('|'),
-    )
-    .digest('hex');
+  const key = createHash('sha256').update(geometryFingerprint(p)).digest('hex');
   if (hashes.has(key)) duplicateGeometry.push([hashes.get(key)!, p.id]);
   else hashes.set(key, p.id);
 }
@@ -46,7 +29,7 @@ const result = {
   remainingPatternTarget: Math.max(0, 330 - patterns.length),
   remainingCollectionTarget: Math.max(0, 110 - collections.length),
   limitations:
-    'Exact topology deduplication does not establish visual distinctness or craft feasibility. Draft themes are not published collections or approved designs.',
+    'Normalized topology deduplication includes quarter turns, reflections and resizing; it does not establish near-duplicate visual distinctness or craft feasibility. Draft themes are not published collections or approved designs.',
 };
 await mkdir('artifacts', { recursive: true });
 await writeFile('artifacts/collection-catalog.json', JSON.stringify(result, null, 2));

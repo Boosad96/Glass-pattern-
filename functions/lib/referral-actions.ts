@@ -19,9 +19,9 @@ export async function referralAction(request: Request, env: ActionEnv, path: str
   if (path === '/api/referrals/invites' && request.method === 'POST') {
     const id = randomToken();
     const result = await env.DB.prepare(
-      'INSERT INTO referral_invites(id,inviter_id,created_at,expires_at) SELECT ?,?,?,? WHERE (SELECT count(*) FROM referral_invites WHERE inviter_id=? AND created_at>?)<5',
+      'INSERT INTO referral_invites(id,inviter_id,created_at,expires_at) SELECT ?,?,?,? WHERE (SELECT count(*) FROM referral_invites WHERE inviter_id=? AND created_at>?)<?',
     )
-      .bind(id, user.id, now, now + 604800, user.id, now - 86400)
+      .bind(id, user.id, now, now + 604800, user.id, now - 86400, user.daily_invite_limit)
       .run();
     requireCondition(
       result.meta.changes === 1,
@@ -104,13 +104,20 @@ export async function referralAction(request: Request, env: ActionEnv, path: str
       .bind(user.id, action.invite_id)
       .first();
     requireCondition(!prior, 409, 'This invitation or guest has already qualified');
+    const qualificationId = crypto.randomUUID();
     await env.DB.prepare(
       'INSERT INTO referral_qualifications(id,invite_id,invitee_id,action_hash,qualified_at) VALUES(?,?,?,?,?)',
     )
-      .bind(crypto.randomUUID(), action.invite_id, user.id, hash, now)
+      .bind(qualificationId, action.invite_id, user.id, hash, now)
       .run();
+    const award = await env.DB.prepare(
+      'SELECT id FROM reward_ledger WHERE qualification_id=? AND delta=1',
+    )
+      .bind(qualificationId)
+      .first();
     return referralJSON({
       qualified: true,
+      creditAwarded: Boolean(award),
       downloadRequested: true,
       editorUrl: '/editor/?pattern=' + encodeURIComponent(action.pattern_id),
     });
@@ -148,7 +155,7 @@ export async function referralAction(request: Request, env: ActionEnv, path: str
         403,
         'Access has been revoked; contact support',
       );
-      return referralJSON({ unlocked: true });
+      return referralJSON({ unlocked: true, redeemed: false });
     }
     const owned = await env.DB.prepare(
       'SELECT revoked FROM referral_entitlements WHERE principal_id=? AND pattern_id=? AND pattern_version=?',
@@ -157,7 +164,7 @@ export async function referralAction(request: Request, env: ActionEnv, path: str
       .first<{ revoked: number }>();
     if (owned) {
       requireCondition(!owned.revoked, 403, 'Access has been revoked; contact support');
-      return referralJSON({ unlocked: true });
+      return referralJSON({ unlocked: true, redeemed: false });
     }
     const balance = await env.DB.prepare(
       'SELECT COALESCE(SUM(delta),0) AS credits FROM reward_ledger WHERE principal_id=?',
@@ -174,7 +181,7 @@ export async function referralAction(request: Request, env: ActionEnv, path: str
     )
       .bind(crypto.randomUUID(), user.id, data.patternId, data.version, data.requestKey, now)
       .run();
-    return referralJSON({ unlocked: true }, 201);
+    return referralJSON({ unlocked: true, redeemed: true }, 201);
   }
   if (path === '/api/referrals/download' && request.method === 'POST') {
     requireCondition(

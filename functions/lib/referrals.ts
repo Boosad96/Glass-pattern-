@@ -11,6 +11,7 @@ import {
   createSession,
   recoverSession,
   seconds,
+  limit,
 } from './referral-session';
 export async function handleReferrals(request: Request, env: ReferralEnv): Promise<Response> {
   try {
@@ -27,6 +28,7 @@ export async function handleReferrals(request: Request, env: ReferralEnv): Promi
       return await recoverSession(request, env, await referralBody(request));
     if (path === '/api/referrals/catalog' && request.method === 'GET') {
       await principal(request, env);
+      await limit(request, env, 'read', 60);
       const releases = await env.DB.prepare(
         'SELECT r.pattern_id,r.version,r.title FROM referral_releases r JOIN pattern_approvals a ON a.pattern_id=r.pattern_id AND a.version=r.version WHERE r.active=1',
       ).all();
@@ -34,6 +36,7 @@ export async function handleReferrals(request: Request, env: ReferralEnv): Promi
     }
     if (path === '/api/referrals/status' && request.method === 'GET') {
       const user = await principal(request, env);
+      await limit(request, env, 'read', 60);
       const balance = await env.DB.prepare(
         'SELECT COALESCE(SUM(delta),0) AS credits FROM reward_ledger WHERE principal_id=?',
       )
@@ -49,7 +52,21 @@ export async function handleReferrals(request: Request, env: ReferralEnv): Promi
       )
         .bind(seconds(), user.id)
         .all();
+      const qualified = await env.DB.prepare(
+        'SELECT count(*) AS total FROM referral_qualifications q JOIN referral_invites i ON i.id=q.invite_id WHERE i.inviter_id=?',
+      )
+        .bind(user.id)
+        .first<{ total: number }>();
       return referralJSON({
+        policy: {
+          referralsPerCredit: user.referrals_per_credit,
+          dailyInvites: user.daily_invite_limit,
+          dailyQualifications: user.daily_qualification_limit,
+        },
+        progress: {
+          qualified: qualified?.total || 0,
+          towardNextCredit: (qualified?.total || 0) % user.referrals_per_credit,
+        },
         credits: balance?.credits || 0,
         entitlements: entitlements.results,
         invites: invites.results,
@@ -57,6 +74,14 @@ export async function handleReferrals(request: Request, env: ReferralEnv): Promi
     }
     return await referralAction(request, env, path);
   } catch (error) {
+    if (error instanceof Error && error.message.includes('Daily qualification limit reached'))
+      return referralJSON(
+        {
+          error:
+            'The rolling daily qualification limit was reached. No additional credit was awarded. Try again after the daily limit resets.',
+        },
+        429,
+      );
     if (error instanceof ReferralError) return referralJSON({ error: error.message }, error.status);
     return referralJSON(
       { error: 'Referral service temporarily unavailable. Your rewards have not been discarded.' },

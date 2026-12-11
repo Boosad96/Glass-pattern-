@@ -13,3 +13,11 @@ SELECT count(*) AS active_access FROM referral_entitlements WHERE revoked=0;
 ```
 
 Use cohort/time-window denominators for qualification rates; these totals alone do not identify unique humans. Share initiated is not a successful referral; download requested is not proof of a saved file. Rejections are currently not persisted as aggregate metrics. Organic impressions/clicks require real Search Console data, repeat visits require consent-aware analytics, and free downloads need an optional event integration. No spam, automatic messages, artificial engagement or Indexing API submissions.
+
+## Optional event adapter — December 11 continuation
+
+Implemented `src/lib/growth-events.ts`. Default is OFF. Activation requires **all three**: build variable `PUBLIC_GROWTH_EVENTS_ENABLED=true`; an already installed owner-approved `window.gtag` function; and `window.stainoraAnalyticsConsent === true` supplied by the genuine consent adapter. Set consent false immediately on withdrawal. This module never loads GA, changes the existing measurement ID, installs cookies, or invents consent. The owner still needs to verify their real provider/CMP integration before enabling it. No live configuration changed.
+
+Allowlisted events: referral_link_created, share_initiated, referred_landing, qualifying_action_accepted, credit_awarded, credit_redeemed, unlock_completed, free_download_requested, premium_download_requested, file_generated. Format/channel values come from fixed allowlists. Payload construction rejects extra fields and strips all URL queries/fragments/referrer values; it never includes principal IDs, invite/session/recovery tokens, pattern IDs or geometry. File generated means bytes generated locally, not saved or printed. Native-share cancellation can follow a share_initiated event; copying a link is also only an intention.
+
+Credit-awarded events require the qualification endpoint's ledger-backed `creditAwarded` confirmation. Credit-redeemed/unlock-completed fire only for a newly committed grant (`redeemed=true`), not idempotent retries. Lost responses, missing consent and blockers can omit events. GA totals are never authoritative reward balances. Rejection aggregates and owner-specific reporting/consent validation remain unfinished. Earlier statements that no event integration exists are superseded by this section.

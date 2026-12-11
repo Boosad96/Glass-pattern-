@@ -1,3 +1,15 @@
+## December 11 verified checkpoint
+
+66 unit/integration tests pass, along with 12 browser journeys and the 71-page production build/static checks. The real local D1 referral flow passes after migration 0005. Optional analytics were tested in a separate opt-in build against a stub: no event before consent, safe payload after consent, no URL secrets, and no further events after withdrawal. No data was sent to GA. Evidence: `artifacts/growth-consent-browser.json`; reproduce with `PUBLIC_GROWTH_EVENTS_ENABLED=true BUILD_OUT_DIR=.metrics-testing npm run build`, serve with `ASTRO_TELEMETRY_DISABLED=1 BUILD_OUT_DIR=.metrics-testing npx astro preview --host 127.0.0.1 --port 3005 --ignore-lock`, then `node --import tsx scripts/check-growth-browser.ts`. A first temporary build under /tmp hit Astro's cross-filesystem rename limitation; rerunning in the ignored .metrics-testing directory succeeded. No production configuration was changed.
+
+## Continuation: immutable policy and discovery — December 10, 2026
+
+Implemented configurable referral thresholds and rolling daily limits using migration 0005. Defaults stay one referral/credit, five invitations/day and ten qualifying requests/day. Every guest receives an immutable policy snapshot: future configuration changes cannot change that guest’s terms or erase partial progress/credits. Existing migrated guests keep the original defaults. The dashboard shows their rule and partial progress before sharing. Recipient success copy now correctly distinguishes an accepted request from a newly awarded credit. Authenticated status/catalog polling is limited to 60 requests/minute; rolling qualification-limit errors return 429 without consuming the request.
+
+Added difficulty/piece-count filters, sorting by actual title/piece count/modified date, and 12-result pagination. All pattern links remain in static HTML without JavaScript, and existing theme links/favorites remain available. Exact geometry deduplication now ignores quarter turns, reflections, resizing, recoloring and ring/piece ordering. No duplicates found in the 27 published patterns. Near-duplicate artistic review and craft validation remain necessary.
+
+No live configuration or production database changed. Migration 0005 applied to local D1 only; local referral edge checks pass. Catalog remains 27 free patterns and ten collections: no draft counted as a release. The user authorized merging **when finished**; this branch remains unmerged while release requirements are unfinished.
+
 ## Referral growth checkpoint — December 10, 2026
 
 This is a staged engineering release on `feature/referral-growth`, not a completed 330-pattern launch. Owner reports the live domain, Search Console and GA are configured; this session did not access or modify those settings. Earlier deployment statements below are historical. No remote D1 migrations, DNS changes or production deployment were performed.
@@ -50,3 +62,7 @@ NOT COMPLETE: referral service/schema/UI, payment UI conversion, 110 collections
 ## Referral ledger checkpoint
 
 Added migration 0003 and six real SQLite constraint tests: single qualification/award, self-referral rejection, expiry/revocation/newness, approval-gated atomic redemption, no debit on failed grant, session binding and migration idempotency. The qualification/ledger/entitlement triggers share an atomic transaction. Existing commerce tables are untouched. This is storage foundation only, not a working referral product; REFERRAL_SYSTEM.md lists the missing endpoint/security/UI controls. No migration was applied remotely and no live configuration changed. Continue Phase A UI plus Phase B secure API implementation before catalog work. No claim of 110 collections/330 patterns or completed CI is made.
+
+## December 11 continuation
+
+Resumed pending policy/discovery work after the environment restart. Added optional growth-event adapter (disabled by default), fixed semantic distinction between qualification versus credit award and new redemption versus retry, integrated client event hooks without tokens/geometry, and hardened invitation URL cleanup when browser storage is blocked. New tests cover consent/opt-in, payload allowlists and adapter failures. Owner GA/CMP integration is still unverified; no tracking SDK, advertising, remote configuration or production migration is enabled. Merge authorization remains conditional on finishing the release. See latest verification artifacts before committing/pushing.

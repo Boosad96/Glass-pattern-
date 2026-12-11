@@ -336,6 +336,13 @@ test('referral invitation generates a real PDF without leaking its fragment to A
   page,
 }) => {
   const calls: string[] = [];
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', {
+      get() {
+        throw new Error('Storage blocked');
+      },
+    });
+  });
   await page.route('**/api/referrals/**', async (route) => {
     calls.push(new URL(route.request().url()).pathname);
     expect(route.request().url()).not.toContain('#');
@@ -378,6 +385,8 @@ test('reward dashboard shows verified credit, recovery and unlock states with fa
     if (path.endsWith('/status'))
       data = {
         credits: credit,
+        policy: { referralsPerCredit: 2, dailyInvites: 5, dailyQualifications: 10 },
+        progress: { towardNextCredit: 1 },
         entitlements: unlocked ? [{ pattern_id: 'fixture', pattern_version: 1 }] : [],
         invites: [],
       };
@@ -398,12 +407,46 @@ test('reward dashboard shows verified credit, recovery and unlock states with fa
   await page.goto('/referrals/');
   await page.getByRole('button', { name: 'Create or resume guest session' }).click();
   await expect(page.locator('#credits')).toContainText('1 credit');
+  await expect(page.locator('#policy')).toContainText('2 accepted referral(s) earn one credit');
   await page.getByRole('button', { name: 'Create invitation', exact: true }).click();
   await expect(page.getByLabel('Invitation link')).toHaveValue(/https:\/\/stainora.com\/invite\/#/);
   await page.getByRole('button', { name: 'Unlock selected pattern' }).click();
   await expect(page.locator('#credits')).toContainText('0 credit');
-  await expect(page.getByRole('status')).toContainText('unlocked');
+  await expect(page.locator('#reward-status')).toContainText('unlocked');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({ path: 'artifacts/referrals-mobile.png', fullPage: true });
+});
+
+test('catalog filters, real-data sorting and pagination preserve free discovery', async ({
+  page,
+}) => {
+  await page.goto('/patterns/');
+  await expect(page.locator('#catalog-page')).toHaveText('Page 1 of 3');
+  await expect(page.locator('#pattern-results > div:visible')).toHaveCount(12);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.locator('#catalog-page')).toHaveText('Page 2 of 3');
+  await page.locator('#pattern-difficulty').selectOption('Beginner');
+  await page.locator('#pattern-pieces').selectOption('12');
+  await page.locator('#pattern-sort').selectOption('pieces');
+  const values = await page.locator('#pattern-results > div:visible').evaluateAll((els) =>
+    els.map((el) => ({
+      pieces: Number((el as HTMLElement).dataset.pieces),
+      difficulty: (el as HTMLElement).dataset.difficulty,
+    })),
+  );
+  expect(values.length).toBeGreaterThan(0);
+  expect(values.every((x) => x.pieces <= 12 && x.difficulty === 'Beginner')).toBe(true);
+  expect(values.map((x) => x.pieces)).toEqual(values.map((x) => x.pieces).sort((a, b) => a - b));
+  await page.locator('#pattern-search').fill('no-matching-stainora-design');
+  await expect(page.locator('#no-results')).toBeVisible();
+  await expect(page.locator('#catalog-pagination')).toBeHidden();
+  await page.locator('#pattern-search').fill('');
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await page.screenshot({ path: `artifacts/catalog-${width}.png`, fullPage: true });
+  }
 });

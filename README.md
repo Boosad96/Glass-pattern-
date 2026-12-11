@@ -1,3 +1,11 @@
+## Continuation: immutable policy and discovery — December 10, 2026
+
+Implemented configurable referral thresholds and rolling daily limits using migration 0005. Defaults stay one referral/credit, five invitations/day and ten qualifying requests/day. Every guest receives an immutable policy snapshot: future configuration changes cannot change that guest’s terms or erase partial progress/credits. Existing migrated guests keep the original defaults. The dashboard shows their rule and partial progress before sharing. Recipient success copy now correctly distinguishes an accepted request from a newly awarded credit. Authenticated status/catalog polling is limited to 60 requests/minute; rolling qualification-limit errors return 429 without consuming the request.
+
+Added difficulty/piece-count filters, sorting by actual title/piece count/modified date, and 12-result pagination. All pattern links remain in static HTML without JavaScript, and existing theme links/favorites remain available. Exact geometry deduplication now ignores quarter turns, reflections, resizing, recoloring and ring/piece ordering. No duplicates found in the 27 published patterns. Near-duplicate artistic review and craft validation remain necessary.
+
+No live configuration or production database changed. Migration 0005 applied to local D1 only; local referral edge checks pass. Catalog remains 27 free patterns and ten collections: no draft counted as a release. The user authorized merging **when finished**; this branch remains unmerged while release requirements are unfinished.
+
 ## Referral growth checkpoint — December 10, 2026
 
 This is a staged engineering release on `feature/referral-growth`, not a completed 330-pattern launch. Owner reports the live domain, Search Console and GA are configured; this session did not access or modify those settings. Earlier deployment statements below are historical. No remote D1 migrations, DNS changes or production deployment were performed.

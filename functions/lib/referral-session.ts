@@ -1,6 +1,7 @@
+import { referralPolicy, type PolicyEnv } from './referral-policy';
 import { randomToken, sha256 } from './security';
 export const SESSION_COOKIE = '__Host-stainora-session';
-export interface ReferralEnv {
+export interface ReferralEnv extends PolicyEnv {
   DB: D1Database;
   ACCESS_MODE?: string;
   REFERRALS_ENABLED?: string;
@@ -117,10 +118,16 @@ export async function principal(request: Request, env: ReferralEnv) {
   requireCondition(/^[a-f0-9]{64}$/.test(token), 401, 'Create or recover a guest session');
   const hash = await sha256(token);
   const row = await env.DB.prepare(
-    'SELECT p.id,p.created_at FROM guest_sessions s JOIN referral_principals p ON p.id=s.principal_id WHERE s.token_hash=? AND s.expires_at>? AND s.revoked=0 AND p.revoked=0',
+    'SELECT p.id,p.created_at,p.referrals_per_credit,p.daily_invite_limit,p.daily_qualification_limit FROM guest_sessions s JOIN referral_principals p ON p.id=s.principal_id WHERE s.token_hash=? AND s.expires_at>? AND s.revoked=0 AND p.revoked=0',
   )
     .bind(hash, seconds())
-    .first<{ id: string; created_at: number }>();
+    .first<{
+      id: string;
+      created_at: number;
+      referrals_per_credit: number;
+      daily_invite_limit: number;
+      daily_qualification_limit: number;
+    }>();
   requireCondition(row, 401, 'Session expired. Recover using your private recovery code.');
   return { ...row, sessionHash: hash };
 }
@@ -132,6 +139,7 @@ export async function createSession(request: Request, env: ReferralEnv) {
   } catch (error) {
     if (!(error instanceof ReferralError) || error.status !== 401) throw error;
   }
+  const policy = referralPolicy(env);
   await limit(request, env, 'session', 5);
   const id = crypto.randomUUID(),
     token = randomToken(),
@@ -139,8 +147,15 @@ export async function createSession(request: Request, env: ReferralEnv) {
     now = seconds();
   await env.DB.batch([
     env.DB.prepare(
-      'INSERT INTO referral_principals(id,recovery_hash,created_at) VALUES(?,?,?)',
-    ).bind(id, await sha256(recovery), now),
+      'INSERT INTO referral_principals(id,recovery_hash,created_at,referrals_per_credit,daily_invite_limit,daily_qualification_limit) VALUES(?,?,?,?,?,?)',
+    ).bind(
+      id,
+      await sha256(recovery),
+      now,
+      policy.referrals_per_credit,
+      policy.daily_invite_limit,
+      policy.daily_qualification_limit,
+    ),
     env.DB.prepare(
       'INSERT INTO guest_sessions(token_hash,principal_id,created_at,expires_at) VALUES(?,?,?,?)',
     ).bind(await sha256(token), id, now, now + 2592000),

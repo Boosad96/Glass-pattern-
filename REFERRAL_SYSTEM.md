@@ -1,3 +1,9 @@
+## Saved policy configuration (migration 0005)
+
+Environment variables apply only to NEW guest identities: `REFERRALS_PER_CREDIT` (1–10, default 1), `REFERRAL_DAILY_INVITES` (1–50, default 5), `REFERRAL_DAILY_QUALIFICATIONS` (1–100, default 10). Non-integer/out-of-range values fail closed for new sessions. Existing sessions and recovery retain their original immutable policy. Recovery does not reset progress. Partial qualifying requests carry forward; every Nth accepted request awards one credit atomically. Daily caps count accepted qualifying requests, not credits. Never edit the saved policy to retroactively increase requirements. Deleting identities is not a policy migration.
+
+Apply migrations 0001–0005 before deploying this API. Rolling limits are shown in the dashboard; five-minute action and seven-day invite lifetimes remain fixed. Sixty authenticated status/catalog reads per minute per IP-window limit polling. Local D1 upgrade from 0004 passed; no hosted migration was performed. Keep FREE_ONLY fallback and existing earned records during rollout/rollback. Old text below describing fixed policy is superseded by this section.
+
 # Referral system
 
 Staging implementation; no real premium products published. `ACCESS_MODE=FREE_ONLY` (or absent/invalid) is the safe fallback. Intended future mode: `FREE_REFERRAL`. Enable only in isolated staging with `REFERRALS_ENABLED=true`, D1 binding `DB`, exact HTTPS `SITE_URL` and a random secret of at least 32 characters in `REFERRAL_SIGNING_SECRET`. `PUBLIC_ACCESS_MODE` controls built UI and must match. `PAID` is an explicit future opt-in plus all existing merchant gates. Keep payment and ad settings disabled.

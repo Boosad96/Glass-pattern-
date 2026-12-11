@@ -9,7 +9,8 @@ import { patterns } from '../data/patterns';
     <p>
       Your friend invited you to Stainora. Browse, recolor and print free designs without
       reciprocating. If you choose the invitation flow below, a new eligible guest's free-download
-      request can earn your friend one pattern credit. Sharing or viewing this page earns nothing.
+      request can count toward your friend’s pattern credit under their saved referral rule. Sharing
+      or viewing this page earns nothing.
     </p>
     <p>
       <a class="button" href="/patterns/">
@@ -44,11 +45,14 @@ import { patterns } from '../data/patterns';
     </a>
   </article>
   <script>
+    import { growthEvent } from '../lib/growth-events';
     import { patterns } from '../data/patterns';
     import { initialProject, fileDownload } from '../lib/project';
     const button = document.getElementById('request-download') as HTMLButtonElement;
     const status = document.getElementById('invite-status')!;
-    let invite = location.hash.slice(1);
+    const pendingWindow = window as Window & { __stainoraPendingInvite?: string };
+    let invite = pendingWindow.__stainoraPendingInvite || location.hash.slice(1);
+    delete pendingWindow.__stainoraPendingInvite;
     try {
       invite ||= sessionStorage.getItem('stainora-pending-invite') || '';
       sessionStorage.removeItem('stainora-pending-invite');
@@ -56,6 +60,7 @@ import { patterns } from '../data/patterns';
       /* Free browsing remains available when browser storage is disabled. */
     }
     history.replaceState(null, '', '/invite/');
+    if (/^[a-f0-9]{64}$/.test(invite)) growthEvent('referred_landing');
     async function api(path: string, data: unknown) {
       const r = await fetch('/api/referrals/' + path, {
         method: 'POST',
@@ -88,6 +93,7 @@ import { patterns } from '../data/patterns';
           );
         const action = await api('action', { inviteId: invite, patternId: pattern.id });
         status.textContent = 'Generating your actual-size PDF locally…';
+        growthEvent('free_download_requested', { format: 'pdf' });
         const worker = new Worker(new URL('../workers/export.worker.ts', import.meta.url), {
           type: 'module',
         });
@@ -117,12 +123,15 @@ import { patterns } from '../data/patterns';
           new Blob([bytes as BlobPart], { type: 'application/pdf' }),
           pattern.slug + '-A4.pdf',
         );
+        growthEvent('file_generated', { format: 'pdf' });
         (document.getElementById('open-editor') as HTMLAnchorElement).href =
           '/editor/?pattern=' + pattern.id;
         try {
-          await api('qualify', { actionToken: action.actionToken });
+          const qualification = await api('qualify', { actionToken: action.actionToken });
+          growthEvent('qualifying_action_accepted');
+          if (qualification.creditAwarded) growthEvent('credit_awarded');
           status.textContent =
-            'PDF generated and qualifying request accepted. This does not confirm a file was saved. Your friend earned one credit.';
+            'PDF generated and qualifying request accepted. This does not confirm a file was saved. It counts toward your friend’s saved referral rule; their dashboard shows any credit awarded.';
         } catch (e) {
           status.textContent =
             'Your PDF was generated. Referral qualification was not confirmed: ' +

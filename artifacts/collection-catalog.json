@@ -13,5 +13,5 @@
   "duplicateGeometry": [],
   "remainingPatternTarget": 303,
   "remainingCollectionTarget": 100,
-  "limitations": "Exact topology deduplication does not establish visual distinctness or craft feasibility. Draft themes are not published collections or approved designs."
+  "limitations": "Normalized topology deduplication includes quarter turns, reflections and resizing; it does not establish near-duplicate visual distinctness or craft feasibility. Draft themes are not published collections or approved designs."
 }

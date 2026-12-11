@@ -1,3 +1,7 @@
+## December 10 continuation update
+
+Quarter-turn, reflection and normalized-resizing deduplication now passes for all 27 published designs. Near-duplicate visual judgement remains an independent release gate; draft counts are unchanged. Discovery now supports real difficulty/piece-count filters, sorting and client pagination while preserving static crawlable links.
+
 # Collection quality report
 
 See `artifacts/collection-catalog.json` for machine counts. 27 published original free patterns pass geometry validation; 10 distinct collection memberships each have at least three existing patterns. Designs can appear in multiple collections, but count once overall. No referral-only products are published. No physical testing is claimed.

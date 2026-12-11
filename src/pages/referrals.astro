@@ -30,6 +30,9 @@ import Layout from '../layouts/Layout.astro';
     </section>
     <section>
       <h2>Invite a friend</h2>
+      <p id="policy" role="status">
+        Create or recover your session to see your referral rule before sharing.
+      </p>
       <button id="invite" class="button secondary">
         Create invitation
       </button>
@@ -104,6 +107,7 @@ import Layout from '../layouts/Layout.astro';
     }
   </style>
   <script>
+    import { growthEvent } from '../lib/growth-events';
     import { fileDownload } from '../lib/project';
     const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
     const status = (message: string) => (get('reward-status').textContent = message);
@@ -142,6 +146,9 @@ import Layout from '../layouts/Layout.astro';
     };
     async function refresh() {
       const result = await api('status');
+      if (result.policy)
+        get('policy').textContent =
+          `${result.policy.referralsPerCredit} accepted referral(s) earn one credit. ${result.progress.towardNextCredit} toward the next credit. Your limits: ${result.policy.dailyInvites} invitations and ${result.policy.dailyQualifications} accepted referrals per rolling day. This rule stays with your guest identity.`;
       get('credits').textContent =
         `${result.credits} credit(s). ${result.entitlements.length} unlocked release(s).`;
       const history = get('invitation-history');
@@ -202,7 +209,9 @@ import Layout from '../layouts/Layout.astro';
       }
     });
     action('invite', async () => {
+      await refresh();
       const r = await api('invites', {});
+      growthEvent('referral_link_created');
       get<HTMLInputElement>('invite-url').value = r.url;
       for (const [id, url] of [
         ['whatsapp', 'https://wa.me/?text=' + encodeURIComponent(r.url)],
@@ -220,6 +229,7 @@ import Layout from '../layouts/Layout.astro';
       if (!url) throw Error('Create an invitation first');
       try {
         await navigator.clipboard.writeText(url);
+        growthEvent('share_initiated', { channel: 'copy' });
         status('Link copied.');
       } catch {
         get<HTMLInputElement>('invite-url').select();
@@ -229,9 +239,13 @@ import Layout from '../layouts/Layout.astro';
     action('share', async () => {
       const url = get<HTMLInputElement>('invite-url').value;
       if (!url) throw Error('Create an invitation first');
-      if (navigator.share) await navigator.share({ title: 'Try Stainora', url });
-      else status('Use Copy link or a sharing link below.');
+      if (navigator.share) {
+        growthEvent('share_initiated', { channel: 'native' });
+        await navigator.share({ title: 'Try Stainora', url });
+      } else status('Use Copy link or a sharing link below.');
     });
+    for (const channel of ['whatsapp', 'facebook', 'email'])
+      get(channel).addEventListener('click', () => growthEvent('share_initiated', { channel }));
     action('refresh', async () => {
       await refresh();
       status('Status loaded from the server.');
@@ -245,7 +259,11 @@ import Layout from '../layouts/Layout.astro';
         requestKey = crypto.randomUUID();
         lastSelection = selected;
       }
-      await api('redeem', { ...JSON.parse(selected), requestKey });
+      const result = await api('redeem', { ...JSON.parse(selected), requestKey });
+      if (result.redeemed) {
+        growthEvent('credit_redeemed');
+        growthEvent('unlock_completed');
+      }
       await refresh();
       status('Pattern access unlocked. Download its definition below.');
     });
@@ -253,6 +271,7 @@ import Layout from '../layouts/Layout.astro';
       const selected = get<HTMLSelectElement>('release').value;
       if (!selected) throw Error('Select an unlocked release');
       const data = await api('download', JSON.parse(selected));
+      growthEvent('premium_download_requested', { format: 'definition' });
       fileDownload(
         new Blob([JSON.stringify(data)], { type: 'application/json' }),
         'stainora-unlocked-pattern.json',
