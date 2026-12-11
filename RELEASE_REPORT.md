@@ -1,3 +1,13 @@
+## December 11 — merged release; production upload blocked
+
+The owner explicitly authorized publishing the current staged release. PR #1 merged into `main` as `393290dd828167ea53dcf9dcb3a6df24fdff1601`. Main Quality gates run [48741460086](https://github.com/Boosad96/Glass-pattern-/actions/runs/48741460086) passed. Earlier statements below that this branch is unmerged are historical.
+
+The authorized [deployment attempt 48741586608](https://github.com/Boosad96/Glass-pattern-/actions/runs/48741586608) failed before build/upload: `Missing PUBLIC_SITE_URL`. GitHub configuration-list access returned HTTP 403, so other required deployment variables/secrets could not be verified. No Cloudflare credentials are available in this workspace. No production database, DNS, dashboard settings, or existing deployment were modified. HTTPS homepage remains 200; `/patterns/harbor-lantern/`, `/patterns/quiet-sail/`, and `/collections/` still returned 404 after the attempt. This release is merged but **not verified deployed**.
+
+To publish using the existing Cloudflare Pages project, open **Workers & Pages → existing Stainora project → Deployments**. If Git-connected, verify production branch `main` and retry/create the deployment for the merged commit. Preserve the existing custom domains, variables and secrets; use the existing build settings (`npm ci && npm run build`, output `dist`). Do not create a replacement project or change DNS. If using the repository's manual workflow instead, configure GitHub **Settings → Environments → production** with variables `PUBLIC_SITE_URL=https://stainora.com`, `PUBLIC_INDEXING_ENABLED=true`, the existing `CLOUDFLARE_PROJECT_NAME`, and the verified `PUBLIC_CONTACT_EMAIL`; securely add secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run **Actions → Deploy free Cloudflare site → Run workflow → main**. Never paste tokens into chat or commit them. A deployment account administrator must supply this access/configuration.
+
+Keep payments, advertisements, growth-event opt-in and referral activation disabled. No D1 migration is needed for the current FREE_ONLY static release. After upload verify the new coastal pages, HTTPS canonical, robots/sitemap and the existing www-to-apex redirect. Catalog expansion remains unfinished: 30 free files represent 20 independent composition families across eight qualifying collections.
+
 Legacy variation detail pages also remain accessible with self-canonicals, but are noindex and excluded from the sitemap. Representative compositions remain indexable; existing free downloads and URLs are preserved.
 
 ## December 11 coastal and release audit — current status
