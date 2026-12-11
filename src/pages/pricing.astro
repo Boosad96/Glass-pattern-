@@ -1,86 +1,43 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { site } from '../config/site';
+import { patterns } from '../data/patterns';
 ---
 
 <Layout
-  title="Free patterns & future premium collections"
-  description="Every current Stainora design and download is free. See what is included and the planned one-time premium pricing."
+  title="Free access & referral unlocks"
+  description="All existing Stainora free patterns remain free. New purchases are suspended while a reviewed referral access program is prepared."
 >
-  <div class="container">
-    <div class="page-heading">
-      <span class="eyebrow">A LITTLE CREATIVITY, WITHIN REACH</span>
-      <h1>Start with something free.</h1>
-      <p>
-        Every pattern in our current library includes the full color studio and downloads. No
-        subscription, account or card required.
-      </p>
-    </div>
-    <div class="pricing-grid">
-      <div class="price-card active">
-        <span class="eyebrow">READY TODAY</span>
-        <h2>The free collection</h2>
-        <div class="price">$0</div>
-        <ul>
-          <li>27 original digital pattern candidates</li>
-          <li>Individual colors & palette suggestions</li>
-          <li>Actual-size tiled PDFs, SVG & PNG</li>
-          <li>Device saves & project files</li>
-          <li>Personal & small-scale handmade use</li>
-        </ul>
-        <a class="button" href="/patterns/free/">
-          Find your free pattern →
-        </a>
-      </div>
-      <div class="price-card">
-        <span class="eyebrow">PLANNED · NOT FOR SALE</span>
-        <h2>Studio editions</h2>
-        <div class="price">${(site.pricing.individual / 100).toFixed(2)}</div>
-        <ul>
-          <li>Proposed one-time individual price (USD)</li>
-          <li>Subject to product quality review</li>
-          <li>Protected pattern delivery planned</li>
-          <li>No payment accepted at this time</li>
-        </ul>
-        <button class="button secondary" disabled>
-          Coming after review
-        </button>
-      </div>
-      <div class="price-card">
-        <span class="eyebrow">PLANNED · NOT FOR SALE</span>
-        <h2>Curated collections</h2>
-        <div class="price">${(site.pricing.collection / 100).toFixed(2)}</div>
-        <ul>
-          <li>Proposed one-time collection price (USD)</li>
-          <li>Future larger bundles: ${(site.pricing.bundle / 100).toFixed(2)}</li>
-          <li>Exact contents and terms before purchase</li>
-          <li>No recurring charges planned</li>
-        </ul>
-        <button class="button secondary" disabled>
-          Coming after review
-        </button>
-      </div>
-    </div>
-    <p class="notice">
-      Premium pricing is experimental, not an active offer. Merchant approval, supported currencies,
-      taxes, final product checks and customer support must be configured before launch. Free
-      features already promised here remain free.
+  <article class="prose container">
+    <h1>Create freely. Keep what you unlock.</h1>
+    <p>
+      All {patterns.length} existing free designs include color planning, actual-size PDF, SVG and
+      PNG downloads. No account, payment or invitation is required.
     </p>
-    <div class="prose">
-      <p>
-        <a href="/checkout/">Check paid edition availability or recover an existing order →</a>
-      </p>
-      <h2>What you can make</h2>
-      <p>
-        Use the files for personal projects and small-scale handmade pieces for sale. You may not
-        redistribute, sell or upload the digital templates as your own. See the{' '}
-        <a href="/license/">license</a>.
-      </p>
-      <h2>No surprise paywall</h2>
-      <p>
-        The current free library includes all export formats shown in the studio. Future premium
-        editions will be clearly labeled before you open checkout.
-      </p>
-    </div>
-  </div>
+    <a class="button" href="/patterns/">
+      Explore free patterns →
+    </a>
+    <h2>New purchases are temporarily suspended</h2>
+    <p>
+      Previously purchased access remains yours. <a href="/checkout/">Recover an existing order</a>{' '}
+      with your private recovery file.
+    </p>
+    <h2>Referral access, when available</h2>
+    <p>
+      The proposed default is one qualifying new-guest referral for one pattern credit. Only
+      explicitly reviewed private releases can be unlocked. There are currently no published
+      referral releases in this source catalog.
+    </p>
+    <p>
+      A visit or pressing Share never earns credit. The friend must request a free-pattern download
+      through the invitation flow; this confirms a request, not a saved file or proof of a distinct
+      human.
+    </p>
+    <a href="/referrals/">Referral status and recovery</a> ·{' '}
+    <a href="/referral-terms/">Program terms</a>
+    <h2>No surprise paywall</h2>
+    <p>
+      Existing free designs stay free. See the <a href="/license/">pattern license</a> and{' '}
+      <a href="/privacy-policy/">privacy policy</a>.
+    </p>
+  </article>
 </Layout>

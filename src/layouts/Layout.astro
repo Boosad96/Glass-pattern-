@@ -25,6 +25,7 @@ const path = Astro.url.pathname;
 const canonical = absolute(path);
 const nav = [
   ['/patterns/', 'Find a pattern'],
+  ['/collections/', 'Collections'],
   ['/editor/', 'Pattern studio'],
   ['/guides/', 'Learn the craft'],
 ];
@@ -46,6 +47,14 @@ const schemas = [
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    {path === '/invite/' && <script is:inline>
+      if (location.hash) {
+        window.__stainoraPendingInvite = location.hash.slice(1);
+        try {
+          history.replaceState(null, '', '/invite/');
+        } catch {}
+      }
+    </script>}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#28594e" />
     <meta name="description" content={description} />

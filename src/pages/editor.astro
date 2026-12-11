@@ -17,7 +17,23 @@ import { site, absolute } from '../config/site';
     offers: { '@type': 'Offer', price: '0', priceCurrency: site.currency },
   }}
 >
-  <Editor client:only="react" />
+  <div class="studio-frame">
+    <Editor client:only="react">
+      <div slot="fallback" class="container prose" role="status">
+        Loading your private color studio…
+      </div>
+    </Editor>
+  </div>
+  <style>
+    .studio-frame {
+      min-height: 1000px;
+    }
+    @media (max-width: 760px) {
+      .studio-frame {
+        min-height: 1700px;
+      }
+    }
+  </style>
   <noscript>
     <div class="container prose">
       <h1>The color studio needs JavaScript</h1>

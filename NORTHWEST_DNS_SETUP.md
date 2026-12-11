@@ -51,7 +51,7 @@ In the **stainora.com zone → Rules → Redirect Rules → Single Redirects**, 
 
 This redirects both HTTP and HTTPS www requests while preserving paths and query parameters. It does not match the apex and therefore avoids a redirect loop. Both records must be proxied. Add this host rule ahead of conflicting rules. Enable **Always Use HTTPS** for the zone and use **Full (strict)** TLS, not Flexible. Verify that both hostnames have active certificates before announcing launch.
 
-The committed `public/_redirects` includes the same host-specific 301 as a fallback for Pages static responses. Pages redirects do not cover Functions routes, so the zone rule is the authoritative all-path solution, including `/api/*`. Neither file nor these instructions changes your account automatically.
+Pages `_redirects` does not accept absolute-host source patterns. The invalid fallback was removed from source; no Cloudflare or DNS settings were changed. Configure a host-specific Cloudflare zone redirect for all paths, including `/api/*`; do not add a universal path redirect that would loop on the apex. A December 11 read-only check observed the existing www homepage returning 301 to the apex with valid HTTPS, but the dashboard rule itself was not inspected.
 
 ## 5. Verify before announcing launch
 

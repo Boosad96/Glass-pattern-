@@ -1,0 +1,74 @@
+{
+  "checkedAt": "2026-12-11T07:27:25.925823+00:00",
+  "scope": "Public unauthenticated HTTPS reads only; no DNS or dashboard changes; no proof this branch is deployed",
+  "results": [
+    {
+      "requested": "https://stainora.com/",
+      "final": "https://stainora.com/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bodyExcerpt": null,
+      "containsStainora": true
+    },
+    {
+      "requested": "https://www.stainora.com/",
+      "final": "https://stainora.com/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bodyExcerpt": null,
+      "containsStainora": true
+    },
+    {
+      "requested": "https://stainora.com/robots.txt",
+      "final": "https://stainora.com/robots.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "bodyExcerpt": "User-agent: *\nAllow: /\nDisallow: /api/\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nSitemap: https://stainora.com/sitemap.xml\n",
+      "containsStainora": false
+    },
+    {
+      "requested": "https://stainora.com/sitemap.xml",
+      "final": "https://stainora.com/sitemap.xml",
+      "status": 200,
+      "contentType": "application/xml",
+      "bodyExcerpt": null,
+      "containsStainora": false
+    }
+  ],
+  "additionalChecks": [
+    {
+      "userAgent": "Stainora-release-audit/1.0",
+      "status": 200
+    },
+    {
+      "userAgent": "Python-urllib/3.12",
+      "status": 403
+    },
+    {
+      "userAgent": "Googlebot",
+      "status": 200
+    },
+    {
+      "userAgent": "bingbot",
+      "status": 200
+    },
+    {
+      "userAgent": "OAI-SearchBot",
+      "status": 200
+    }
+  ],
+  "wwwRedirect": {
+    "status": 301,
+    "location": "https://stainora.com/"
+  },
+  "homepageTitle": "Stainora \u2013 Free Stained Glass Patterns &amp; Pattern Maker",
+  "canonical": [
+    "https://stainora.com/"
+  ],
+  "httpsCertificateValidated": true,
+  "crawlerLimit": "User-agent probes are not verified-crawler-origin or Cloudflare WAF dashboard verification. No bypass or configuration change performed.",
+  "wwwPathRedirect": {
+    "status": 301,
+    "location": "https://stainora.com/patterns/golden-bloom/?source=dns-check"
+  }
+}

@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { patterns } from '../data/patterns';
 import { absolute } from '../config/site';
 export const GET: APIRoute = () =>
   new Response(
@@ -6,7 +7,7 @@ export const GET: APIRoute = () =>
 
 Design. Color. Create.
 
-Original stained glass patterns and a browser-based color planner. All 27 public patterns are free and digitally validated, not physically tested. Geometry checks do not establish fabrication safety. No account is required for free downloads; PDF, SVG and PNG generation runs locally.
+Original stained glass patterns and a browser-based color planner. All ${patterns.length} public patterns are free and digitally validated, not physically tested. Geometry checks do not establish fabrication safety. No account is required for free downloads; PDF, SVG and PNG generation runs locally.
 
 - [Pattern library](${absolute('/patterns/')})
 - [Printing and construction guides](${absolute('/guides/')})

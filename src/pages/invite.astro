@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { patterns } from '../data/patterns';
+---
+
+<Layout title="An invitation to make something" noindex>
+  <article class="prose container">
+    <h1>Try a free stained glass pattern</h1>
+    <p>
+      Your friend invited you to Stainora. Browse, recolor and print free designs without
+      reciprocating. If you choose the invitation flow below, a new eligible guest's free-download
+      request can count toward your friend’s pattern credit under their saved referral rule. Sharing
+      or viewing this page earns nothing.
+    </p>
+    <p>
+      <a class="button" href="/patterns/">
+        Browse freely without participating
+      </a>
+    </p>
+    <label for="free-pattern">Choose your free design</label>
+    <select id="free-pattern" class="search-input">
+      {patterns
+        .filter((p) => p.free)
+        .map((p) => (
+          <option value={p.id}>
+            {p.title} · {p.pieces.length} pieces
+          </option>
+        ))}
+    </select>
+    <p>
+      <label>
+        <input id="participate" type="checkbox" /> I choose to participate under the{' '}
+        <a href="/referral-terms/">referral terms</a>.
+      </label>
+    </p>
+    <button class="button" id="request-download">
+      Generate free PDF and submit qualifying request
+    </button>
+    <p id="invite-status" role="status">
+      All designs are digitally validated, not physically tested. Print at 100% and measure the
+      calibration square.
+    </p>
+    <a id="open-editor" href="/editor/">
+      Customize in the free studio
+    </a>
+  </article>
+  <script>
+    import { growthEvent } from '../lib/growth-events';
+    import { patterns } from '../data/patterns';
+    import { initialProject, fileDownload } from '../lib/project';
+    const button = document.getElementById('request-download') as HTMLButtonElement;
+    const status = document.getElementById('invite-status')!;
+    const pendingWindow = window as Window & { __stainoraPendingInvite?: string };
+    let invite = pendingWindow.__stainoraPendingInvite || location.hash.slice(1);
+    delete pendingWindow.__stainoraPendingInvite;
+    try {
+      invite ||= sessionStorage.getItem('stainora-pending-invite') || '';
+      sessionStorage.removeItem('stainora-pending-invite');
+    } catch {
+      /* Free browsing remains available when browser storage is disabled. */
+    }
+    history.replaceState(null, '', '/invite/');
+    if (/^[a-f0-9]{64}$/.test(invite)) growthEvent('referred_landing');
+    async function api(path: string, data: unknown) {
+      const r = await fetch('/api/referrals/' + path, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await r.json();
+      if (!r.ok) throw Error(result.error || 'Referral request failed');
+      return result;
+    }
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        if (!(document.getElementById('participate') as HTMLInputElement).checked)
+          throw Error('Choose participation, or browse free patterns without joining.');
+        if (!/^[a-f0-9]{64}$/.test(invite))
+          throw Error('This invitation is missing or invalid. Free patterns remain available.');
+        const pattern = patterns.find(
+          (p) =>
+            p.id === (document.getElementById('free-pattern') as HTMLSelectElement).value && p.free,
+        )!;
+        const session = await api('session', {});
+        if (session.recoveryCode)
+          fileDownload(
+            new Blob([JSON.stringify({ version: 1, recoveryCode: session.recoveryCode })], {
+              type: 'application/json',
+            }),
+            'stainora-referral-recovery.json',
+          );
+        const action = await api('action', { inviteId: invite, patternId: pattern.id });
+        status.textContent = 'Generating your actual-size PDF locally…';
+        growthEvent('free_download_requested', { format: 'pdf' });
+        const worker = new Worker(new URL('../workers/export.worker.ts', import.meta.url), {
+          type: 'module',
+        });
+        const bytes = await new Promise<Uint8Array>((resolve, reject) => {
+          const timer = setTimeout(() => {
+            worker.terminate();
+            reject(Error('PDF generation timed out. Try the free studio.'));
+          }, 60000);
+          worker.onmessage = (e) => {
+            clearTimeout(timer);
+            worker.terminate();
+            if (e.data.error) reject(Error(e.data.error));
+            else resolve(e.data.bytes);
+          };
+          worker.onerror = () => {
+            clearTimeout(timer);
+            worker.terminate();
+            reject(Error('PDF generation failed'));
+          };
+          worker.postMessage({
+            pattern,
+            project: initialProject(pattern),
+            options: { paper: 'A4', overlap: 10, landscape: false, numbers: true, mono: false },
+          });
+        });
+        fileDownload(
+          new Blob([bytes as BlobPart], { type: 'application/pdf' }),
+          pattern.slug + '-A4.pdf',
+        );
+        growthEvent('file_generated', { format: 'pdf' });
+        (document.getElementById('open-editor') as HTMLAnchorElement).href =
+          '/editor/?pattern=' + pattern.id;
+        try {
+          const qualification = await api('qualify', { actionToken: action.actionToken });
+          growthEvent('qualifying_action_accepted');
+          if (qualification.creditAwarded) growthEvent('credit_awarded');
+          status.textContent =
+            'PDF generated and qualifying request accepted. This does not confirm a file was saved. It counts toward your friend’s saved referral rule; their dashboard shows any credit awarded.';
+        } catch (e) {
+          status.textContent =
+            'Your PDF was generated. Referral qualification was not confirmed: ' +
+            (e instanceof Error ? e.message : 'retry later');
+        }
+      } catch (e) {
+        status.textContent =
+          e instanceof Error ? e.message : 'Request failed. Free patterns remain available.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</Layout>

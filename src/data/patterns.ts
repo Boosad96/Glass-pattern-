@@ -1,3 +1,5 @@
+import { designFamily } from './design-families';
+import { coastalPatterns } from './coastal-patterns';
 import type { Pattern, Point, Piece } from '../lib/types';
 import { clipCell } from '../lib/geometry';
 export const palettes = {
@@ -547,6 +549,7 @@ export const patterns: Pattern[] = seeds.map(
     };
   },
 );
+patterns.push(...coastalPatterns);
 // Normalize the outline bounding box to precisely 100 x 100 design units.
 for (const p of patterns) {
   const xs = p.boundary.map((v) => v[0]),
@@ -598,6 +601,11 @@ export const categories = [
     'Let your colors take flight',
     'Symmetrical, wing-inspired mosaics and jewel tones.',
   ],
+  [
+    'coastal',
+    'Coastal stained glass patterns',
+    'Three original coastal panels: a striped lighthouse, a quiet sailboat and a faceted sunlit inlet. Each uses a distinct cut layout at a 300 mm digital screening size. Review framing, long seams and the sailboat mast before fabrication.',
+  ],
   ['birds', 'A window into the garden', 'Angular interpretations of familiar garden birds.'],
   ['botanical', 'Bring the outside in', 'Leafy facets, quiet greens and organic rhythms.'],
   ['seasonal', 'Mark the moment', 'Small celebrations of the changing seasons.'],
@@ -647,6 +655,8 @@ export const inCategory = (p: Pattern, c: string) => c === 'free' || p.tags.incl
 
 // Small or identical collections remain useful navigation, but are not separate search targets.
 export const indexableCategory = (category: string) => {
-  const count = patterns.filter((p) => inCategory(p, category)).length;
-  return count >= 3 && count < patterns.length;
+  const count = new Set(
+    patterns.filter((p) => inCategory(p, category)).map((p) => designFamily(p.id)),
+  ).size;
+  return count >= 3 && count < new Set(patterns.map((p) => designFamily(p.id))).size;
 };

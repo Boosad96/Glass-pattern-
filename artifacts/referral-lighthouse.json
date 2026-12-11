@@ -1,0 +1,82 @@
+[
+  {
+    "name": "home",
+    "path": "/",
+    "url": "http://127.0.0.1:3000/",
+    "status": 1,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 911.2068999999999,
+    "cls": 0.0003738888375179336,
+    "tbt": 39.30172500000003,
+    "warnings": []
+  },
+  {
+    "name": "directory",
+    "path": "/collections/",
+    "url": "http://127.0.0.1:3000/collections/",
+    "status": 1,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 1136.200625,
+    "cls": 0,
+    "tbt": 0,
+    "warnings": []
+  },
+  {
+    "name": "collection",
+    "path": "/patterns/geometric/",
+    "url": "http://127.0.0.1:3000/patterns/geometric/",
+    "status": 1,
+    "scores": {
+      "performance": 100,
+      "accessibility": 98,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 760.0116,
+    "cls": 0,
+    "tbt": 80.49999999999989,
+    "warnings": []
+  },
+  {
+    "name": "pattern",
+    "path": "/patterns/golden-bloom/",
+    "url": "http://127.0.0.1:3000/patterns/golden-bloom/",
+    "status": 1,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 69
+    },
+    "lcp": 907.4049,
+    "cls": 0.00006990544272651082,
+    "tbt": 56,
+    "warnings": []
+  },
+  {
+    "name": "editor",
+    "path": "/editor/",
+    "url": "http://127.0.0.1:3000/editor/",
+    "status": 1,
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 66
+    },
+    "lcp": 2272.4865999999997,
+    "cls": 0,
+    "tbt": 101.00000000000011,
+    "warnings": []
+  }
+]

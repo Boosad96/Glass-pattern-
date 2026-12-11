@@ -1,0 +1,17 @@
+{
+  "status": "research-and-design-draft",
+  "searchDemand": "Not verified; no volume or ranking claims",
+  "minimumDistinctPatterns": 3,
+  "themes": {
+    "flowers": ["rose", "tulip", "daisy", "sunflower", "lily", "iris", "lotus", "orchid", "poppy", "daffodil", "magnolia", "cherry-blossom", "lavender", "wildflower", "peony"],
+    "botanical": ["oak-leaves", "maple-leaves", "ginkgo", "ferns", "ivy", "grapevine", "herbs", "pine", "birch", "willow", "succulents", "cacti", "mushrooms", "acorns", "seed-pods"],
+    "birds": ["hummingbirds", "owls", "robins", "cardinals", "swallows", "herons", "kingfishers", "doves", "finches", "woodpeckers"],
+    "wildlife": ["butterflies", "dragonflies", "bees", "moths", "ladybirds", "foxes", "rabbits", "deer", "hedgehogs", "squirrels"],
+    "water": ["sea-turtles", "whales", "dolphins", "seahorses", "jellyfish", "shells", "starfish", "reef-fish", "koi", "water-lilies"],
+    "landscape": ["mountain-peaks", "forest-trails", "coastal-cliffs", "rolling-hills", "desert-dunes", "river-bends", "waterfalls", "islands", "lakes", "snowfields"],
+    "sky": ["sunrise", "sunset", "moon-phases", "crescent-moons", "stars", "constellations", "clouds", "rainbows", "aurora", "comets"],
+    "geometry": ["hexagons", "diamonds", "circles", "triangles", "chevrons", "woven-grids", "radial-fans", "stepped-arches", "interlocking-squares", "asymmetric-mosaics"],
+    "seasonal": ["spring-buds", "summer-gardens", "autumn-leaves", "winter-branches", "snowflakes", "evergreen-ornaments", "holiday-bells", "valentine-hearts", "harvest-pumpkins", "solstice-suns"],
+    "home-and-style": ["cats", "dogs", "minimalist-windows", "art-deco-fans", "art-nouveau-vines", "small-suncatchers", "arched-panels", "door-transoms", "beginner-straight-cuts", "abstract-color-studies"]
+  }
+}

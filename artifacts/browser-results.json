@@ -123,12 +123,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4602,
+                  "duration": 9197,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T08:11:28.287Z",
+                  "startTime": "2026-12-11T07:38:20.296Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -157,12 +157,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1806,
+                  "duration": 3073,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T08:11:33.665Z",
+                  "startTime": "2026-12-11T07:38:30.746Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -191,12 +191,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3719,
+                  "duration": 5578,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T08:11:35.497Z",
+                  "startTime": "2026-12-11T07:38:33.866Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -225,12 +225,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2096,
+                  "duration": 2638,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T08:11:39.237Z",
+                  "startTime": "2026-12-11T07:38:39.473Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -259,12 +259,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 707,
+                  "duration": 1000,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T08:11:41.347Z",
+                  "startTime": "2026-12-11T07:38:42.135Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -293,12 +293,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1197,
+                  "duration": 1884,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T08:11:42.079Z",
+                  "startTime": "2026-12-11T07:38:43.166Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -327,12 +327,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1002,
+                  "duration": 1222,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T08:11:43.300Z",
+                  "startTime": "2026-12-11T07:38:45.114Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -361,12 +361,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 8910,
+                  "duration": 12720,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T08:11:44.323Z",
+                  "startTime": "2026-12-11T07:38:46.362Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -376,7 +376,7 @@
           ],
           "id": "2fa8ab87beca8e7f39ce-669455eb8752a1c34c6f",
           "file": "product.spec.ts",
-          "line": 283,
+          "line": 291,
           "column": 1
         },
         {
@@ -395,12 +395,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 839,
+                  "duration": 1090,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-10T08:11:53.253Z",
+                  "startTime": "2026-12-11T07:38:59.121Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -410,7 +410,143 @@
           ],
           "id": "2fa8ab87beca8e7f39ce-9298584be5b5ec3bb4b5",
           "file": "product.spec.ts",
-          "line": 315,
+          "line": 323,
+          "column": 1
+        },
+        {
+          "title": "referral invitation generates a real PDF without leaking its fragment to API requests",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2830,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T07:39:00.240Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-c16e957b65a48cd425a1",
+          "file": "product.spec.ts",
+          "line": 335,
+          "column": 1
+        },
+        {
+          "title": "reward dashboard shows verified credit, recovery and unlock states with fallback sharing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3059,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T07:39:03.092Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-96af4c78b1b4c1f36f01",
+          "file": "product.spec.ts",
+          "line": 376,
+          "column": 1
+        },
+        {
+          "title": "catalog filters, real-data sorting and pagination preserve free discovery",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3037,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T07:39:06.197Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-ae464c7f40d6137ed680",
+          "file": "product.spec.ts",
+          "line": 421,
+          "column": 1
+        },
+        {
+          "title": "new coastal collection exposes distinct free designs and generates real PDFs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3345,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-11T07:39:09.253Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2fa8ab87beca8e7f39ce-158bdfb3f0efae09e9d7",
+          "file": "product.spec.ts",
+          "line": 454,
           "column": 1
         }
       ]
@@ -418,9 +554,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-10T08:11:27.397Z",
-    "duration": 26805.106999999996,
-    "expected": 9,
+    "startTime": "2026-12-11T07:38:15.333Z",
+    "duration": 57498.788,
+    "expected": 13,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

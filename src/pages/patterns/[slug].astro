@@ -1,4 +1,5 @@
 ---
+import { isIndependentPattern } from '../../data/design-families';
 import Layout from '../../layouts/Layout.astro';
 import Catalog from '../../components/Catalog.astro';
 import PatternCard from '../../components/PatternCard.astro';
@@ -29,7 +30,7 @@ const breadcrumbs = {
 
 <Layout
   title={title}
-  noindex={category ? !indexableCategory(category[0]) : false}
+  noindex={category ? !indexableCategory(category[0]) : !isIndependentPattern(p!.id)}
   description={description}
   image={p ? `/images/${p.slug}.png` : undefined}
   schema={

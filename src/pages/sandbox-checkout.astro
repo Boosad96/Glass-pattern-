@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
 ---
 
 <Layout title="Operator payment sandbox" noindex>
@@ -18,15 +19,22 @@ import Layout from '../layouts/Layout.astro';
           Load test products
         </button>
       </p>
-      <label for="product">Private test product</label>
-      <select class="search-input" id="product" disabled>
-        <option>Connect to load products</option>
-      </select>
-      <p>
-        <button class="button" id="start-checkout" disabled>
-          Start Razorpay test checkout
-        </button>
-      </p>
+      <div hidden={site.accessMode !== 'PAID'}>
+        <label for="product">Private test product</label>
+        <select class="search-input" id="product" disabled>
+          <option>Connect to load products</option>
+        </select>
+        <p>
+          <button class="button" id="start-checkout" disabled>
+            Start Razorpay test checkout
+          </button>
+        </p>
+      </div>
+      {site.accessMode !== 'PAID' && (
+        <p class="notice">
+          New purchases are suspended. Existing order recovery remains available.
+        </p>
+      )}
       <p class="notice">
         Keep a recovery file before opening checkout. It contains a secret token that grants access
         to the test order. Do not share it or put it in a URL.

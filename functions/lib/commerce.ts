@@ -1,6 +1,8 @@
+import { accessMode } from '../../src/config/access';
 import { hmac, verifySignature, sha256, randomToken, paymentMatches } from './security';
 export interface Env {
   DB: D1Database;
+  ACCESS_MODE?: string;
   PAYMENTS_MODE?: string;
   PUBLIC_CHECKOUT_ENABLED?: string;
   LIVE_CHECKOUT_ENABLED?: string;
@@ -172,6 +174,10 @@ async function refund(
 }
 export async function handleAPI(request: Request, env: Env): Promise<Response> {
   try {
+    const acquisitionPath = new URL(request.url).pathname.replace(/\/$/, '');
+    if (accessMode(env.ACCESS_MODE) !== 'PAID' &&
+        (acquisitionPath === '/api/orders' || acquisitionPath === '/api/products'))
+      return json({error:'New purchases are suspended. Existing purchase recovery remains available.'},503);
     assert(
       ((env.PAYMENTS_MODE === 'test' && env.RAZORPAY_KEY_ID?.startsWith('rzp_test_')) ||
         (env.PAYMENTS_MODE === 'live' &&

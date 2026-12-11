@@ -1,3 +1,19 @@
+## December 11 coastal/release continuation
+
+Apply migrations 0001–0006 to a backed-up separate staging D1 before the latest API. Migration 0006 only annotates existing expiring rate-counter rows. A fresh local D1 rehearsal including a synthetic private import passed; no remote migration was applied. Public preview workflow: obtain genuine approval, run prepare-referral-import, inspect .private-imports/public/*.json and *.png, add only approved metadata to src/data/referral-previews.json and PNG to public/referral-previews/, build/review static preview, then apply the PRIVATE SQL as the next numbered D1 migration. Never commit SQL or full definitions. The invalid hostname-source _redirects rule was removed; live www 301 was independently observed and no dashboard settings changed.
+
+## Optional event opt-in — disabled by default
+
+`PUBLIC_GROWTH_EVENTS_ENABLED` stays unset/false. Enable only after the existing owner GA function and real consent adapter have been verified; the adapter must set `window.stainoraAnalyticsConsent` to true only with valid consent and false on withdrawal. This code loads no GA/CMP script and changes no measurement ID. Do not interpret a stub-provider test as verification of the live owner installation. See GROWTH_METRICS.md.
+
+## December 10 continuation update
+
+Apply additive migration 0005 in isolated staging before deploying the latest referral API. Configure optional REFERRALS_PER_CREDIT (1–10), REFERRAL_DAILY_INVITES (1–50), REFERRAL_DAILY_QUALIFICATIONS (1–100); defaults 1/5/10. These apply only to newly created identities; existing saved policy and credit history remain unchanged. Local D1 migration passed. Do not change production flags or merge unfinished release work.
+
+## December 10 referral update (supersedes earlier counts)
+
+Referral staging only: preserve existing production dashboard variables and domain configuration. Back up D1, create a separate test database, apply migrations 0001–0004 with Wrangler migrations runner, bind DB to that preview, set ACCESS_MODE/PUBLIC_ACCESS_MODE=FREE_REFERRAL, REFERRALS_ENABLED=true, exact preview SITE_URL and a new secret REFERRAL_SIGNING_SECRET. Keep PUBLIC_INDEXING_ENABLED=false, payment settings disabled and advertisements off. Test with synthetic private fixtures only. Do not apply fixture imports to production. Production remains FREE_ONLY until release conditions are met. Roll back flags, not earned data. Private generated SQL must run as a transaction-wrapped D1 migration, not raw execute. Existing _redirects absolute-host www rule is rejected by Wrangler; it is not proof of a working redirect. Use the previously documented Cloudflare zone Single Redirect and verify live HTTPS/301 independently; no DNS/zone changes were made here.
+
 # Deployment and free-tier operation
 ## Free static release
 1. Create an owner-controlled GitHub repository and push this source. Connect it in Cloudflare Pages; choose no framework preset if necessary, build `npm ci && npm run build`, output `dist`, Node 24+.

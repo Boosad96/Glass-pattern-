@@ -1,38 +1,48 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
 ---
 
 <Layout title="Checkout & recover your downloads" noindex>
   <div class="container">
-    <article class="prose">
+    <article class="prose" data-paid-enabled={site.accessMode === 'PAID'}>
       <span class="eyebrow">YOUR PATTERNS, WITHOUT AN ACCOUNT</span>
       <h1>A little closer to your next project.</h1>
-      <p>
-        Choose an available edition and review its total before opening secure checkout. Payment
-        details are handled by Razorpay. Keep your recovery file to retrieve your downloads without
-        an account.
-      </p>
+      <div hidden={site.accessMode !== 'PAID'}>
+        <p>
+          Choose an available edition and review its total before opening secure checkout. Payment
+          details are handled by Razorpay. Keep your recovery file to retrieve your downloads
+          without an account.
+        </p>
 
-      <p>
-        <button class="button" id="load-products">
-          Check available editions
-        </button>
-      </p>
-      <label for="product">Available edition</label>
-      <select class="search-input" id="product" disabled>
-        <option>Connect to load products</option>
-      </select>
-      <p>
-        <button class="button" id="start-checkout" disabled>
-          Continue to secure checkout
-        </button>
-      </p>
-      <p>
-        One-time digital download. No subscription. The listed amount is the checkout total; any
-        applicable tax treatment must be stated in the product terms before activation. See the{' '}
-        <a href="/license/">license</a> and <a href="/refund-policy/">refund terms</a>. Recovery
-        files are valid for 30 days. No email delivery is currently provided.
-      </p>
+        <p>
+          <button class="button" id="load-products">
+            Check available editions
+          </button>
+        </p>
+        <label for="product">Available edition</label>
+        <select class="search-input" id="product" disabled>
+          <option>Connect to load products</option>
+        </select>
+        <p>
+          <button class="button" id="start-checkout" disabled>
+            Continue to secure checkout
+          </button>
+        </p>
+        <p>
+          One-time digital download. No subscription. The listed amount is the checkout total; any
+          applicable tax treatment must be stated in the product terms before activation. See the{' '}
+          <a href="/license/">license</a> and <a href="/refund-policy/">refund terms</a>. Recovery
+          files are valid for 30 days. No email delivery is currently provided.
+        </p>
+      </div>
+      {site.accessMode !== 'PAID' && (
+        <p class="notice">
+          New purchases are temporarily suspended. Recover previously purchased patterns below, or
+          continue using the free library. Referral access is available only when the program is
+          enabled and reviewed releases are published.
+        </p>
+      )}
       <p class="notice">
         Keep a recovery file before opening checkout. It contains a secret token that grants access
         to your order. Do not share it or put it in a URL.
@@ -105,6 +115,10 @@ import Layout from '../layouts/Layout.astro';
         }
       });
     action('load-products', async () => {
+      if (
+        document.querySelector('[data-paid-enabled]')?.getAttribute('data-paid-enabled') !== 'true'
+      )
+        throw Error('New purchases are suspended');
       const catalog = await api('/api/products');
       const products = catalog.products;
       mode = catalog.mode;
@@ -130,6 +144,10 @@ import Layout from '../layouts/Layout.astro';
       for (const id of ['save-recovery', 'reconcile']) get<HTMLButtonElement>(id).disabled = false;
     }
     action('start-checkout', async () => {
+      if (
+        document.querySelector('[data-paid-enabled]')?.getAttribute('data-paid-enabled') !== 'true'
+      )
+        throw Error('New purchases are suspended');
       if (checkoutActive)
         throw Error('Finish or close the current checkout before starting another.');
       const bytes = crypto.getRandomValues(new Uint8Array(32));

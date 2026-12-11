@@ -1,5 +1,6 @@
+import { isIndependentPattern } from '../src/data/design-families';
 import { writeFile } from 'node:fs/promises';
-import { patterns, categories } from '../src/data/patterns';
+import { patterns, categories, indexableCategory } from '../src/data/patterns';
 import { guides } from '../src/data/guides';
 const rows = [
   [
@@ -18,7 +19,7 @@ const rows = [
     'Original stained glass patterns',
     'stained glass patterns',
     'printable stained glass patterns',
-    '27 distinct designs and search',
+    `${patterns.length} distinct designs and search`,
     'Categories, detail pages',
     'Free',
   ],
@@ -34,7 +35,9 @@ const rows = [
   ],
   ...categories.map((c) => [
     `/patterns/${c[0]}/`,
-    'Browse specific collection',
+    indexableCategory(c[0])
+      ? 'Browse specific collection'
+      : 'Browse only — noindex, not a separate keyword target',
     c[1],
     `${c[0]} stained glass patterns`,
     'original patterns, printable templates',
@@ -44,7 +47,9 @@ const rows = [
   ]),
   ...patterns.map((p) => [
     `/patterns/${p.slug}/`,
-    'Choose & customize',
+    isIndependentPattern(p.id)
+      ? 'Choose & customize'
+      : 'Legacy variation — noindex, not a separate keyword target',
     `${p.title} — free stained glass pattern`,
     `${p.category} stained glass pattern`,
     `${p.title.toLowerCase()}, printable stained glass pattern`,
@@ -75,7 +80,7 @@ const rows = [
 ];
 await writeFile(
   'KEYWORD_MAP.md',
-  '# Keyword map\n\nIntent-led map, authored December 8, 2026. No search volume, keyword difficulty or ranking data has been obtained. Every row has volume/source “Not verified”; wording is a content plan, not a ranking claim. Staging is noindex, and editor variants stay noindex.\n\n| URL | Intent | Title | Primary term | Secondary terms | Useful content | Internal links | Monetization | Volume / source |\n|---|---|---|---|---|---|---|---|---|\n' +
+  '# Keyword map\n\nIntent-led map, updated December 11, 2026. No search volume, keyword difficulty or ranking data has been obtained. Every row has volume/source “Not verified”; wording is a content plan, not a ranking claim. Staging is noindex, and editor variants stay noindex.\n\n| URL | Intent | Title | Primary term | Secondary terms | Useful content | Internal links | Monetization | Volume / source |\n|---|---|---|---|---|---|---|---|---|\n' +
     rows
       .map(
         (row) =>

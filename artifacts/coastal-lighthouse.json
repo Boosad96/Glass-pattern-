@@ -1,0 +1,82 @@
+[
+  {
+    "name": "home",
+    "path": "/",
+    "url": "http://127.0.0.1:3001/",
+    "status": 1,
+    "scores": {
+      "performance": 87,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "lcp": 944.6321,
+    "cls": 0,
+    "tbt": 516.4999999999998,
+    "warnings": []
+  },
+  {
+    "name": "directory",
+    "path": "/collections/",
+    "url": "http://127.0.0.1:3001/collections/",
+    "status": 1,
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "lcp": 1271.5124999999998,
+    "cls": 0,
+    "tbt": 40.16250000000002,
+    "warnings": []
+  },
+  {
+    "name": "collection",
+    "path": "/patterns/coastal/",
+    "url": "http://127.0.0.1:3001/patterns/coastal/",
+    "status": 1,
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "lcp": 776.608,
+    "cls": 0.09164141173732566,
+    "tbt": 24.5,
+    "warnings": []
+  },
+  {
+    "name": "pattern",
+    "path": "/patterns/harbor-lantern/",
+    "url": "http://127.0.0.1:3001/patterns/harbor-lantern/",
+    "status": 1,
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "lcp": 779.1097,
+    "cls": 0.00007294814008657393,
+    "tbt": 269.5,
+    "warnings": []
+  },
+  {
+    "name": "editor",
+    "path": "/editor/",
+    "url": "http://127.0.0.1:3001/editor/",
+    "status": 1,
+    "scores": {
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 66
+    },
+    "lcp": 2455.4739,
+    "cls": 0,
+    "tbt": 235,
+    "warnings": []
+  }
+]

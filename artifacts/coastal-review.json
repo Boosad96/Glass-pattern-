@@ -1,0 +1,46 @@
+{
+  "reviewDate": "2026-12-11",
+  "reviewScope": "Codex digital geometry and visual composition review for free publication; not physical fabrication or professional craft signoff",
+  "decision": "Three distinct hand-authored free coastal compositions. Removed the narrow upper-sail division after identifying a 21.4-degree tip. Long panel joints and the 12 mm mast require maker review as disclosed in construction notes.",
+  "patterns": [
+    {
+      "id": "harbor-lantern",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "area": 10000,
+      "physicallyTested": false,
+      "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic.",
+      "pieces": 17,
+      "widthMM": 300,
+      "minWidthMM": 300,
+      "free": true
+    },
+    {
+      "id": "quiet-sail",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "area": 10000,
+      "physicallyTested": false,
+      "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic.",
+      "pieces": 13,
+      "widthMM": 300,
+      "minWidthMM": 300,
+      "free": true
+    },
+    {
+      "id": "sunlit-inlet",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "area": 10000,
+      "physicallyTested": false,
+      "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic.",
+      "pieces": 12,
+      "widthMM": 300,
+      "minWidthMM": 300,
+      "free": true
+    }
+  ]
+}

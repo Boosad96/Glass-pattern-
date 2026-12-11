@@ -1,3 +1,15 @@
+## December 11 coastal/release continuation
+
+See artifacts/coastal-review.json and scripts/review-coastal.ts for the three new compositions and explicit digital review limits. Thirty pattern files validate; originality accounting groups them into 20 composition families. Geometry fingerprints alone do not establish independent originality: source-template review now also groups minor variations. No existing download was removed.
+
+## December 10 continuation update
+
+Exact geometry fingerprints now normalize scale/translation, quarter turns, mirrors, ring direction/start, piece ordering and colors. The 27 published patterns have no duplicates under these transforms. This does not detect all near-duplicates or certify physical construction; the 12 repetitive studies remain unpublished.
+
+## December 10 referral update (supersedes earlier counts)
+
+27 published patterns remain free and digitally validated, none physically tested. 12 additional generated free studies pass polygon checks but failed the distinct-composition publication review and remain drafts. No new premium release approved. See COLLECTION_CATALOG_REPORT.md for exact counts and deduplication limits. Current geometric heuristics are not structural certification or cutting feasibility proof.
+
 # Pattern validation and fabrication boundaries
 ## Data and algorithm
 The library contains 27 original candidates: radial floral partitions, curated Voronoi mosaics and simple geometric grids. Layouts are normalized to a 100 × 100 bounding box, with coordinates quantized to 1e-6 design units. Polygon rings are explicitly closed when submitted to polygon-clipping. Boolean union/difference checks use a 0.001 square-design-unit area tolerance to accommodate floating-point arithmetic. Preview and export use identical points.

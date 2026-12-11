@@ -1,3 +1,4 @@
+import { accessMode } from './access';
 export const site = {
   name: 'Stainora',
   fullName: 'Stainora',
@@ -15,6 +16,7 @@ export const site = {
   analyticsId: '',
   pricing: { individual: 299, collection: 999, bundle: 1999 },
   indexing: import.meta.env.PUBLIC_INDEXING_ENABLED === 'true',
+  accessMode: accessMode(import.meta.env.PUBLIC_ACCESS_MODE),
   payments: false,
   ads: false,
   analytics: false,

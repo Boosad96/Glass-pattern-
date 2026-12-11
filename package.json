@@ -11,11 +11,12 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "validate": "node --import tsx scripts/validate.ts",
-    "verify": "npm run check && npm test && npm run validate && npm run build",
+    "verify": "npm run check && npm test && npm run validate && npm run check:catalog && npm run build",
     "format": "prettier --write src functions scripts tests *.ts *.mjs",
     "check:site": "node --import tsx scripts/check-site.ts",
     "check:a11y": "node --import tsx scripts/accessibility-sweep.ts",
-    "check:edge": "node --import tsx scripts/check-edge.ts"
+    "check:edge": "node --import tsx scripts/check-edge.ts",
+    "check:catalog": "node --import tsx scripts/catalog-audit.ts"
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",

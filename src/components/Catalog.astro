@@ -56,6 +56,31 @@ const { title, description, items, category = 'all' } = Astro.props;
       placeholder="Find your next project…"
       id="pattern-search"
     />
+    <label>
+      Difficulty
+      <select id="pattern-difficulty" class="search-input">
+        <option value="all">All levels</option>
+        <option>Beginner</option>
+        <option>Intermediate</option>
+      </select>
+    </label>
+    <label>
+      Piece count
+      <select id="pattern-pieces" class="search-input">
+        <option value="all">Any piece count</option>
+        <option value="12">Up to 12 pieces</option>
+        <option value="24">Up to 24 pieces</option>
+      </select>
+    </label>
+    <label>
+      Sort designs
+      <select id="pattern-sort" class="search-input">
+        <option value="original">Curated order</option>
+        <option value="title">Name A–Z</option>
+        <option value="pieces">Fewest pieces</option>
+        <option value="newest">Recently updated</option>
+      </select>
+    </label>
     <label class="checkbox">
       <input id="favorites-only" type="checkbox" /> My favorites
     </label>
@@ -64,13 +89,30 @@ const { title, description, items, category = 'all' } = Astro.props;
     </span>
   </div>
   <section class="catalog-section" aria-label="Pattern results">
+    <h2 class="results-heading">Explore the designs</h2>
     <div class="pattern-grid" id="pattern-results">
       {items.map((p, i) => (
-        <div data-search={`${p.title} ${p.category} ${p.description}`.toLowerCase()} data-id={p.id}>
+        <div
+          data-search={`${p.title} ${p.category} ${p.description}`.toLowerCase()}
+          data-id={p.id}
+          data-title={p.title}
+          data-difficulty={p.difficulty}
+          data-pieces={p.pieces.length}
+          data-modified={p.modified}
+        >
           <PatternCard pattern={p} index={i} />
         </div>
       ))}
     </div>
+    <nav id="catalog-pagination" aria-label="Pattern result pages" hidden>
+      <button id="previous-patterns" class="button secondary">
+        Previous
+      </button>
+      <span id="catalog-page" role="status"></span>
+      <button id="next-patterns" class="button secondary">
+        Next
+      </button>
+    </nav>
     <div id="no-results" class="empty-state" hidden>
       <h2>No patterns found.</h2>
       <p>Try a different word or turn off the favorites filter.</p>
@@ -81,26 +123,113 @@ const { title, description, items, category = 'all' } = Astro.props;
     </p>
   </section>
 </div>
+<style>
+  .catalog-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: end;
+  }
+  .catalog-controls > .search-input {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+  }
+  .catalog-controls > label {
+    font-size: 14px;
+    text-align: left;
+  }
+  .catalog-controls select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .catalog-count {
+    grid-column: 2 / -1;
+    text-align: right;
+  }
+  @media (max-width: 560px) {
+    .catalog-controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .catalog-controls > label:nth-of-type(3) {
+      grid-column: 1 / -1;
+    }
+  }
+  #catalog-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  #catalog-pagination[hidden] {
+    display: none;
+  }
+</style>
 <script>
   const input = document.querySelector<HTMLInputElement>('#pattern-search')!,
-    favorites = document.querySelector<HTMLInputElement>('#favorites-only')!;
-  function filter() {
+    favorites = document.querySelector<HTMLInputElement>('#favorites-only')!,
+    difficulty = document.querySelector<HTMLSelectElement>('#pattern-difficulty')!,
+    pieces = document.querySelector<HTMLSelectElement>('#pattern-pieces')!,
+    sort = document.querySelector<HTMLSelectElement>('#pattern-sort')!,
+    grid = document.querySelector<HTMLElement>('#pattern-results')!,
+    cards = [...grid.querySelectorAll<HTMLElement>('[data-search]')],
+    previous = document.querySelector<HTMLButtonElement>('#previous-patterns')!,
+    next = document.querySelector<HTMLButtonElement>('#next-patterns')!;
+  let page = 1;
+  const pageSize = 12;
+  function filter(reset = true) {
+    if (reset) page = 1;
     let saved: string[] = [];
     try {
       saved = JSON.parse(localStorage.getItem('gp-favorites') || '[]');
     } catch {}
-    let n = 0;
-    document.querySelectorAll<HTMLElement>('[data-search]').forEach((el) => {
-      const show =
-        el.dataset.search!.includes(input.value.toLowerCase()) &&
-        (!favorites.checked || saved.includes(el.dataset.id!));
-      el.hidden = !show;
-      if (show) n++;
+    const matches = cards.filter(
+      (el) =>
+        el.dataset.search!.includes(input.value.toLowerCase().trim()) &&
+        (!favorites.checked || saved.includes(el.dataset.id!)) &&
+        (difficulty.value === 'all' || difficulty.value === el.dataset.difficulty) &&
+        (pieces.value === 'all' || Number(el.dataset.pieces) <= Number(pieces.value)),
+    );
+    matches.sort((a, b) =>
+      sort.value === 'title'
+        ? a.dataset.title!.localeCompare(b.dataset.title!)
+        : sort.value === 'pieces'
+          ? Number(a.dataset.pieces) - Number(b.dataset.pieces)
+          : sort.value === 'newest'
+            ? b.dataset.modified!.localeCompare(a.dataset.modified!)
+            : cards.indexOf(a) - cards.indexOf(b),
+    );
+    const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+    page = Math.min(page, pages);
+    cards.forEach((el) => {
+      el.hidden = true;
+    });
+    matches.forEach((el, i) => {
+      grid.append(el);
+      el.hidden = i < (page - 1) * pageSize || i >= page * pageSize;
     });
     document.querySelector('#catalog-count')!.textContent =
-      `${n} original design${n === 1 ? '' : 's'} · all free`;
-    document.querySelector<HTMLElement>('#no-results')!.hidden = n > 0;
+      `${matches.length} original design${matches.length === 1 ? '' : 's'} · all free`;
+    document.querySelector<HTMLElement>('#no-results')!.hidden = matches.length > 0;
+    document.querySelector<HTMLElement>('#catalog-pagination')!.hidden = pages < 2;
+    document.querySelector('#catalog-page')!.textContent = `Page ${page} of ${pages}`;
+    previous.disabled = page === 1;
+    next.disabled = page === pages;
   }
-  input.addEventListener('input', filter);
-  favorites.addEventListener('change', filter);
+  input.addEventListener('input', () => filter());
+  for (const control of [favorites, difficulty, pieces, sort])
+    control.addEventListener('change', () => filter());
+  previous.addEventListener('click', () => {
+    page--;
+    filter(false);
+    document.querySelector<HTMLElement>('#pattern-search')!.focus();
+  });
+  next.addEventListener('click', () => {
+    page++;
+    filter(false);
+    document.querySelector<HTMLElement>('#pattern-search')!.focus();
+  });
+  filter();
 </script>

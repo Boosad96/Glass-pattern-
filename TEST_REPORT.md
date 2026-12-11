@@ -1,3 +1,31 @@
+## December 11 coastal verification
+
+69 unit/integration tests and 13 browser journeys cover the current release, including real PDFs for all three coastal patterns. Static build: 75 HTML pages. Real local D1 recovery concurrency and synthetic private import pass. Synthetic static premium-preview build passed and restored the empty real manifest. No real premium product was published.
+
+Local mobile Lighthouse on the indexable build (lab results, not live-site field data):
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| home | 87 | 100 | 100 | 100 | 0.94s | 0.0000 | 516ms |
+| directory | 100 | 100 | 100 | 100 | 1.27s | 0.0000 | 40ms |
+| collection | 98 | 100 | 100 | 100 | 0.78s | 0.0916 | 24ms |
+| pattern | 95 | 100 | 100 | 100 | 0.78s | 0.0001 | 270ms |
+| editor | 93 | 100 | 100 | 66 | 2.46s | 0.0000 | 235ms |
+
+A homepage repeat measured performance 100, LCP 0.92s and TBT 58.5ms versus initial 87/516.5ms TBT; this shared-machine variability is retained in both artifacts, not hidden. Editor is intentionally noindex, explaining its SEO score. The collection-count refinement occurred after this five-page measurement. Live HTTP evidence and crawler-probe limitations are in artifacts/live-readonly-check.json.
+
+## December 11 verified checkpoint
+
+66 unit/integration tests pass, along with 12 browser journeys and the 71-page production build/static checks. The real local D1 referral flow passes after migration 0005. Optional analytics were tested in a separate opt-in build against a stub: no event before consent, safe payload after consent, no URL secrets, and no further events after withdrawal. No data was sent to GA. Evidence: `artifacts/growth-consent-browser.json`; reproduce with `PUBLIC_GROWTH_EVENTS_ENABLED=true BUILD_OUT_DIR=.metrics-testing npm run build`, serve with `ASTRO_TELEMETRY_DISABLED=1 BUILD_OUT_DIR=.metrics-testing npx astro preview --host 127.0.0.1 --port 3005 --ignore-lock`, then `node --import tsx scripts/check-growth-browser.ts`. A first temporary build under /tmp hit Astro's cross-filesystem rename limitation; rerunning in the ignored .metrics-testing directory succeeded. No production configuration was changed.
+
+## Policy/discovery continuation
+
+New tests cover threshold accrual across configuration changes, immutable guest policy, custom invitation limits, invalid settings, rolling qualification-cap rollback, authenticated polling limits and transformed geometry duplication. Browser coverage adds filtering/sorting/pagination and saved-policy disclosure. The first browser run found an ambiguous status test locator after a second live status panel was added; corrected the locator and updated the fixture to include a real policy shape. Final local results: 63 unit/integration tests pass, 12 browser journeys pass, all nine additional axe states have zero violations, and 71 static pages/3,363 links validate. Catalog screenshots at 360/768/1440px pass overflow checks. A stale cap-test expectation (503) was corrected to the intended explicit 429 response and rerun successfully. Local D1 migration 0005 and referral earn/redeem/recover flow passed; this is not hosted deployment verification.
+
+## December 10 referral update (supersedes earlier counts)
+
+Latest referral checkpoint: 57 unit/integration tests pass; 11 Playwright browser journeys pass; nine extra accessibility states have zero axe violations; static checker passes 71 pages/3,363 references. All 27 published geometries validate. npm audit reports zero vulnerabilities. `artifacts/referral-edge.json` records a real local workerd + persisted D1 flow with a synthetic private fixture, recovery and authorization; this is not a hosted or real-owner premium release. Browser referral APIs are mocked and actual PDF generation runs; distinguish these from the local edge checks. Private-import atomic SQL/retry tested with SQLite; the generated import also passed migrations 0001–0005 in a fresh real local D1 database using a synthetic fixture. Lighthouse results in `artifacts/referral-lighthouse.json` are local preview measurements; preview noindex intentionally lowers SEO scores, editor is always noindex. No production performance claim.
+
 # Stainora rebrand verification — December 10, 2026
 
 Current rebrand results: 36 unit/integration tests pass; nine Playwright tests pass, including the exact homepage title, Stainora header/tagline and canonical URL. All nine accessibility states remain free of axe violations. Type checks: zero errors/warnings. All 27 geometry checks pass. Both staging and indexable production builds succeed; 67 HTML pages and 3,084 internal references pass the site checker. The indexable sitemap contains 57 canonical stainora.com URLs. No old GlassPattern branding/domain remains in generated public HTML. Robots references https://stainora.com/sitemap.xml; optional llms.txt and public metadata use Stainora. Local Cloudflare edge checks pass; live DNS, HTTPS and the actual zone redirect have not been verified.
@@ -45,3 +73,17 @@ Actual screenshots are in `docs/screenshots/` and full generated artifacts in `a
 ## Final Stainora measurements and dependency check
 
 The rebranded indexable homepage measured **99 Performance / 100 Accessibility / 100 Best Practices / 100 SEO**, LCP **1.1s**, CLS **0**, TBT **120ms** in a local Lighthouse mobile simulation. Raw report: `artifacts/stainora-lighthouse-mobile.json`. These are local measurements, not live stainora.com results or real-user INP. A fresh npm audit initially identified four moderate transitive findings through css-what; the pinned 8.1.0 override resolves them. Post-fix audit: **zero vulnerabilities**, with SVGO selector integration exercised and the full suite rerun.
+
+## Local mobile Lighthouse — referral checkpoint
+
+Preview build (intentionally noindex), Chromium, simulated mobile defaults. These are lab results, not live-domain/Core Web Vitals field measurements.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| home | 100 | 100 | 100 | 69 | 0.91s | 0.0004 | 39ms |
+| directory | 100 | 100 | 100 | 69 | 1.14s | 0.0000 | 0ms |
+| collection | 100 | 98 | 100 | 69 | 0.76s | 0.0000 | 80ms |
+| pattern | 100 | 100 | 100 | 69 | 0.91s | 0.0001 | 56ms |
+| editor | 98 | 100 | 100 | 66 | 2.27s | 0.0000 | 101ms |
+
+Editor layout reservation reduced observed CLS from 0.748 to 0 and improved performance from 71 to 98. The collection heading-order issue (98 accessibility) was corrected after this measurement; no new score is assumed. An initial pattern audit used an incorrect singular route and returned 404; it was corrected to /patterns/golden-bloom/ and rerun successfully.

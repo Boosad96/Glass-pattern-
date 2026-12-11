@@ -299,5 +299,32 @@
     "area": 8826.83435809779,
     "physicallyTested": false,
     "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "harbor-lantern",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "quiet-sail",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "sunlit-inlet",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
   }
 ]

@@ -1,0 +1,68 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { collections } from '../data/collections';
+---
+
+<Layout
+  title="Stained glass pattern collections"
+  description="Explore curated Stainora stained glass collections by theme. Every listed collection includes at least three existing original, digitally validated free designs."
+>
+  <div class="container">
+    <div class="page-heading">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Collections</span>
+      </nav>
+      <h1>Stained glass pattern collections</h1>
+      <p>
+        Choose a theme, then make its colors your own. Each collection below includes at least three
+        original designs. All currently published designs remain free; digital validation is not
+        physical testing.
+      </p>
+      <label for="collection-search">Find a collection</label>
+      <input class="search-input" id="collection-search" type="search" />
+      <p id="collection-count" role="status">
+        {collections.length} curated collections
+      </p>
+    </div>
+    <div class="pattern-grid">
+      {collections.map((c) => (
+        <article
+          class="collection-entry"
+          data-search={`${c.title} ${c.id} ${c.description}`.toLowerCase()}
+        >
+          <a href={c.url}>
+            <img
+              src={`/patterns/${c.members[0].slug}.svg`}
+              width="300"
+              height="300"
+              loading="lazy"
+              alt={`${c.title}: ${c.members[0].title} pattern preview`}
+            />
+            <h2>{c.title}</h2>
+          </a>
+          <p>{c.description}</p>
+          <p>
+            {c.members.length} free patterns · {c.independentCompositions} independent compositions
+          </p>
+        </article>
+      ))}
+    </div>
+    <p class="quiet-note">
+      New themes stay in development until original designs and useful collection content pass
+      review. We do not publish empty collections to inflate the count.
+    </p>
+  </div>
+  <script>
+    const input = document.getElementById('collection-search') as HTMLInputElement;
+    input.addEventListener('input', () => {
+      let count = 0;
+      document.querySelectorAll<HTMLElement>('.collection-entry').forEach((card) => {
+        card.hidden = !card.dataset.search!.includes(input.value.toLowerCase().trim());
+        if (!card.hidden) count++;
+      });
+      document.getElementById('collection-count')!.textContent = `${count} matching collections`;
+    });
+  </script>
+</Layout>

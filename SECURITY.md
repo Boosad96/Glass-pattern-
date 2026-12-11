@@ -1,3 +1,15 @@
+## December 11 coastal/release continuation
+
+Recovery session issuance now depends on changes() from its own compare-and-swap inside D1.batch, so concurrent requests proposing the same new secret cannot both succeed. Real local D1 concurrency rehearsal passed. Public release metadata uses a strict allowlist rejecting pieces/boundary/arbitrary image URLs; preview images are derived raster PNGs, not cutting SVGs. Public appearance remains copyable; no DRM claim. Rate-counter aggregate queries expose no IP hashes, session IDs or recovery secrets.
+
+## December 10 continuation update
+
+Migration 0005 makes guest reward policy immutable at the database layer, preserving earned terms across environment changes. Award triggers issue one credit only every Nth accepted referral. Qualification caps count successful requests; failed capped requests roll back and do not consume partial progress. Authenticated status/catalog GETs now have bounded polling. Tests cover changed configuration, immutable policy, partial accrual, cap rollback, and polling exhaustion.
+
+## December 10 referral update (supersedes earlier counts)
+
+Referral endpoints enforce same-origin POSTs, bounded JSON, Secure HttpOnly SameSite cookies, hashed secrets, signed session-bound actions, uniqueness/replay prevention, atomic reward/grant triggers and no-store authenticated exact-version downloads. Withdrawal of version approval now blocks downloads even for prior referral entitlements. Tests cover concurrent qualification/redemption, expired tokens, CSRF, quota failure, recovery and unapproved access. Anonymous guests are not verified distinct humans; cookie clearing remains an abuse risk. No Turnstile or private owner-admin API enabled. Read REFERRAL_SYSTEM.md for limits and operational review.
+
 # Security and privacy notes
 ## Controls in this release
 - No payment/analytics/ad secrets in browser bundles or repository. Public catalog has only free geometry and metadata. No premium seeds are included.
@@ -29,3 +41,5 @@ Stainora uses the intended origin https://stainora.com in production configurati
 ## CSS parser advisory remediation
 
 The December 10 audit newly reported css-what selector injection/stack-exhaustion advisories through Astro → SVGO/css-select. An explicit `css-what: 8.1.0` override fixes the affected parser without the npm force-fix downgrade of Astro. This is a transitive major-version override, tested with SVGO selector optimization and the full application build/test suite on Node 24. Keep it pinned until upstream SVGO's dependency range includes a fixed release; review compatibility before removing it. The post-fix dependency audit reports zero vulnerabilities. The application does not accept arbitrary customer SVG markup.
+
+Optional growth events use an allowlist, strict opt-in and explicit consent. They cannot interrupt recovery/exports if the adapter throws. Invitation fragments are removed in the document head without requiring sessionStorage, preventing blocked storage from delaying URL cleanup. An in-memory handoff is consumed by the invite module; no token is added to event fields. The existing owner GA/CMP installation has not been audited or changed.
