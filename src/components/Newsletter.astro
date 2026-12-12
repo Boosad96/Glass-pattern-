@@ -1,0 +1,134 @@
+---
+interface Props {
+  variant?: 'home' | 'pattern' | 'guide';
+}
+const { variant = 'home' } = Astro.props;
+const id = `newsletter-${variant}`;
+---
+
+<section class="newsletter" data-newsletter hidden aria-labelledby={`${id}-title`}>
+  <span class="eyebrow">A LITTLE LIGHT IN YOUR INBOX</span>
+  <h2 id={`${id}-title`}>5 free beginner patterns by email</h2>
+  <p>
+    A small selection from the free library, ready to explore at your own pace. Digitally validated;
+    physical testing unverified.
+  </p>
+  <form>
+    <label for={`${id}-email`}>Email address</label>
+    <input
+      id={`${id}-email`}
+      name="email"
+      type="email"
+      autocomplete="email"
+      maxlength="254"
+      required
+    />
+    <div class="trap" aria-hidden="true">
+      <label for={`${id}-website`}>Leave empty</label>
+      <input id={`${id}-website`} name="website" tabindex="-1" autocomplete="off" />
+    </div>
+    <label class="consent">
+      <input type="checkbox" name="consent" required />{' '}
+      <span>
+        Send me the five free patterns and occasional Stainora pattern emails. I can unsubscribe in
+        every email. <a href="/privacy-policy/">Privacy policy</a>.
+      </span>
+    </label>
+    <button type="submit" class="button">
+      Send my free patterns
+    </button>
+    <p role="status" aria-live="polite" data-newsletter-status></p>
+  </form>
+</section>
+<style>
+  .newsletter {
+    margin: 3rem auto;
+    padding: clamp(1.2rem, 4vw, 2.5rem);
+    max-width: 760px;
+    background: var(--soft);
+    border: 1px solid #80958066;
+    border-radius: 1rem;
+  }
+  .newsletter[hidden] {
+    display: none;
+  }
+  form {
+    display: grid;
+    gap: 1rem;
+  }
+  input[type='email'] {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font: inherit;
+    padding: 0.8rem;
+    border: 1px solid #6e796d;
+    border-radius: 0.4rem;
+  }
+  .consent {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    font-size: 0.95rem;
+  }
+  .consent input {
+    margin-top: 0.3rem;
+    flex-shrink: 0;
+  }
+  .trap {
+    position: absolute;
+    left: -10000px;
+  }
+  button {
+    white-space: normal;
+  }
+</style>
+<script>
+  async function setupNewsletter() {
+    const panels = document.querySelectorAll<HTMLElement>('[data-newsletter]');
+    if (!panels.length) return;
+    try {
+      const response = await fetch('/api/subscribe', { credentials: 'omit', cache: 'no-store' });
+      if (!response.ok || !(await response.json()).configured) return;
+    } catch {
+      return;
+    }
+    panels.forEach((panel) => {
+      panel.hidden = false;
+      const form = panel.querySelector('form')!;
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const button = form.querySelector('button')!;
+        const status = panel.querySelector<HTMLElement>('[data-newsletter-status]')!;
+        if (button.disabled) return;
+        button.disabled = true;
+        status.textContent = 'Sending your request…';
+        const data = new FormData(form);
+        try {
+          const response = await fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: data.get('email'),
+              website: data.get('website'),
+              consent: data.get('consent') === 'on',
+            }),
+          });
+          const result = await response.json();
+          status.textContent = response.ok
+            ? result.message
+            : result.error || 'Please try again later.';
+          if (response.ok) form.reset();
+          if (result.configured === false) {
+            panel.hidden = true;
+          }
+        } catch {
+          status.textContent = 'Unable to connect. Please try again later.';
+        } finally {
+          button.disabled = false;
+        }
+      });
+    });
+  }
+  setupNewsletter();
+</script>

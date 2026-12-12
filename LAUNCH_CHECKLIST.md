@@ -1,3 +1,25 @@
+## Four-phase release checkpoint — December 12
+
+### 1. Ready and independently tested
+
+- Hidden-until-configured newsletter API and three component placements.
+- 24 distinct free compositions, geometry/numbering and 48 PDF exports; six substantial dated guides.
+- Authenticated, atomic deletion with lockout, safe tombstones and other-guest accounting preserved.
+- 88 unit/integration tests; both builds and 112-page link checks pass. See browser artifact and full release report.
+
+### 2. Remaining engineering work
+
+- No implementation blocker within the requested four phases. The chosen provider may require a compatible webhook adapter; no generic endpoint can guarantee arbitrary provider compatibility.
+- Existing GA4/Search Console source integration and earlier 330/110 catalog target remain separate unfinished work.
+- Cloudflare-hosted migration/deletion and real email delivery have not been exercised by this code-only task.
+
+### 3. External requirements that only the owner can complete
+
+- Choose provider, configure and verify double opt-in/delivery/unsubscribe before enabling signup.
+- Review newsletter and deletion legal/privacy copy; selectively merge with Muse's live terms.
+- Muse reconciles migration history including private 0007, applies generic 0008 and deploys matching source while preserving analytics and flags.
+- Physically fabricate/review patterns before any physical-testing claim; keep payments and ads disabled.
+
 ## December 12 audit checkpoint
 
 ### 1. Ready and independently tested

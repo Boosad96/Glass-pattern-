@@ -1,3 +1,4 @@
+import { seasonalPatterns } from '../src/data/seasonal-patterns';
 import { designFamily, legacyVariantFamilies } from '../src/data/design-families';
 import { patterns } from '../src/data/patterns';
 import { collections } from '../src/data/collections';
@@ -26,7 +27,8 @@ const result = {
   draftCollectionThemes: Object.values(plan.themes).flat().length,
   newGeneratedCandidates: 12,
   newlyApprovedCandidates: 0,
-  newHandAuthoredFreeReleases: 3,
+  coastalFreeReleases: 3,
+  newSeasonalFreeReleases: seasonalPatterns.length,
   candidateVisualReview:
     '12 geometric studies inspected; held as repetitive drafts, not distinct published designs',
   duplicateGeometry,

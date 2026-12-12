@@ -1,4 +1,5 @@
 ---
+import Newsletter from '../../components/Newsletter.astro';
 import Layout from '../../layouts/Layout.astro';
 import { guides } from '../../data/guides';
 import { site, absolute } from '../../config/site';
@@ -68,6 +69,13 @@ const { guide: g } = Astro.props;
           instruction. These digital guides do not replace workshop training.
         </p>
       </aside>
+      <h2>Plan your next step</h2>
+      <p>
+        Explore the <a href={`/patterns/${g.image}/`}>{g.image.replaceAll('-', ' ')} pattern</a>,
+        compare designs in the <a href="/patterns/">free library</a>, or use the{' '}
+        <a href="/tools/">planning and printing tools</a>. All patterns are digitally validated;
+        physical testing unverified.
+      </p>
       <h2>Useful references</h2>
       <ul>
         <li>
@@ -107,4 +115,5 @@ const { guide: g } = Astro.props;
         ))}
     </article>
   </div>
+  <Newsletter variant="guide" />
 </Layout>

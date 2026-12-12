@@ -1,3 +1,4 @@
+import { deleteReferralData } from './referral-deletion';
 import { referralAction } from './referral-actions';
 import { accessMode } from '../../src/config/access';
 import {
@@ -15,6 +16,13 @@ import {
 } from './referral-session';
 export async function handleReferrals(request: Request, env: ReferralEnv): Promise<Response> {
   try {
+    const deletionPath =
+      new URL(request.url).pathname.replace(/\/$/, '') === '/api/referrals/delete';
+    if (deletionPath) {
+      requireCondition(env.DB, 503, 'Referral data service unavailable');
+      if (request.method === 'POST') checkOrigin(request, env);
+      return await deleteReferralData(request, env);
+    }
     requireCondition(
       accessMode(env.ACCESS_MODE) === 'FREE_REFERRAL' && env.REFERRALS_ENABLED === 'true' && env.DB,
       503,
@@ -38,9 +46,9 @@ export async function handleReferrals(request: Request, env: ReferralEnv): Promi
       const user = await principal(request, env);
       await limit(request, env, 'read', 60);
       const balance = await env.DB.prepare(
-        'SELECT COALESCE(SUM(delta),0) AS credits FROM reward_ledger WHERE principal_id=?',
+        'SELECT (SELECT COALESCE(SUM(delta),0) FROM reward_ledger WHERE principal_id=?)+(SELECT COALESCE(SUM(amount),0) FROM referral_retained_credits WHERE principal_id=?) AS credits',
       )
-        .bind(user.id)
+        .bind(user.id, user.id)
         .first<{ credits: number }>();
       const entitlements = await env.DB.prepare(
         'SELECT pattern_id,pattern_version,created_at FROM referral_entitlements WHERE principal_id=? AND revoked=0',
@@ -48,14 +56,14 @@ export async function handleReferrals(request: Request, env: ReferralEnv): Promi
         .bind(user.id)
         .all();
       const invites = await env.DB.prepare(
-        "SELECT i.id,i.expires_at,CASE WHEN q.id IS NOT NULL THEN 'qualified' WHEN i.revoked=1 THEN 'rejected' WHEN i.expires_at<=? THEN 'expired' ELSE 'pending' END AS state FROM referral_invites i LEFT JOIN referral_qualifications q ON q.invite_id=i.id WHERE i.inviter_id=? ORDER BY i.created_at DESC LIMIT 50",
+        "SELECT i.id,i.expires_at,CASE WHEN q.id IS NOT NULL THEN 'qualified' WHEN i.retired=1 THEN 'qualified (details removed)' WHEN i.revoked=1 THEN 'rejected' WHEN i.expires_at<=? THEN 'expired' ELSE 'pending' END AS state FROM referral_invites i LEFT JOIN referral_qualifications q ON q.invite_id=i.id WHERE i.inviter_id=? ORDER BY i.created_at DESC LIMIT 50",
       )
         .bind(seconds(), user.id)
         .all();
       const qualified = await env.DB.prepare(
-        'SELECT count(*) AS total FROM referral_qualifications q JOIN referral_invites i ON i.id=q.invite_id WHERE i.inviter_id=?',
+        'SELECT (SELECT count(*) FROM referral_qualifications q JOIN referral_invites i ON i.id=q.invite_id WHERE i.inviter_id=?)+(SELECT count(*) FROM referral_retained_qualifications WHERE principal_id=?) AS total',
       )
-        .bind(user.id)
+        .bind(user.id, user.id)
         .first<{ total: number }>();
       return referralJSON({
         policy: {
@@ -82,6 +90,10 @@ export async function handleReferrals(request: Request, env: ReferralEnv): Promi
         },
         429,
       );
+    if (error instanceof Error && error.message.includes('Deletion ownership unavailable'))
+      return referralJSON({ error: 'Ownership changed. Refresh and try again.' }, 409);
+    if (error instanceof Error && error.message.includes('Guest has already qualified'))
+      return referralJSON({ error: 'This guest has already qualified' }, 409);
     if (error instanceof ReferralError) return referralJSON({ error: error.message }, error.status);
     return referralJSON(
       { error: 'Referral service temporarily unavailable. Your rewards have not been discarded.' },

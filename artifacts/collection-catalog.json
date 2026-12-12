@@ -1,6 +1,6 @@
 {
-  "publishedPatterns": 30,
-  "independentCompositionFamilies": 20,
+  "publishedPatterns": 54,
+  "independentCompositionFamilies": 44,
   "legacyVariantFamilies": [
     [
       "alpine-morning",
@@ -34,19 +34,20 @@
       "spring-wings"
     ]
   ],
-  "publishedFree": 30,
+  "publishedFree": 54,
   "publishedReferralOnly": 0,
   "privateReleaseDeployment": "Not available in this workspace",
-  "validated": 30,
+  "validated": 54,
   "physicallyTested": 0,
-  "publishedDistinctCollections": 8,
+  "publishedDistinctCollections": 14,
   "draftCollectionThemes": 110,
   "newGeneratedCandidates": 12,
   "newlyApprovedCandidates": 0,
-  "newHandAuthoredFreeReleases": 3,
+  "coastalFreeReleases": 3,
+  "newSeasonalFreeReleases": 24,
   "candidateVisualReview": "12 geometric studies inspected; held as repetitive drafts, not distinct published designs",
   "duplicateGeometry": [],
-  "remainingPatternTarget": 310,
-  "remainingCollectionTarget": 102,
+  "remainingPatternTarget": 286,
+  "remainingCollectionTarget": 96,
   "limitations": "Normalized topology deduplication includes quarter turns, reflections and resizing; it does not establish near-duplicate visual distinctness or craft feasibility. Draft themes are not published collections or approved designs."
 }

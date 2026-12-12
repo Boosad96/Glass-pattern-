@@ -62,6 +62,10 @@ export const info = [
         'Google Analytics can process usage information such as page views and browser or device details when measurement runs. Google processes Analytics data under its own privacy terms. Browser privacy controls or content blockers can restrict analytics requests. Deleting local project data does not delete information already processed by an analytics provider. Contact the studio with privacy questions; never send a recovery code.',
       ],
       [
+        'Optional pattern emails — owner/legal review required',
+        'When signup is enabled, your email address and consent record are sent to the selected email provider to confirm your subscription and deliver five existing free beginner patterns and occasional pattern emails. Stainora does not keep an email list in its application database. Short-lived anonymous rate-limit counters protect the form. Your address is never sold. Every email must include an unsubscribe link. The owner must review the selected provider, retention, consent wording and unsubscribe process before enabling this service.',
+      ],
+      [
         'Projects and preferences',
         'Saved projects, favorite pattern IDs and theme preferences are stored in your browser localStorage. They are not sent to our server. Clearing site data removes them. Export a project file if you need a durable backup.',
       ],
@@ -71,7 +75,7 @@ export const info = [
       ],
       [
         'Optional referral participation',
-        'If enabled, the referral program stores random principal IDs, hashed session and recovery secrets, invitations, qualifying requests, credit history and earned access. Secure HttpOnly session cookies expire after 30 days; invitations expire after seven days and action tokens after five minutes. Credit and entitlement history is retained to preserve earned access. Rate limiting uses short-lived hashed IP/time-window keys, not raw IP records; expired keys are cleaned during later requests. Expiry does not automatically erase all database history. Save your recovery code privately. Recovery rotates it and revokes older sessions. Contact the owner for access disputes or deletion; deleting earned-access records removes recovery ability.',
+        'If enabled, the referral program stores random principal IDs, hashed session and recovery secrets, invitations, qualifying requests, credit history and earned access. Secure HttpOnly session cookies expire after 30 days; invitations expire after seven days and action tokens after five minutes. Credit and entitlement history is retained to preserve earned access. Rate limiting uses short-lived hashed IP/time-window keys, not raw IP records; expired keys are cleaned during later requests. Expiry does not automatically erase all database history. Save your recovery code privately. Recovery rotates it and revokes older sessions. For deletion, use the referral dashboard with an active session and current recovery code entered on-site, review the affected counts and type DELETE. Five failed code attempts lock deletion for 15 minutes. Deletion removes sessions, recovery access, credits, entitlements, invitations and associated participation records. Other guests retain earned credits and qualification limits through unlinked contribution records; only an anonymous daily deletion count records the deletion itself. Local files, newsletter subscriptions and separately purchased access are not deleted. Owner/legal review of this flow and retention copy is required before deployment. Never email a recovery code.',
       ],
       [
         'Future payments',

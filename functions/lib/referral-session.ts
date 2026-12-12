@@ -103,7 +103,12 @@ export async function limit(request: Request, env: ReferralEnv, scope: string, m
   const row = await env.DB.prepare(
     'INSERT INTO api_limits(key,count,expires_at,max_allowed,scope) VALUES(?,1,?,?,?) ON CONFLICT(key) DO UPDATE SET count=count+1 RETURNING count',
   )
-    .bind(key, now + 120, maximum, scope)
+    .bind(
+      key,
+      now + 120,
+      maximum,
+      ['session', 'recovery', 'read', 'action'].includes(scope) ? scope : null,
+    )
     .first<{ count: number }>();
   requireCondition(row && row.count <= maximum, 429, 'Please wait a minute before trying again.');
 }

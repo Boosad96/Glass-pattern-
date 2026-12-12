@@ -22,9 +22,9 @@ import { createPDF, tilePlan, transformPoint, papers } from '../src/lib/pdf';
 import { PDFDocument, PDFName, PDFRawStream, decodePDFRawStream } from 'pdf-lib';
 import { writeFile } from 'node:fs/promises';
 describe('original catalog', () => {
-  it('contains 30 stable, digitally validated free pattern files', () => {
-    expect(patterns).toHaveLength(30);
-    expect(new Set(patterns.map((p) => p.slug)).size).toBe(30);
+  it('contains 54 stable, digitally validated free pattern files', () => {
+    expect(patterns).toHaveLength(54);
+    expect(new Set(patterns.map((p) => p.slug)).size).toBe(54);
     for (const p of patterns) {
       expect(validatePattern(p).errors, p.slug).toEqual([]);
       expect(p.pieces.length).toBeGreaterThan(3);

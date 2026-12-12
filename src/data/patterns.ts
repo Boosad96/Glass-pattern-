@@ -1,3 +1,4 @@
+import { seasonalPatterns } from './seasonal-patterns';
 import { designFamily } from './design-families';
 import { coastalPatterns } from './coastal-patterns';
 import type { Pattern, Point, Piece } from '../lib/types';
@@ -549,7 +550,7 @@ export const patterns: Pattern[] = seeds.map(
     };
   },
 );
-patterns.push(...coastalPatterns);
+patterns.push(...coastalPatterns, ...seasonalPatterns);
 // Normalize the outline bounding box to precisely 100 x 100 design units.
 for (const p of patterns) {
   const xs = p.boundary.map((v) => v[0]),
@@ -584,6 +585,26 @@ for (const p of patterns) {
   }
 }
 export const categories = [
+  [
+    'halloween',
+    'Halloween stained glass patterns',
+    'Original pumpkin, ghost and bat panels with broad faceted pieces. Digitally validated; physical testing unverified.',
+  ],
+  [
+    'easter',
+    'Easter stained glass patterns',
+    'A ribbon egg and meadow bunny for spring color experiments. Review all cut shapes at full size.',
+  ],
+  [
+    'animals',
+    'Animal stained glass patterns',
+    'Original woodland and companion-animal panels with simplified polygon details.',
+  ],
+  [
+    'insects',
+    'Insect stained glass patterns',
+    'Broad-winged insect studies for transparent and textured glass.',
+  ],
   ['free', 'All free patterns', 'Original designs, ready for your colors.'],
   [
     'beginner',
@@ -604,7 +625,7 @@ export const categories = [
   [
     'coastal',
     'Coastal stained glass patterns',
-    'Three original coastal panels: a striped lighthouse, a quiet sailboat and a faceted sunlit inlet. Each uses a distinct cut layout at a 300 mm digital screening size. Review framing, long seams and the sailboat mast before fabrication.',
+    'Original coastal panels including a striped lighthouse, a quiet sailboat and a faceted sunlit inlet. Each uses a distinct cut layout at a 300 mm digital screening size. Review framing, long seams and the sailboat mast before fabrication.',
   ],
   ['birds', 'A window into the garden', 'Angular interpretations of familiar garden birds.'],
   ['botanical', 'Bring the outside in', 'Leafy facets, quiet greens and organic rhythms.'],
