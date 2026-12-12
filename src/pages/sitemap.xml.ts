@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 import { site, absolute } from '../config/site';
 import { patterns, categories, indexableCategory, inCategory } from '../data/patterns';
 import { referralPreviews } from '../data/referral-previews';
-import { previewSlug } from '../lib/release-preview';
+import { previewSlug, previewImage } from '../lib/release-preview';
 import { guides } from '../data/guides';
 import { info } from '../data/info';
 export const GET: APIRoute = () => {
@@ -31,6 +31,8 @@ export const GET: APIRoute = () => {
           (p) => path === `/referral-patterns/${previewSlug(p)}/`,
         );
         const category = categories.find((c) => path === `/patterns/${c[0]}/`);
+        const guide = guides.find((g) => path === `/guides/${g.slug}/`);
+        const information = info.find((i) => path === `/${i.slug}/`);
         const members = category
           ? patterns.filter((p) => inCategory(p, category[0]))
           : ['/patterns/', '/collections/', '/pricing/'].includes(path)
@@ -39,13 +41,19 @@ export const GET: APIRoute = () => {
         const modified =
           p?.modified ||
           release?.modified ||
+          guide?.modified ||
+          information?.modified ||
+          (['/', '/pricing/', '/collections/', '/patterns/'].includes(path)
+            ? '2026-12-12'
+            : null) ||
           (members.length
             ? members
                 .map((p) => p.modified)
                 .sort()
                 .at(-1)!
             : site.updated);
-        return `<url><loc>${absolute(path)}</loc><lastmod>${modified}</lastmod>${p ? `<image:image><image:loc>${absolute(`/patterns/${p.slug}.svg`)}</image:loc><image:title>${p.title.replace(/&/g, '&amp;')}</image:title></image:image>` : ''}</url>`;
+        const artwork = p ? `/patterns/${p.slug}.svg` : release ? previewImage(release) : null;
+        return `<url><loc>${absolute(path)}</loc><lastmod>${modified}</lastmod>${artwork ? `<image:image><image:loc>${absolute(artwork)}</image:loc></image:image>` : ''}</url>`;
       })
       .join('')}</urlset>`,
     { headers: { 'Content-Type': 'application/xml' } },

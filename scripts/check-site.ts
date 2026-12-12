@@ -18,7 +18,7 @@ for (const file of files.filter((x) => x.endsWith('.html'))) {
   pages++;
   const html = await readFile(file, 'utf8');
   const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
-  if (/GlassPattern|glasspattern\.pages\.dev/.test(html))
+  if (/GlassPattern|glasspattern\.pages\.dev/i.test(html))
     errors.push(file + ': obsolete public branding');
   if (!title) errors.push(file + ': missing title');
   if (title && titles.has(title)) errors.push(file + ': duplicate title');

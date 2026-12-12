@@ -1,6 +1,11 @@
+import { patterns } from './patterns';
+import { designFamily } from './design-families';
+import { referralPreviews } from './referral-previews';
+const families = new Set(patterns.map((p) => designFamily(p.id))).size;
 export const info = [
   {
     slug: 'about',
+    modified: '2026-12-12',
     headline: 'Made for curious hands & colorful windows.',
     title: 'About Stainora',
     sections: [
@@ -10,7 +15,7 @@ export const info = [
       ],
       [
         'Original by design',
-        'The initial library contains 24 original polygon layouts created for this project. No competitor patterns, proprietary craft books or marketplace artwork were used. All catalog geometry is currently free to download under our pattern license.',
+        `The free library contains ${patterns.length} pattern files representing ${families} independent compositions; some files are variations of a shared design. There are also ${referralPreviews.length} exclusive pattern previews, with access conditions explained on the referral pages. Existing free patterns remain free. These original, AI-assisted digital designs are published with construction notes and a pattern license; no physical fabrication approval is claimed.`,
       ],
       [
         'Clear about what we know',
@@ -24,6 +29,7 @@ export const info = [
   },
   {
     slug: 'contact',
+    modified: '2026-12-12',
     headline: 'Get in touch.',
     title: 'Contact the studio',
     sections: [
@@ -43,12 +49,17 @@ export const info = [
   },
   {
     slug: 'privacy-policy',
+    modified: '2026-12-12',
     headline: 'Your ideas stay yours.',
     title: 'Privacy policy',
     sections: [
       [
         'Current data practices',
-        'This source build keeps advertising and optional analytics disabled. The deployed owner configuration may differ and must have matching disclosures. Optional referral participation uses a pseudonymous guest session; free browsing and ordinary downloads do not require it. Static hosting may process request metadata such as IP address, user agent and timestamp under its own terms. Contact the deployed hosting provider for its current retention policy.',
+        'The production site is configured to use Google Analytics 4 for usage measurement. Advertising and live payments remain disabled. Optional referral participation uses a pseudonymous guest session; free browsing and ordinary downloads do not require it. Static hosting may process request metadata such as IP address, user agent and timestamp under its own terms.',
+      ],
+      [
+        'Analytics on the production site',
+        'Google Analytics can process usage information such as page views and browser or device details when measurement runs. Google processes Analytics data under its own privacy terms. Browser privacy controls or content blockers can restrict analytics requests. Deleting local project data does not delete information already processed by an analytics provider. Contact the studio with privacy questions; never send a recovery code.',
       ],
       [
         'Projects and preferences',
@@ -68,12 +79,13 @@ export const info = [
       ],
       [
         'Your choices and contact',
-        'Delete local browser data to remove preferences. No optional tracking requires consent in this build because it is not enabled. The owner must configure a support address and obtain legal review before public commercial launch. Updated December 8, 2026.',
+        'Delete local browser data to remove saved preferences and projects. For questions about data associated with the referral program or production analytics, use the contact page. Never email a recovery code: it grants access to your rewards. Updated December 12, 2026.',
       ],
     ],
   },
   {
     slug: 'terms',
+    modified: '2026-12-08',
     headline: 'A few clear ground rules.',
     title: 'Terms of use',
     sections: [
@@ -101,12 +113,13 @@ export const info = [
   },
   {
     slug: 'refund-policy',
+    modified: '2026-12-12',
     headline: 'Clear expectations, from the start.',
     title: 'Refund policy',
     sections: [
       [
         'No purchases are currently available',
-        'Every current pattern is free. Production checkout is disabled, so this build does not take money and does not create an active sales contract.',
+        'The free library remains free. Exclusive referral patterns use earned credits when the program is available; credits have no cash value. Production checkout is disabled and no paid purchase is offered.',
       ],
       [
         'Before premium products launch',
@@ -124,6 +137,7 @@ export const info = [
   },
   {
     slug: 'license',
+    modified: '2026-12-08',
     headline: 'Make something. Make it yours.',
     title: 'Pattern license',
     sections: [
@@ -151,6 +165,7 @@ export const info = [
   },
   {
     slug: 'help',
+    modified: '2026-12-08',
     headline: 'A little help at the workbench.',
     title: 'Help & printing',
     sections: [

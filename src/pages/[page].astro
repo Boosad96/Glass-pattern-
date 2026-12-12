@@ -16,7 +16,7 @@ const { page: p } = Astro.props;
         <span>/</span>
         <span>{p.title}</span>
       </nav>
-      <span class="eyebrow">GLASSPATTERN STUDIO</span>
+      <span class="eyebrow">{site.fullName}</span>
       <h1>{p.headline}</h1>
       {p.sections
         .filter((_, i) => !(p.slug === 'contact' && site.contact && i < 2))
@@ -26,6 +26,13 @@ const { page: p } = Astro.props;
             <p>{body}</p>
           </section>
         ))}
+      {p.slug === 'contact' && (
+        <p class="notice">
+          Support will never ask for your private recovery code. Do not email it, include it in a
+          screenshot, or paste it into a support message. Describe the problem using the pattern
+          name, approximate time and error message instead.
+        </p>
+      )}
       {p.slug === 'contact' && site.contact && (
         <p>
           <a href={`mailto:${site.contact}`}>{site.contact}</a>

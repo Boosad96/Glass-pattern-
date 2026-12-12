@@ -1,6 +1,8 @@
 export const guides = [
   {
     slug: 'choosing-your-first-pattern',
+    published: '2026-12-08',
+    modified: '2026-12-08',
     title: 'Small beginnings, beautiful results.',
     subtitle: 'How to choose your first stained glass pattern',
     description:
@@ -28,6 +30,8 @@ export const guides = [
   },
   {
     slug: 'print-actual-size',
+    published: '2026-12-08',
+    modified: '2026-12-08',
     title: 'Your pattern, at just the right size.',
     subtitle: 'How to print a stained glass pattern at 100%',
     description:
@@ -59,6 +63,8 @@ export const guides = [
   },
   {
     slug: 'choosing-a-palette',
+    published: '2026-12-08',
+    modified: '2026-12-08',
     title: 'Colors that feel like you.',
     subtitle: 'A practical stained glass color-planning guide',
     description:
@@ -86,6 +92,8 @@ export const guides = [
   },
   {
     slug: 'reading-a-pattern',
+    published: '2026-12-08',
+    modified: '2026-12-08',
     title: 'Read the lines before you cut.',
     subtitle: 'Understanding a stained glass pattern',
     description:
@@ -113,6 +121,8 @@ export const guides = [
   },
   {
     slug: 'resizing-patterns',
+    published: '2026-12-08',
+    modified: '2026-12-08',
     title: 'Give your idea the right proportions.',
     subtitle: 'Resize patterns without losing scale',
     description:
@@ -140,6 +150,8 @@ export const guides = [
   },
   {
     slug: 'numbering-and-materials',
+    published: '2026-12-08',
+    modified: '2026-12-08',
     title: 'A place for every little piece.',
     subtitle: 'Numbering patterns and estimating glass',
     description:
@@ -167,6 +179,8 @@ export const guides = [
   },
   {
     slug: 'geometric-patterns',
+    published: '2026-12-08',
+    modified: '2026-12-08',
     title: 'The quiet beauty of a good line.',
     subtitle: 'Choosing geometric stained glass designs',
     description:
@@ -194,6 +208,8 @@ export const guides = [
   },
   {
     slug: 'tiled-printing',
+    published: '2026-12-08',
+    modified: '2026-12-08',
     title: 'A bigger idea, one sheet at a time.',
     subtitle: 'Assembling tiled stained glass PDFs',
     description:

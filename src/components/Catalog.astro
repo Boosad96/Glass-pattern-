@@ -85,7 +85,7 @@ const { title, description, items, category = 'all' } = Astro.props;
       <input id="favorites-only" type="checkbox" /> My favorites
     </label>
     <span class="catalog-count" role="status" id="catalog-count">
-      {items.length} original designs · all free
+      {items.length} pattern files · all free
     </span>
   </div>
   <section class="catalog-section" aria-label="Pattern results">
@@ -211,7 +211,7 @@ const { title, description, items, category = 'all' } = Astro.props;
       el.hidden = i < (page - 1) * pageSize || i >= page * pageSize;
     });
     document.querySelector('#catalog-count')!.textContent =
-      `${matches.length} original design${matches.length === 1 ? '' : 's'} · all free`;
+      `${matches.length} pattern file${matches.length === 1 ? '' : 's'} · all free`;
     document.querySelector<HTMLElement>('#no-results')!.hidden = matches.length > 0;
     document.querySelector<HTMLElement>('#catalog-pagination')!.hidden = pages < 2;
     document.querySelector('#catalog-page')!.textContent = `Page ${page} of ${pages}`;
