@@ -1,3 +1,14 @@
+## December 12 referral package status
+
+### Ready and independently tested
+- Three exclusive previews with private definitions and numbered 0007 import prepared; digital checks, local transactional import/protected access and 70 unit/integration + 15 browser tests passed. See REFERRAL_LAUNCH_HANDOFF.md.
+
+### Remaining engineering work
+- Catalog expansion remains incomplete. Muse's GA4/Search Console/acquireLicensePage wiring still needs a separate repository integration PR; preserve the existing local deployment wiring meanwhile.
+
+### External requirements that only the owner can complete
+- Reviewed/published referral terms, monitored support contact, private package transfer to Muse, free production D1 provisioning and migration, secure production configuration and live acceptance loop. Physical testing is unverified; never claim it. Muse owns Direct Upload and DNS is unchanged.
+
 # Launch checklist
 
 ## 1. Ready and independently tested

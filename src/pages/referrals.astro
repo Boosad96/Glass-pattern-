@@ -13,7 +13,7 @@ import { previewSlug, previewImage } from '../lib/release-preview';
       <a href="/referral-terms/">Read the conditions and limits</a> before creating an invitation.
     </p>
     {referralPreviews.length > 0 && (
-      <section aria-label="Reviewed pattern previews">
+      <section aria-label="Reviewed pattern previews" class="release-previews">
         <h2>Choose a pattern</h2>
         {referralPreviews.map((p) => (
           <a href={`/referral-patterns/${previewSlug(p)}/`}>
@@ -24,7 +24,11 @@ import { previewSlug, previewImage } from '../lib/release-preview';
               loading="lazy"
               alt={`${p.title} preview`}
             />
-            {p.title} · {p.pieceCount} pieces · {p.difficulty}
+            <strong>{p.title}</strong>
+            <span>
+              {p.pieceCount} pieces · {p.difficulty}
+            </span>
+            <small>Digitally validated; not physically tested.</small>
           </a>
         ))}
       </section>
@@ -311,3 +315,25 @@ import { previewSlug, previewImage } from '../lib/release-preview';
     });
   </script>
 </Layout>
+
+<style>
+  .release-previews {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .release-previews h2 {
+    grid-column: 1 / -1;
+  }
+  .release-previews a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    text-decoration: none;
+  }
+  .release-previews img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.8rem;
+  }
+</style>
