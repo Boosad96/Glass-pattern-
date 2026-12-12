@@ -1,0 +1,122 @@
+<section aria-labelledby="delete-title">
+  <h2 id="delete-title">Delete your referral data</h2>
+  <p>
+    This permanently removes your referral access. Keep any files you want on your own device first.
+    Support never requests your recovery code; enter it only in this on-site form.
+  </p>
+  <button id="review-deletion" class="button secondary">
+    Review data to delete
+  </button>
+  <p id="deletion-status" role="status" aria-live="polite"></p>
+  <form id="deletion-form" hidden>
+    <p id="deletion-summary"></p>
+    <p id="deletion-warning"></p>
+    <label for="delete-recovery">Current recovery code</label>
+    <input
+      id="delete-recovery"
+      type="password"
+      autocomplete="off"
+      spellcheck="false"
+      required
+      pattern="[a-f0-9]{64}"
+    />
+    <label for="delete-confirmation">Type DELETE to confirm</label>
+    <input id="delete-confirmation" autocomplete="off" required pattern="DELETE" />
+    <button class="button" type="submit">
+      Permanently delete referral data
+    </button>
+  </form>
+</section>
+<style>
+  section {
+    margin-block: 2rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  form:not([hidden]) {
+    display: grid;
+    gap: 0.8rem;
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0.8rem;
+    font: inherit;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+  }
+  button {
+    white-space: normal;
+  }
+</style>
+<script>
+  const review = document.querySelector<HTMLButtonElement>('#review-deletion')!;
+  const form = document.querySelector<HTMLFormElement>('#deletion-form')!;
+  const status = document.querySelector<HTMLElement>('#deletion-status')!;
+  review.addEventListener('click', async () => {
+    review.disabled = true;
+    form.hidden = true;
+    try {
+      const response = await fetch('/api/referrals/delete', { cache: 'no-store' });
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error || 'Unable to load deletion details.');
+      document.querySelector('#deletion-summary')!.textContent =
+        `Delete ${result.counts.sessions} session(s), ${result.counts.credits} credit(s), ${result.counts.entitlements} entitlement(s) and ${result.counts.invitations} invitation(s).`;
+      document.querySelector('#deletion-warning')!.textContent = result.warning;
+      form.hidden = false;
+      status.textContent = 'Review these details. All records present when you confirm will be removed; counts may change. Deletion cannot be undone.';
+      document.querySelector<HTMLInputElement>('#delete-recovery')!.focus();
+    } catch (e) {
+      status.textContent = e instanceof Error ? e.message : 'Unable to load details.';
+    } finally {
+      review.disabled = false;
+    }
+  });
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button')!;
+    if (button.disabled) return;
+    button.disabled = true;
+    const code = document.querySelector<HTMLInputElement>('#delete-recovery')!;
+    const recoveryCode = code.value;
+    code.value = '';
+    try {
+      const response = await fetch('/api/referrals/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          recoveryCode,
+          confirmation: document.querySelector<HTMLInputElement>('#delete-confirmation')!.value,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error || 'Deletion could not be confirmed.');
+      form.reset();
+      form.hidden = true;
+      status.textContent = result.message;
+      // Clear stale credentials and links from this page without touching local projects.
+      document.querySelectorAll<HTMLInputElement>('#recovery,#invite-url').forEach((input) => {
+        input.value = '';
+      });
+      document.querySelector('#invitation-history')?.replaceChildren();
+      document.querySelector('#release')?.replaceChildren();
+      const credits = document.querySelector('#credits');
+      if (credits) credits.textContent = 'Referral data deleted.';
+      const reward = document.querySelector('#reward-status');
+      if (reward) reward.textContent = 'Session deleted. Your old recovery code is invalid.';
+      for (const id of ['whatsapp', 'facebook', 'email']) {
+        const link = document.getElementById(id);
+        link?.removeAttribute('href');
+        if (link) link.hidden = true;
+      }
+    } catch (e) {
+      status.textContent =
+        e instanceof Error
+          ? e.message
+          : 'Unable to connect. Refresh to check your session before retrying.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

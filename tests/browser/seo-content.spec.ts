@@ -5,7 +5,7 @@ test('published specifications, recovery guidance and referral discovery stay co
 }) => {
   await page.goto('/about/');
   await expect(page.locator('main')).toContainText(
-    '30 pattern files representing 20 independent compositions',
+    '54 pattern files representing 44 independent compositions',
   );
   await expect(page.locator('main')).toContainText('3 exclusive pattern previews');
   await expect(page.locator('main')).not.toContainText('GLASSPATTERN');

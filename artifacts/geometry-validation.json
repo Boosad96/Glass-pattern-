@@ -326,5 +326,221 @@
     "area": 10000,
     "physicallyTested": false,
     "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "snowy-fir-grove",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "guiding-star",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "ribbon-bauble",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "crystal-cross",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "doorway-wreath",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "harvest-pumpkin",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "midnight-ghost",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "twilight-bat",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "spring-ribbon-egg",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "meadow-bunny",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "love-letter",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "heart-in-flight",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "cliff-beacon",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "orchard-owl",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "windowsill-cat",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "faithful-friend",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "stillwater-peaks",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "sunflower-stem",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "reed-dragonfly",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "hovering-jewel",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "winter-bell",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "hearth-stocking",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "holly-sprig",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+  },
+  {
+    "id": "woodland-canopy",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "area": 10000,
+    "physicallyTested": false,
+    "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
   }
 ]

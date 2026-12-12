@@ -1,4 +1,5 @@
 ---
+import ReferralDeletion from '../components/ReferralDeletion.astro';
 import Layout from '../layouts/Layout.astro';
 import { referralPreviews } from '../data/referral-previews';
 import { previewSlug, previewImage } from '../lib/release-preview';
@@ -105,6 +106,7 @@ import { previewSlug, previewImage } from '../lib/release-preview';
     <p>
       <a href="/patterns/">Browse free patterns</a> · <a href="/editor/">Open studio</a>
     </p>
+    <ReferralDeletion />
   </article>
   <style>
     section {

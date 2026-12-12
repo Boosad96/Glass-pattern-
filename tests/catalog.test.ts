@@ -40,7 +40,7 @@ it('does not inflate originality or index collections made from minor legacy var
   expect(isIndependentPattern('blue-hour')).toBe(false);
   expect(isIndependentPattern('alpine-morning')).toBe(true);
   expect(indexableCategory('mountains')).toBe(false);
-  expect(indexableCategory('birds')).toBe(false);
+  expect(indexableCategory('birds')).toBe(true);
   expect(indexableCategory('coastal')).toBe(true);
   expect(patterns.some((p) => p.id === 'blue-hour' && p.free)).toBe(true);
 });

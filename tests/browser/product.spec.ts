@@ -422,10 +422,13 @@ test('catalog filters, real-data sorting and pagination preserve free discovery'
   page,
 }) => {
   await page.goto('/patterns/');
-  await expect(page.locator('#catalog-page')).toHaveText('Page 1 of 3');
+  await expect(page.locator('#catalog-page')).toHaveText('Page 1 of 5');
   await expect(page.locator('#pattern-results > div:visible')).toHaveCount(12);
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(page.locator('#catalog-page')).toHaveText('Page 2 of 3');
+  for (let n = 2; n <= 5; n++) {
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await expect(page.locator('#catalog-page')).toHaveText('Page ' + n + ' of 5');
+    await expect(page.locator('#pattern-results > div:visible')).toHaveCount(n === 5 ? 6 : 12);
+  }
   await page.locator('#pattern-difficulty').selectOption('Beginner');
   await page.locator('#pattern-pieces').selectOption('12');
   await page.locator('#pattern-sort').selectOption('pieces');
@@ -455,8 +458,8 @@ test('new coastal collection exposes distinct free designs and generates real PD
   page,
 }) => {
   await page.goto('/patterns/coastal/');
-  await expect(page.locator('#pattern-results > div:visible')).toHaveCount(3);
-  for (const id of ['harbor-lantern', 'quiet-sail', 'sunlit-inlet']) {
+  await expect(page.locator('#pattern-results > div:visible')).toHaveCount(4);
+  for (const id of ['harbor-lantern', 'quiet-sail', 'sunlit-inlet', 'cliff-beacon']) {
     await page.goto('/editor/?pattern=' + id);
     await page.getByRole('tab', { name: 'Download', exact: true }).click();
     const download = page.waitForEvent('download');

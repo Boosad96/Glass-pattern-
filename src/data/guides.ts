@@ -1,3 +1,4 @@
+import { workshopGuides } from './workshop-guides';
 export const guides = [
   {
     slug: 'choosing-your-first-pattern',
@@ -235,4 +236,5 @@ export const guides = [
       ],
     ],
   },
+  ...workshopGuides,
 ] as const;

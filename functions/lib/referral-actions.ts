@@ -167,9 +167,9 @@ export async function referralAction(request: Request, env: ActionEnv, path: str
       return referralJSON({ unlocked: true, redeemed: false });
     }
     const balance = await env.DB.prepare(
-      'SELECT COALESCE(SUM(delta),0) AS credits FROM reward_ledger WHERE principal_id=?',
+      'SELECT (SELECT COALESCE(SUM(delta),0) FROM reward_ledger WHERE principal_id=?)+(SELECT COALESCE(SUM(amount),0) FROM referral_retained_credits WHERE principal_id=?) AS credits',
     )
-      .bind(user.id)
+      .bind(user.id, user.id)
       .first<{ credits: number }>();
     requireCondition(
       balance && balance.credits > 0,

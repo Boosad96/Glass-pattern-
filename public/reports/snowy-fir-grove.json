@@ -1,0 +1,9 @@
+{
+  "id": "snowy-fir-grove",
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "area": 10000,
+  "physicallyTested": false,
+  "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic."
+}
