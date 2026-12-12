@@ -1,3 +1,7 @@
+## December 12 audit update
+
+See [SEO audit](SEO_AUDIT_REPORT.md) and [Muse handoff](MUSE_SEO_HANDOFF.md) for verified results and current production constraints. Live terms must stop requesting recovery codes; the repository draft must not replace Muse's published terms. No production configuration or private pattern data was changed. Physical testing remains unverified.
+
 ## December 11 coastal/release continuation
 
 Recovery session issuance now depends on changes() from its own compare-and-swap inside D1.batch, so concurrent requests proposing the same new secret cannot both succeed. Real local D1 concurrency rehearsal passed. Public release metadata uses a strict allowlist rejecting pieces/boundary/arbitrary image URLs; preview images are derived raster PNGs, not cutting SVGs. Public appearance remains copyable; no DRM claim. Rate-counter aggregate queries expose no IP hashes, session IDs or recovery secrets.

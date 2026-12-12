@@ -1,3 +1,15 @@
+## December 12, 2026 — independent live SEO and trust audit
+
+This checkpoint supersedes older deployment observations below. Muse has published the coastal pages and exclusive previews. Production is Muse-owned Direct Upload; GitHub changes do not deploy. DNS, www rules, analytics configuration, D1, referral flags, payments and advertisements were not changed.
+
+Audited 109 URLs, including all 52 sitemap URLs (200, observable indexability and self-canonicals). Compared raw and rendered content on 16 routes and checked mobile/desktop layouts. Search-agent probes returned matching public content; these are user-agent simulations, not verified crawler logs or proof of indexing. No ranking, traffic, keyword-volume or AI-citation claim is made.
+
+Fixed source branding/catalog facts, misleading analytics disclosure, exclusive preview discovery, guide date consistency, pattern breadcrumbs and public preview image sitemap entries. Preserved the production license-acquisition URL. Added regression tests; no private geometry or SQL is included. The live terms request a recovery code by email: Muse must remove that instruction using MUSE_SEO_HANDOFF.md, preserving its published terms instead of replacing them with the repo draft. Authenticated deletion and actual consent/legal review remain outstanding.
+
+Validation: 70 unit/integration tests and 17 browser tests passed; default and indexable production builds passed, each with 78 HTML pages and 3,711 checked references, zero errors. All eight guide visible/schema/sitemap dates match. Audit report HTML passed desktop/mobile rendering checks. Live mobile Lighthouse diagnostic: performance 89, accessibility 100, best practices 92, SEO 100; LCP 1,732 ms, CLS 0, TBT 404 ms. Analytics was blocked locally and Chrome certificate errors bypassed for inspection, so this is not a full-runtime or real-user measurement. Field-data API returned 429; no field CWV result is claimed.
+
+Audit methodology: Jake Ward's SEO audit skill at commit 3e237f2f0303a9a45b6d17c0982b524eb9768056, with intentional noindex and Cloudflare email protection false positives excluded. 102 checks evaluated; remaining checks explicitly partial, blocked, untested or not applicable in the report registry. Full reports and screenshots are delivered separately; see SEO_AUDIT_REPORT.md and MUSE_SEO_HANDOFF.md. Source changes await Muse's selective deployment with live GA4/Search Console wiring preserved.
+
 ## December 11 coastal/release continuation
 
 Live unauthenticated probes found the expected public canonical host, robots and sitemap. Search crawler user-agent probes returned 200; this is not proof of verified-source crawler accessibility or dashboard configuration. Private geometry stays outside public previews. Existing training-crawler preferences remain unchanged. Generic Python requests returned 403; no bypass attempted.

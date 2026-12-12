@@ -1,3 +1,24 @@
+## December 12 audit checkpoint
+
+### 1. Ready and independently tested
+
+- Source SEO/trust fixes; 70 unit/integration and 17 browser tests pass.
+- Default and indexable builds, 78 HTML pages/3,711 references, pass.
+- Live public crawl/render evidence and downloadable audit reports prepared.
+
+### 2. Remaining engineering work
+
+- Authenticated data deletion workflow; never collect recovery codes by email.
+- Merge actual GA4/Search Console environment integration separately; preserve Muse's working patch meanwhile.
+- Complete original catalog expansion; no claim that 330 originals/110 collections is finished.
+
+### 3. External requirements that only the owner can complete
+
+- Muse selectively deploys changes and patches its published referral terms using MUSE_SEO_HANDOFF.md.
+- Verify privacy/consent/retention, monitored support, legal terms and live referral operations.
+- Confirm dashboard certificate state, real search indexing and field performance; no DNS changes made here.
+- Payments and ads remain disabled pending genuine approval.
+
 ## December 12 referral package status
 
 ### Ready and independently tested

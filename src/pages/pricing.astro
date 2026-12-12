@@ -1,11 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { patterns } from '../data/patterns';
+import { referralPreviews } from '../data/referral-previews';
+import { previewImage, previewSlug } from '../lib/release-preview';
 ---
 
 <Layout
   title="Free access & referral unlocks"
-  description="All existing Stainora free patterns remain free. New purchases are suspended while a reviewed referral access program is prepared."
+  description="Compare Stainora's free pattern downloads and exclusive referral previews. Existing free patterns stay free; qualifying invitations can earn unlock credits when enabled."
 >
   <article class="prose container">
     <h1>Create freely. Keep what you unlock.</h1>
@@ -23,9 +25,9 @@ import { patterns } from '../data/patterns';
     </p>
     <h2>Referral access, when available</h2>
     <p>
-      The proposed default is one qualifying new-guest referral for one pattern credit. Only
-      explicitly reviewed private releases can be unlocked. There are currently no published
-      referral releases in this source catalog.
+      The default is one qualifying new-guest referral for one pattern credit. One credit unlocks
+      one eligible pattern version. Your dashboard shows your saved rules, current availability and
+      limits. Only reviewed private releases can be unlocked.
     </p>
     <p>
       A visit or pressing Share never earns credit. The friend must request a free-pattern download
@@ -34,6 +36,33 @@ import { patterns } from '../data/patterns';
     </p>
     <a href="/referrals/">Referral status and recovery</a> ·{' '}
     <a href="/referral-terms/">Program terms</a>
+    {referralPreviews.length > 0 && (
+      <section id="referral-previews" aria-labelledby="exclusive-heading">
+        <h2 id="exclusive-heading">Explore exclusive pattern previews</h2>
+        <p>
+          These {referralPreviews.length} previews are public. Full pattern definitions require an
+          eligible unlock when the referral service is available. All are digitally validated;
+          physical testing is unverified.
+        </p>
+        <div class="exclusive-grid">
+          {referralPreviews.map((p) => (
+            <a href={`/referral-patterns/${previewSlug(p)}/`}>
+              <img
+                src={previewImage(p)}
+                width="800"
+                height="800"
+                loading="lazy"
+                alt={`${p.title} exclusive pattern preview`}
+              />
+              <strong>{p.title}</strong>
+              <span>
+                {p.pieceCount} pieces · {p.widthMM} × {p.heightMM} mm
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
     <h2>No surprise paywall</h2>
     <p>
       Existing free designs stay free. See the <a href="/license/">pattern license</a> and{' '}
@@ -41,3 +70,22 @@ import { patterns } from '../data/patterns';
     </p>
   </article>
 </Layout>
+
+<style>
+  .exclusive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+  }
+  .exclusive-grid a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+  .exclusive-grid img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+</style>

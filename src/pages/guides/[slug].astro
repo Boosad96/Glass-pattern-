@@ -16,8 +16,8 @@ const { guide: g } = Astro.props;
     '@type': 'Article',
     headline: g.subtitle,
     description: g.description,
-    datePublished: site.updated,
-    dateModified: site.updated,
+    datePublished: g.published,
+    dateModified: g.modified,
     author: { '@type': 'Organization', name: site.fullName, url: absolute('/about/') },
     image: absolute(`/patterns/${g.image}.svg`),
     mainEntityOfPage: absolute(`/guides/${g.slug}/`),
@@ -36,7 +36,16 @@ const { guide: g } = Astro.props;
       <h1>{g.title}</h1>
       <p class="lead">{g.description}</p>
       <p class="fine-print">
-        By Stainora · Updated December 8, 2026 · Digital design guidance
+        By Stainora · Updated{' '}
+        <time datetime={g.modified}>
+          {new Date(g.modified + 'T00:00:00Z').toLocaleDateString('en-US', {
+            month: 'long',
+            day: 'numeric',
+            year: 'numeric',
+            timeZone: 'UTC',
+          })}
+        </time>{' '}
+        · Digital design guidance
       </p>
       <img
         src={`/patterns/${g.image}.svg`}

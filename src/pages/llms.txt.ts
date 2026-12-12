@@ -7,10 +7,11 @@ export const GET: APIRoute = () =>
 
 Design. Color. Create.
 
-Original stained glass patterns and a browser-based color planner. All ${patterns.length} public patterns are free and digitally validated, not physically tested. Geometry checks do not establish fabrication safety. No account is required for free downloads; PDF, SVG and PNG generation runs locally.
+Original stained glass patterns and a browser-based color planner. The ${patterns.length} pattern files in the free library are digitally validated, not physically tested. Geometry checks do not establish fabrication safety. No account is required for free downloads; PDF, SVG and PNG generation runs locally.
 
 - [Pattern library](${absolute('/patterns/')})
 - [Printing and construction guides](${absolute('/guides/')})
+- [Exclusive previews and access conditions](${absolute('/pricing/')})
 - [License](${absolute('/license/')})
 - [About the publisher](${absolute('/about/')})
 
