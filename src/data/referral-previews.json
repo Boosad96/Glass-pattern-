@@ -1,1 +1,44 @@
-[]
+[
+  {
+    "id": "vesper-rose",
+    "version": 1,
+    "title": "Vesper rose",
+    "description": "An eight-petal rose surrounds a single amber heart, framed by alternating deep teal and sea-green glass. Broad faceted petals make a quiet, symmetrical window panel. Digitally validated; physical testing unverified.",
+    "difficulty": "Intermediate",
+    "widthMM": 300,
+    "heightMM": 300,
+    "pieceCount": 17,
+    "license": "Personal and small-scale handmade use; no redistribution of digital files.",
+    "validation": "Digitally validated",
+    "physicallyTested": false,
+    "modified": "2026-12-12"
+  },
+  {
+    "id": "alpine-pass",
+    "version": 1,
+    "title": "Alpine pass",
+    "description": "An offset snow-capped summit rises above a widening glacial river. Fifteen individually colored facets separate snow, shaded rock, foothills and foreground water. Digitally validated; physical testing unverified.",
+    "difficulty": "Intermediate",
+    "widthMM": 300,
+    "heightMM": 300,
+    "pieceCount": 15,
+    "license": "Personal and small-scale handmade use; no redistribution of digital files.",
+    "validation": "Digitally validated",
+    "physicallyTested": false,
+    "modified": "2026-12-12"
+  },
+  {
+    "id": "ruby-tulip",
+    "version": 1,
+    "title": "Ruby tulip",
+    "description": "A ruby and blush tulip opens above two angular green leaves. The split blossom and cream-and-mist background give the botanical panel a restrained Art Deco character. Digitally validated; physical testing unverified.",
+    "difficulty": "Intermediate",
+    "widthMM": 300,
+    "heightMM": 300,
+    "pieceCount": 14,
+    "license": "Personal and small-scale handmade use; no redistribution of digital files.",
+    "validation": "Digitally validated",
+    "physicallyTested": false,
+    "modified": "2026-12-12"
+  }
+]

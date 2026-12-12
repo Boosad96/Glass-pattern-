@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-12",
+  "scope": "Private package rehearsed locally; production not activated",
+  "patterns": [
+    {
+      "id": "vesper-rose",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "area": 10000,
+      "physicallyTested": false,
+      "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic.",
+      "labelsInside": true,
+      "reviewer": "Codex AI digital review; not human craft approval",
+      "screeningWidthMM": 300
+    },
+    {
+      "id": "alpine-pass",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "area": 10000,
+      "physicallyTested": false,
+      "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic.",
+      "labelsInside": true,
+      "reviewer": "Codex AI digital review; not human craft approval",
+      "screeningWidthMM": 300
+    },
+    {
+      "id": "ruby-tulip",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "area": 10000,
+      "physicallyTested": false,
+      "method": "Closed polygon rings; boolean union/difference; area, intersections, coordinate and angle checks. Width checks are heuristic.",
+      "labelsInside": true,
+      "reviewer": "Codex AI digital review; not human craft approval",
+      "screeningWidthMM": 300
+    }
+  ],
+  "privateImport": {
+    "passed": true,
+    "patterns": 3,
+    "numberedPDFsChecked": 6,
+    "fullDefinitionImportEquality": true,
+    "paidProductsCreated": 0,
+    "conflictingLastDefinitionRollsBackWholeBatch": true,
+    "physicalTesting": "unverified",
+    "reviewer": "Codex AI digital review only"
+  },
+  "localEdge": {
+    "passed": true,
+    "runtime": "Local Cloudflare workerd + persisted local D1; actual Vesper rose private release",
+    "checks": [
+      "secure HttpOnly session cookie",
+      "signed action qualification",
+      "replay rejection",
+      "atomic credit and redemption",
+      "unauthorized download denial",
+      "private cache controls",
+      "recovery rotation and revocation",
+      "concurrent identical recovery retry admits one winner",
+      "paid acquisition suspension"
+    ],
+    "productionVerified": false
+  },
+  "browserTests": 15,
+  "unitIntegrationTests": 70,
+  "reviewLimitations": "No physical testing, human craft approval or legal signoff. Public raster previews may be traced; full definitions and SQL are private."
+}
