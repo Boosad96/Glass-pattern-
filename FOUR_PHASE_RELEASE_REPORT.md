@@ -39,7 +39,9 @@ Owner/Muse: reconcile and apply the generic 0008 migration before deploying matc
 - `npm run verify`: 88 unit/integration tests, TypeScript/Astro checks, geometry/catalog checks and production build pass.
 - Default and indexable builds: 112 HTML pages, 5,824 checked references, zero errors.
 - Indexable sitemap: **88 URLs**, up from 52; three public referral PNG image entries preserved. Public APIs remain excluded. No new private URL or premium geometry published.
-- Browser suite: results recorded in `artifacts/browser-results.json`; new coverage includes all 30 new content pages without JavaScript and mobile forms with stubbed provider/deletion responses. Server behavior is separately exercised using real SQLite.
+- All 22 browser tests passed on the indexable build. Results recorded in `artifacts/browser-results.json`; new coverage includes all 30 new content pages without JavaScript and mobile forms with stubbed provider/deletion responses. Server behavior is separately exercised using real SQLite.
 - Existing category breadcrumbs, self-canonicals and exactly one acquireLicensePage per pattern page preserved. Existing guide dates did not advance.
 - Initial syntax/import errors, legacy pagination and coastal counts, a restricted rate-counter scope and a single-use invitation reopening risk were fixed and covered before final verification. No checker was weakened.
 - No live provider, inbox delivery, unsubscribe, D1/Cloudflare execution or deployment is claimed. Muse owns those checks. No payment, account system, community, affiliate UI, consent-banner change, DNS/certificate work or deploy-workflow change was built.
+
+For a production browser run, set both PUBLIC_INDEXING_ENABLED=true and BUILD_OUT_DIR=.production on the build and on Playwright. An earlier run expected preview robots settings against indexable HTML. A separate editor timeout during a concurrent rebuild cleared on the completed build. The final full run passed without retries.
