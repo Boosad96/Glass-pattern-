@@ -5,6 +5,7 @@ import panels from '../data/premium.json';
 import { prices, displayPrice, paymentPage, type Tier } from '../config/premium';
 import { absolute } from '../config/site';
 
+const automatic = import.meta.env.PUBLIC_ROUTE_B_STAGE === 'live';
 const notes = [
   'A ruby throat, a fan of sunset feathers and two tangerine blossoms. A new cut plan inspired by our homepage hummingbird.',
   'Ten golden eyespots spread around a deep blue silhouette. Try streaky teal glass for the fan.',
@@ -139,12 +140,19 @@ const schema = sets.map(({ id, name, items, note, tier }) => ({
                 <strong>{displayPrice(tier)}</strong>
                 {link ? (
                   <a class="jump" href={link}>
-                    Buy {tier}
+                    {automatic ? 'Buy with email delivery' : 'Buy ' + tier}
                   </a>
                 ) : (
                   <button disabled>Buy · Coming soon</button>
                 )}
               </footer>
+              {automatic && (
+                <p>
+                  <a class="jump" href={`/checkout/route-b/?sku=${id}`}>
+                    Buy with automatic download
+                  </a>
+                </p>
+              )}
             </div>
           </section>
         );
@@ -153,10 +161,16 @@ const schema = sets.map(({ id, name, items, note, tier }) => ({
     <PremiumComparison />
     <section id="delivery">
       <h2>Delivery &amp; FAQ</h2>
+      {automatic && (
+        <p>
+          <strong>Automatic download.</strong> Keep checkout open while Razorpay confirms payment.
+          Save your payment ID. If the ZIP does not arrive, email us below. Please do not pay again.
+        </p>
+      )}
       <p>
-        Pay in INR on a Razorpay Payment Page. Email your payment ID and exact product name to{' '}
-        <strong>boosad.96.abhi@gmail.com</strong>. We’ll verify the payment and manually email your
-        files within 24 hours of your message (IST).
+        For email delivery, pay in INR on a Razorpay Payment Page. Email your payment ID and exact
+        product name to <strong>boosad.96.abhi@gmail.com</strong>. We’ll verify the payment and
+        manually email your files within 24 hours of your message (IST).
       </p>
       <details>
         <summary>What does the Complete Bundle add?</summary>
@@ -192,10 +206,10 @@ const schema = sets.map(({ id, name, items, note, tier }) => ({
       </details>
       <h2>Draft purchase terms</h2>
       <p>
-        One purchase covers the selected digital files for one maker. Keep the payment ID and
-        specify your selection by email. Only the Complete Bundle covers all current premium
-        patterns, future updates and new premium patterns as released. One payment covers these
-        files. No subscription or automatic renewal applies.
+        One purchase covers the selected digital files for one maker. Keep the payment ID. For
+        manual delivery, specify your selection by email. Only the Complete Bundle covers all
+        current premium patterns, future updates and new premium patterns as released. One payment
+        covers these files. No subscription or automatic renewal applies.
       </p>
       <p>
         <b>Personal licence.</b> The same personal licence applies to future bundle releases and

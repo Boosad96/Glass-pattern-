@@ -8,6 +8,10 @@ export PUBLIC_CONTACT_EMAIL=boosad.96.abhi@gmail.com
 export PUBLIC_INDEXING_ENABLED=false
 if [[ "${CF_PAGES_BRANCH:-}" == main ]]; then
   export PUBLIC_INDEXING_ENABLED=true
+  export PUBLIC_ROUTE_B_STAGE=disabled
+  if grep -qx 'ROUTE_B_MODE = "live"' wrangler.toml; then
+    export PUBLIC_ROUTE_B_STAGE=live
+  fi
 fi
 
 npm run build

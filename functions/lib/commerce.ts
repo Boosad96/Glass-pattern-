@@ -46,7 +46,7 @@ class APIError extends Error {
 function assert(condition: unknown, status: number, message: string): asserts condition {
   if (!condition) throw new APIError(status, message);
 }
-async function body(request: Request, max = 4096) {
+export async function body(request: Request, max = 4096) {
   const declared = Number(request.headers.get('content-length') || 0);
   assert(declared <= max, 413, 'Request too large');
   const reader = request.body?.getReader();
@@ -72,7 +72,11 @@ async function body(request: Request, max = 4096) {
   }
   return new TextDecoder().decode(buffer);
 }
-async function provider(env: Env, path: string, init?: RequestInit) {
+export async function provider(
+  env: Pick<Env, 'RAZORPAY_KEY_ID' | 'RAZORPAY_KEY_SECRET'>,
+  path: string,
+  init?: RequestInit,
+) {
   const response = await fetch(`https://api.razorpay.com/v1/${path}`, {
     ...init,
     headers: {
@@ -175,9 +179,14 @@ async function refund(
 export async function handleAPI(request: Request, env: Env): Promise<Response> {
   try {
     const acquisitionPath = new URL(request.url).pathname.replace(/\/$/, '');
-    if (accessMode(env.ACCESS_MODE) !== 'PAID' &&
-        (acquisitionPath === '/api/orders' || acquisitionPath === '/api/products'))
-      return json({error:'New purchases are suspended. Existing purchase recovery remains available.'},503);
+    if (
+      accessMode(env.ACCESS_MODE) !== 'PAID' &&
+      (acquisitionPath === '/api/orders' || acquisitionPath === '/api/products')
+    )
+      return json(
+        { error: 'New purchases are suspended. Existing purchase recovery remains available.' },
+        503,
+      );
     assert(
       ((env.PAYMENTS_MODE === 'test' && env.RAZORPAY_KEY_ID?.startsWith('rzp_test_')) ||
         (env.PAYMENTS_MODE === 'live' &&

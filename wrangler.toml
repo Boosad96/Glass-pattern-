@@ -8,7 +8,7 @@ ACCESS_MODE = "FREE_REFERRAL"
 REFERRALS_ENABLED = "true"
 PAYMENTS_MODE = "disabled"
 SITE_URL = "https://stainora.com"
-ROUTE_B_MODE = "disabled"
+ROUTE_B_MODE = "live"
 ROUTE_B_ORIGIN = "https://stainora.com"
 ROUTE_B_FROM = "downloads@stainora.com"
 
@@ -27,7 +27,7 @@ database_id = "19cbc51a-879c-4906-bb05-9f6f44e6fbfb"
 # Guest checkout flags default to false when absent. Set server variables only after review:
 # PUBLIC_CHECKOUT_ENABLED = "true"
 # LIVE_CHECKOUT_ENABLED = "true" # requires live key, HTTPS SITE_URL and PAYMENTS_MODE=live
-# Route B sandbox only. Production remains on Payment Pages.
+# Isolated test checkout for branch previews.
 # Pages previews share encrypted secrets. Restrict previews to trusted code.
 [env.preview.vars]
 SITE_URL = "https://route-b-auto-download-v1.stainora.pages.dev"
