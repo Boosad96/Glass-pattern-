@@ -48,6 +48,26 @@ const schemas = [
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    {site.analytics && !noindex && !/^\/(?:checkout|sandbox-checkout|invite|referrals|editor)\//.test(path) && (
+      <script is:inline define:vars={{ measurementId: site.analyticsId }}>
+        if (location.origin === 'https://stainora.com') {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', measurementId, {
+            page_location: location.origin + location.pathname,
+            page_referrer: '',
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+          });
+          const tag = document.createElement('script');
+          tag.async = true;
+          tag.referrerPolicy = 'no-referrer';
+          tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+          document.head.appendChild(tag);
+        }
+      </script>
+    )}
     {path === '/invite/' && <script is:inline>
       if (location.hash) {
         window.__stainoraPendingInvite = location.hash.slice(1);
