@@ -1,0 +1,10 @@
+[
+  "CREATE TABLE IF NOT EXISTS rb_orders (\n  provider_id TEXT PRIMARY KEY,\n  receipt TEXT NOT NULL UNIQUE,\n  sku TEXT NOT NULL,\n  amount INTEGER NOT NULL CHECK (amount IN (24900,84900,169900)),\n  email_hash TEXT NOT NULL,\n  payment_id TEXT UNIQUE,\n  state TEXT NOT NULL DEFAULT 'pending' CHECK (state IN ('pending','paid','revoked')),\n  callback_used INTEGER NOT NULL DEFAULT 0,\n  created INTEGER NOT NULL\n)",
+  "CREATE TABLE IF NOT EXISTS rb_limits (\n  bucket TEXT PRIMARY KEY,\n  hits INTEGER NOT NULL,\n  expires INTEGER NOT NULL\n)",
+  "CREATE INDEX IF NOT EXISTS rb_expiry ON rb_limits(expires)",
+  "CREATE TABLE IF NOT EXISTS rb_downloads (\n  provider_id TEXT NOT NULL REFERENCES rb_orders(provider_id),\n  revision TEXT NOT NULL,\n  uses INTEGER NOT NULL,\n  PRIMARY KEY (provider_id,revision)\n)",
+  "CREATE TABLE IF NOT EXISTS rb_tokens (\n  digest TEXT PRIMARY KEY,\n  provider_id TEXT NOT NULL REFERENCES rb_orders(provider_id),\n  expires INTEGER NOT NULL\n)",
+  "CREATE INDEX IF NOT EXISTS rb_token_expiry ON rb_tokens(expires)",
+  "CREATE TABLE IF NOT EXISTS rb_archives (\n  sku TEXT PRIMARY KEY,\n  revision TEXT NOT NULL CHECK(length(revision)=64),\n  bytes INTEGER NOT NULL CHECK(bytes BETWEEN 1 AND 8388608),\n  parts INTEGER NOT NULL CHECK(parts BETWEEN 1 AND 171)\n)",
+  "CREATE TABLE IF NOT EXISTS rb_parts (\n  sku TEXT NOT NULL REFERENCES rb_archives(sku),\n  seq INTEGER NOT NULL CHECK(seq BETWEEN 0 AND 170),\n  content TEXT NOT NULL CHECK(length(content) BETWEEN 1 AND 65536),\n  PRIMARY KEY(sku,seq)\n)"
+]

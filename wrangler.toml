@@ -8,6 +8,14 @@ ACCESS_MODE = "FREE_REFERRAL"
 REFERRALS_ENABLED = "true"
 PAYMENTS_MODE = "disabled"
 SITE_URL = "https://stainora.com"
+ROUTE_B_MODE = "disabled"
+ROUTE_B_ORIGIN = "https://stainora.com"
+ROUTE_B_FROM = "downloads@stainora.com"
+
+[[d1_databases]]
+binding = "ROUTE_B_DB"
+database_name = "stainora-route-b-production"
+database_id = "19cbc51a-879c-4906-bb05-9f6f44e6fbfb"
 
 # Bind only after creating a free D1 database. Never commit actual secrets.
 # [[d1_databases]]
@@ -19,3 +27,18 @@ SITE_URL = "https://stainora.com"
 # Guest checkout flags default to false when absent. Set server variables only after review:
 # PUBLIC_CHECKOUT_ENABLED = "true"
 # LIVE_CHECKOUT_ENABLED = "true" # requires live key, HTTPS SITE_URL and PAYMENTS_MODE=live
+# Route B sandbox only. Production remains on Payment Pages.
+# Pages previews share encrypted secrets. Restrict previews to trusted code.
+[env.preview.vars]
+SITE_URL = "https://route-b-auto-download-v1.stainora.pages.dev"
+ACCESS_MODE = "FREE_ONLY"
+REFERRALS_ENABLED = "false"
+PAYMENTS_MODE = "disabled"
+ROUTE_B_MODE = "test"
+ROUTE_B_ORIGIN = "https://route-b-auto-download-v1.stainora.pages.dev"
+ROUTE_B_FROM = "onboarding@resend.dev"
+
+[[env.preview.d1_databases]]
+binding = "ROUTE_B_DB"
+database_name = "stainora-route-b-test"
+database_id = "4611c6cd-fe78-4590-81cb-c06bb2dfa07a"
