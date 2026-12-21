@@ -9,6 +9,7 @@ Design. Color. Create.
 
 Original stained glass patterns and a browser-based color planner. The ${patterns.length} pattern files in the free library are digitally validated, not physically tested. Geometry checks do not establish fabrication safety. No account is required for free downloads; PDF, SVG and PNG generation runs locally.
 
+- [Premium patterns](${absolute('/premium/')}) — Exclusive AI-assisted glass panels, INR prices and manual email delivery terms.
 - [Pattern library](${absolute('/patterns/')})
 - [Printing and construction guides](${absolute('/guides/')})
 - [Exclusive previews and access conditions](${absolute('/pricing/')})

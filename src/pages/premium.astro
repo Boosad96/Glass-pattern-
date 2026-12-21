@@ -1,0 +1,403 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PremiumComparison from '../components/PremiumComparison.astro';
+import panels from '../data/premium.json';
+import { prices, displayPrice, paymentPage, type Tier } from '../config/premium';
+import { absolute } from '../config/site';
+
+const notes = [
+  'A ruby throat, a fan of sunset feathers and two tangerine blossoms. A new cut plan inspired by our homepage hummingbird.',
+  'Ten golden eyespots spread around a deep blue silhouette. Try streaky teal glass for the fan.',
+  'A flash of persimmon beneath a blush lotus. Pale, rippled glass gives the pond a sense of movement.',
+  'Rose and amber wing panels echo the flowers below. Use dense violet along the edges for contrast.',
+  'An amber moon frames a watchful owl. Pair honey glass with a midnight-blue sky.',
+];
+const sets = [
+  ...panels.map((panel, i) => ({
+    ...panel,
+    items: [panel],
+    tier: 'single' as Tier,
+    note: notes[i],
+  })),
+  {
+    id: 'collection',
+    name: 'Garden Collection',
+    items: panels.slice(0, 4),
+    tier: 'collection' as Tier,
+    note: 'Four daylight panels with matching jewel borders.',
+  },
+  {
+    id: 'bundle',
+    name: 'Complete Bundle',
+    items: panels,
+    tier: 'bundle' as Tier,
+    note: 'All five current premium patterns, plus future updates and new premium patterns as they’re released, at no extra charge.',
+  },
+];
+const art = (id: string) => '/premium-art/' + id + '.webp';
+const schema = sets.map(({ id, name, items, note, tier }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name,
+  description: note,
+  sku: 'premium-' + id,
+  image: items.map((p) => absolute(art(p.id))),
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'INR',
+    price: prices[tier].inr,
+    url: absolute('/premium/#' + id),
+    availability: paymentPage(tier)
+      ? 'https://schema.org/InStock'
+      : 'https://schema.org/OutOfStock',
+  },
+}));
+---
+
+<Layout
+  title="Premium stained glass patterns"
+  description="Explore five exclusive stained glass panels with numbered templates, colour maps and print-ready PDF, SVG and PNG files."
+  image={art('hummingbird')}
+  schema={schema}
+>
+  <div class="edition container">
+    <header class="intro">
+      <div>
+        <small>Stainora &nbsp; / &nbsp; Premium patterns</small>
+        <h1>
+          Garden in
+          <br />
+          <em>coloured light</em>
+        </h1>
+        <p>
+          Five stained glass panels for experienced makers. Follow the hummingbird through a garden
+          of warm blooms, cool water and midnight skies.
+        </p>
+        <a class="jump" href="#singles">
+          Explore the patterns ↓
+        </a>
+        <a href="#delivery">How delivery works</a>
+      </div>
+      <img
+        src={art('hummingbird')}
+        width="720"
+        height="720"
+        alt="Ruby-throated hummingbird hovering between orange flowers in a faceted glass panel"
+        fetchpriority="high"
+      />
+    </header>
+    <section class="contents">
+      <h2>What you get</h2>
+      <p>
+        Each design comes with an A3 PDF cut template and numbered colour guide, a scalable numbered
+        SVG and a 300 dpi PNG. Print at 100% and check the 50 mm line before cutting.
+      </p>
+      <p>
+        AI-assisted artwork. These patterns have not been physically test-cut. Review narrow tips,
+        seams and support with a glassworker before fabrication.
+      </p>
+    </section>
+    <h2 id="singles">Choose your panel</h2>
+    <p>INR billing · USD for reference only · Digital files only</p>
+    <div class="grid">
+      {sets.map(({ name, id, items, note, tier }, i) => {
+        const link = paymentPage(tier);
+        return (
+          <section id={id} class:list={['panel', { wide: i >= 5 }]}>
+            <div class="art">
+              {items.map((p) => (
+                <img
+                  loading="lazy"
+                  width="720"
+                  height="720"
+                  src={art(p.id)}
+                  alt={p.name + ' watermarked preview'}
+                />
+              ))}
+            </div>
+            <div class="copy">
+              <small>
+                0{i + 1} &nbsp; / &nbsp; {tier}
+              </small>
+              <h3>{name}</h3>
+              <p>{note}</p>
+              {items.length > 1 && (
+                <ul>
+                  {items.map((p) => (
+                    <li>
+                      <a href={'#' + p.id}>{p.name}</a> · {p.count} pieces
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p class="spec">
+                Advanced · 270 × 270 mm per panel
+                <br />
+                {items.reduce((a, b) => a + b.count, 0)} pieces total · Personal licence
+              </p>
+              <footer>
+                <strong>{displayPrice(tier)}</strong>
+                {link ? (
+                  <a class="jump" href={link}>
+                    Buy {tier}
+                  </a>
+                ) : (
+                  <button disabled>Buy · Coming soon</button>
+                )}
+              </footer>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+    <PremiumComparison />
+    <section id="delivery">
+      <h2>Delivery &amp; FAQ</h2>
+      <p>
+        Pay in INR on a Razorpay Payment Page. Email your payment ID and exact product name to{' '}
+        <strong>boosad.96.abhi@gmail.com</strong>. We’ll verify the payment and manually email your
+        files within 24 hours of your message (IST).
+      </p>
+      <details>
+        <summary>What does the Complete Bundle add?</summary>
+        <p>
+          Five singles cost ₹1,245. The Complete Bundle also includes future updates and new premium
+          patterns at no extra charge. The Garden Collection includes only the four listed designs.
+        </p>
+        <p>
+          When a new pattern or update appears, email the address above with your original bundle
+          payment ID and the title to request the files. Releases have no fixed schedule.
+        </p>
+      </details>
+      <details>
+        <summary>What if my files haven’t arrived?</summary>
+        <p>
+          Check spam first. After 24 hours, reply to your original message with the payment ID.
+          Never send a card number, password or OTP.
+        </p>
+      </details>
+      <details>
+        <summary>Is the hummingbird in the free library?</summary>
+        <p>
+          The free hummingbird remains available. This edition has a different layout and its own
+          numbered cut lines. All five premium designs are exclusive to this series.
+        </p>
+      </details>
+      <details>
+        <summary>Can I buy a finished panel?</summary>
+        <p>
+          These are digital patterns. Glass, tools, printed copies and finished panels are not
+          included.
+        </p>
+      </details>
+      <h2>Draft purchase terms</h2>
+      <p>
+        One purchase covers the selected digital files for one maker. Keep the payment ID and
+        specify your selection by email. Only the Complete Bundle covers all current premium
+        patterns, future updates and new premium patterns as released. One payment covers these
+        files. No subscription or automatic renewal applies.
+      </p>
+      <p>
+        <b>Personal licence.</b> The same personal licence applies to future bundle releases and
+        updates. Print working copies and make panels for yourself or as gifts. Selling finished
+        work, sharing files, redistribution and resale require separate written permission.
+      </p>
+      <p>
+        <b>Refunds.</b> Email the address above for a duplicate charge, missing delivery or damaged
+        file. We’ll review your payment ID and arrange a replacement or refund as appropriate.
+        Change-of-mind refunds after delivery are limited to those required by law. Statutory rights
+        remain unaffected.
+      </p>
+    </section>
+  </div>
+</Layout>
+<style>
+  .edition {
+    padding-block: 24px 80px;
+    overflow-wrap: anywhere;
+  }
+  .intro {
+    display: grid;
+    gap: 24px;
+    background: radial-gradient(ellipse at 80% 70%, #406b54, transparent 55%), #133d36;
+    color: #fff8e6;
+    padding: clamp(22px, 5vw, 70px);
+    border-radius: 28px;
+    align-items: center;
+  }
+  .intro img {
+    grid-row: 1;
+    width: 100%;
+    max-width: 460px;
+    justify-self: center;
+    height: auto;
+    filter: drop-shadow(0 10px 16px #04191580);
+  }
+  small {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 12px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.04;
+    color: inherit;
+  }
+  h1 {
+    font-size: clamp(42px, 6vw, 84px);
+    margin: 20px 0;
+    letter-spacing: -0.04em;
+  }
+  em,
+  .intro small {
+    color: #ffda96;
+  }
+  .intro p {
+    color: #fff8e6;
+  }
+  .intro a {
+    display: inline-block;
+  }
+  .panel button:disabled {
+    opacity: 1;
+  }
+  .intro a {
+    color: inherit;
+  }
+  .intro .jump,
+  .jump,
+  button {
+    display: inline-block;
+    padding: 12px 18px;
+    border-radius: 30px;
+    background: #ffda96;
+    color: #173d33;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 8px 12px 8px 0;
+  }
+  .contents,
+  #delivery {
+    max-width: 770px;
+    margin: 60px auto;
+    font-size: 17px;
+  }
+  h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    margin: 38px 0 16px;
+  }
+  .grid {
+    display: grid;
+    gap: 20px;
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #deddd2;
+    background: #fffdf8;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .art {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8%;
+    background: radial-gradient(#fff8df, #ebe4d3);
+  }
+  .art img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 6px 5px #36201140);
+  }
+  .wide .art img {
+    width: 27%;
+  }
+  .wide img + img {
+    margin-left: -8%;
+  }
+  .copy {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  h3 {
+    font-size: 30px;
+    margin: 10px 0 0;
+  }
+  .spec {
+    margin-top: auto;
+    color: #455c51;
+  }
+  .panel footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 20px;
+    border-top: 1px solid #ddd;
+    padding-top: 8px;
+  }
+  button {
+    background: #e8eee8;
+    border: none;
+    font-size: 14px;
+    margin-right: 0;
+    cursor: not-allowed;
+  }
+  details {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  @media (min-width: 760px) {
+    .intro {
+      grid-template-columns: 1fr 1fr;
+    }
+    .intro img {
+      grid-area: 1/2;
+    }
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .panel:first-child,
+    .wide {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1060px) {
+    .panel:first-child {
+      display: flex;
+      grid-column: span 2;
+    }
+    .grid {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .panel {
+      grid-column: span 2;
+    }
+    .wide {
+      grid-column: span 3;
+      display: flex;
+    }
+    .wide .art {
+      height: 210px;
+    }
+    .panel:nth-child(4),
+    .panel:nth-child(5) {
+      grid-column: span 3;
+      display: grid;
+      grid-template-columns: 42% 58%;
+    }
+  }
+</style>
