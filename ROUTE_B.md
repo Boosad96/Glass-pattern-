@@ -1,0 +1,48 @@
+# Route B guest checkout • review and test only
+
+This branch is isolated from the public catalogue. Its Pages build guard blocks automatic publication of this branch. Do not merge or deploy before Muse verification and owner approval. Keep the three hosted Payment Pages, INR prices, personal licence, 24-hour manual email fallback and disabled integrated production checkout unchanged.
+
+## How access works
+
+Guest checkout lives at `/checkout/route-b/`. The API accepts only the explicitly configured test origin, test mode and Razorpay test keys. Production hosts are rejected. The legacy payment and referral bindings do not grant these permissions. The guest page uses the existing checkout CSP. Keep it free of analytics and third-party link tracking.
+
+The server looks up the SKU in the premium catalogue, checks that its private ZIP exists, creates an INR order with a random receipt and SKU notes, and stores a keyed email digest. A verified Razorpay signature over the stored order ID and payment ID or a webhook signed over the raw request body initiates reconciliation. Neither signed message alone grants access. Server API reads must confirm the captured payment, checkout email, paid order, identifiers, receipt, SKU, amount, INR currency and zero balance. A unique payment and conditional D1 updates make repeated events converge on one entitlement. A processed refund or positive refunded amount permanently revokes the entire order, including partial refunds. Downloads recheck provider state and atomically consume a ticket and quota. Files already delivered cannot be recalled.
+
+An initial verified browser callback issues one HMAC-signed token. The browser posts it for an immediate attachment. Email recovery also works after a webhook-only capture. The link fragment is removed from browser history before exchange. Only a token digest is stored. Each ticket expires after 15 minutes and works once. The five-download limit is per purchase and R2 object ETag. A failed transfer after redemption still consumes a use. Do not log webhook bodies, email addresses, signatures or links.
+
+Recovery accepts the original email and Razorpay payment ID. The response is the same HTTP 202 for unknown, valid, revoked and throttled requests. Background delivery uses the original email match only, with five requests per IP per ten minutes and three per address per hour. The mailbox is the recovery proof. If email fails, use manual support. Verify the payment, payer email, SKU and refund state in Razorpay before manual delivery.
+
+## Local verification without credentials
+
+Run from the repository root on Node 24.
+
+1. Run `npm ci`, `npm run verify`, and `npm run check:site`.
+2. Run `npx playwright test tests/browser/route-b.spec.ts` with CHROMIUM_PATH set to your installed Chromium. The browser test substitutes a fake checkout script and HTTP responses. The server suite uses SQLite, HMAC verification, and simulated Razorpay, R2 and Resend responses.
+3. Run `npx wrangler pages functions build functions --outfile /tmp/stainora-review.js`. This only compiles.
+4. Run `python3 scripts/route-b-samples.py` to build watermarked test archives under the ignored .preview-fixture/test directory. Never use the private sales archive in test storage.
+
+## Secure test setup after authorization
+
+Use an isolated test service with a fixed HTTPS origin. For local Pages emulation use an ignored .dev.vars in a private checkout and local D1/R2 bindings. For an approved hosted sandbox use that sandbox's Cloudflare Pages Settings → Variables and Secrets, type Secret. Never put credentials in Git, PUBLIC_ variables, browser storage, chat, screenshots or logs.
+
+| Name | Source and destination |
+| --- | --- |
+| ROUTE_B_RAZORPAY_KEY_ID, ROUTE_B_RAZORPAY_KEY_SECRET | Razorpay Dashboard → Test Mode → API Keys. Store as test service secrets. Only the test key ID is returned to Razorpay Checkout. |
+| ROUTE_B_WEBHOOK_SECRET | Independent secret configured on the Razorpay test webhook and as a matching service secret. |
+| ROUTE_B_EMAIL_HMAC_KEY | Independent random key with at least 32 bytes of entropy, stored as a service secret. Rotation needs a buyer lookup migration. |
+| ROUTE_B_RESEND_API_KEY | Resend sending-only API key restricted to the verified sender domain. Store as a service secret. Disable click and open tracking. |
+| ROUTE_B_FROM | Verified Resend sender address in sandbox runtime settings. |
+| ROUTE_B_MODE, ROUTE_B_ORIGIN | Sandbox runtime text values. Use test and the exact HTTPS origin without a trailing slash. Keep production unset. |
+| ROUTE_B_DB | Dedicated sandbox D1 binding. Apply only migrations/0009_route_b.sql to an empty test database. |
+| ROUTE_B_FILES | Dedicated private sandbox R2 binding. Disable public access and custom domains. Upload the seven sample ZIPs with the test/ prefix. Native bindings need no storage API keys. |
+
+If Wrangler manages the sandbox settings, put non-secret bindings and runtime text in the private sandbox configuration. Never edit the production bindings for this test. Protect the sandbox with access controls while allowing Razorpay to reach the signed webhook. Do not use real payment methods or real premium files.
+
+## Provider acceptance checklist
+
+1. Enable automatic capture in Razorpay test mode. Register the sandbox origin plus `/api/route-b/webhook` for payment.captured, order.paid, refund.created and refund.processed. Keep the webhook secret separate from the API secret.
+2. Open the guest page in a clean browser. Use a controlled inbox and Razorpay test method. Check five singles at 24900 paise, collection at 84900 and bundle at 169900. Confirm only the selected archive arrives. Cancel a second checkout and confirm no access.
+3. Close the browser after payment. Confirm webhook delivery and one paid row. Replay the signed event. Recover by original email and payment ID, check inbox delivery and one-use redemption. Test expiry, rate limits, invalid lookup and competing download requests.
+4. Refund in Razorpay test mode. Confirm the row becomes revoked and old links, new recovery and delayed captures cannot restore access.
+5. For future releases rebuild the complete bundle from all premium panels and replace test/bundle.zip with the new sample version. Recover using an older bundle payment. Verify the new ETag has a fresh quota. Keep collection fixed at its four named designs. Singles only receive their own ZIP.
+6. Record redacted evidence for Muse. No live integration is implemented or authorized in this test branch. A separately reviewed production cutover must use isolated production bindings, keys and real archives. Existing hosted Payment Page purchases remain manual and are not imported automatically.

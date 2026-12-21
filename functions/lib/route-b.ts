@@ -1,0 +1,385 @@
+import { body, provider } from './commerce';
+import { hmac, sha256, randomToken, verifySignature, paymentMatches } from './security';
+import { editions } from '../../src/data/route-b';
+
+export interface RouteBEnv {
+  ROUTE_B_MODE: string;
+  ROUTE_B_ORIGIN: string;
+  ROUTE_B_DB: D1Database;
+  ROUTE_B_FILES: R2Bucket;
+  ROUTE_B_RAZORPAY_KEY_ID: string;
+  ROUTE_B_RAZORPAY_KEY_SECRET: string;
+  ROUTE_B_WEBHOOK_SECRET: string;
+  ROUTE_B_EMAIL_HMAC_KEY: string;
+  ROUTE_B_RESEND_API_KEY: string;
+  ROUTE_B_FROM: string;
+}
+type Order = {
+  provider_id: string;
+  receipt: string;
+  sku: string;
+  amount: number;
+  payment_id: string | null;
+  state: 'pending' | 'paid' | 'revoked';
+  email_hash: string;
+};
+type Defer = (job: Promise<void>) => void;
+const headers = {
+  'Cache-Control': 'private, no-store',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+  'X-Robots-Tag': 'noindex, nofollow',
+};
+const json = (value: unknown, status = 200) => Response.json(value, { status, headers });
+const now = () => Math.floor(Date.now() / 1000);
+const paymentId = /^pay_[a-zA-Z0-9]{1,64}$/;
+const orderId = /^order_[a-zA-Z0-9]{1,64}$/;
+const archive = (sku: string) => 'test/' + sku + '.zip';
+const emailValid = (s: string) => s.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(s);
+function requireValid(ok: unknown, status = 400): asserts ok {
+  if (!ok) throw json({ error: 'Request unavailable' }, status);
+}
+function razor(env: RouteBEnv, path: string, init?: RequestInit) {
+  return provider(
+    {
+      RAZORPAY_KEY_ID: env.ROUTE_B_RAZORPAY_KEY_ID,
+      RAZORPAY_KEY_SECRET: env.ROUTE_B_RAZORPAY_KEY_SECRET,
+    },
+    path,
+    init,
+  );
+}
+function edition(id: string) {
+  const item = editions.find((p) => p.id === id);
+  requireValid(item);
+  return item;
+}
+async function limit(env: RouteBEnv, key: string, max: number, period: number) {
+  const db = env.ROUTE_B_DB;
+  const window = Math.floor(now() / period);
+  const hash = await hmac(env.ROUTE_B_EMAIL_HMAC_KEY, key + ':' + window);
+  const row = await db
+    .prepare(
+      `INSERT INTO rb_limits VALUES (?,1,?)
+ ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 RETURNING hits`,
+    )
+    .bind(hash, (window + 1) * period)
+    .first<{ hits: number }>();
+  return !!row && row.hits <= max;
+}
+async function lookup(db: D1Database, id: string) {
+  return db.prepare('SELECT * FROM rb_orders WHERE provider_id=?').bind(id).first<Order>();
+}
+async function create(env: RouteBEnv, sku: string, email: string) {
+  const item = edition(sku);
+  requireValid(emailValid(email));
+  requireValid(await env.ROUTE_B_FILES.head(archive(sku)), 503);
+  const receipt = crypto.randomUUID();
+  const order = await razor(env, 'orders', {
+    method: 'POST',
+    body: JSON.stringify({ amount: item.amount, currency: 'INR', receipt, notes: { sku } }),
+  });
+  requireValid(
+    orderId.test(order.id) &&
+      order.amount === item.amount &&
+      order.currency === 'INR' &&
+      order.receipt === receipt,
+    502,
+  );
+  await env.ROUTE_B_DB.prepare(
+    'INSERT INTO rb_orders(provider_id,receipt,sku,amount,email_hash,created) VALUES(?,?,?,?,?,?)',
+  )
+    .bind(
+      order.id,
+      receipt,
+      sku,
+      item.amount,
+      await hmac(env.ROUTE_B_EMAIL_HMAC_KEY, 'buyer:' + email),
+      now(),
+    )
+    .run();
+  return json({
+    orderId: order.id,
+    keyId: env.ROUTE_B_RAZORPAY_KEY_ID,
+    amount: item.amount,
+    name: item.name,
+  });
+}
+
+// Both callback and webhook converge on the same conditional state transition.
+// A processed refund is terminal even if it is delivered before capture.
+async function reconcile(env: RouteBEnv, order: Order, pid: string, processedRefund = false) {
+  requireValid(paymentId.test(pid) && orderId.test(order.provider_id));
+  if (order.state === 'revoked') return false;
+  const payment = await razor(env, 'payments/' + pid);
+  requireValid(
+    payment.id === pid &&
+      payment.order_id === order.provider_id &&
+      payment.amount === order.amount &&
+      order.amount === edition(order.sku).amount &&
+      payment.currency === 'INR' &&
+      (!order.payment_id || order.payment_id === pid),
+    409,
+  );
+  const db = env.ROUTE_B_DB;
+  if (
+    processedRefund ||
+    payment.status === 'refunded' ||
+    Number(payment.amount_refunded) > 0 ||
+    payment.refund_status === 'partial' ||
+    payment.refund_status === 'full'
+  ) {
+    await db
+      .prepare(
+        "UPDATE rb_orders SET state='revoked',payment_id=? WHERE provider_id=? AND (payment_id IS NULL OR payment_id=?) AND state!='revoked'",
+      )
+      .bind(pid, order.provider_id, pid)
+      .run();
+    return false;
+  }
+  requireValid(
+    typeof payment.email === 'string' &&
+      order.email_hash ===
+        (await hmac(env.ROUTE_B_EMAIL_HMAC_KEY, 'buyer:' + payment.email.trim().toLowerCase())) &&
+      payment.amount_refunded === 0 &&
+      paymentMatches(payment, { ...order, provider_order_id: order.provider_id, currency: 'INR' }),
+    409,
+  );
+  const remote = await razor(env, 'orders/' + order.provider_id);
+  requireValid(
+    remote.id === order.provider_id &&
+      remote.receipt === order.receipt &&
+      remote.notes?.sku === order.sku &&
+      remote.currency === 'INR' &&
+      remote.amount === order.amount &&
+      remote.amount_paid === order.amount &&
+      remote.amount_due === 0 &&
+      remote.status === 'paid',
+    409,
+  );
+  if (order.state === 'pending') {
+    await db
+      .prepare(
+        "UPDATE rb_orders SET state='paid', payment_id=? WHERE provider_id=? AND state='pending'",
+      )
+      .bind(pid, order.provider_id)
+      .run();
+  }
+  const current = await lookup(db, order.provider_id);
+  return current?.state === 'paid' && current.payment_id === pid;
+}
+
+async function webhook(env: RouteBEnv, raw: string, signature: string | null) {
+  requireValid(await verifySignature(env.ROUTE_B_WEBHOOK_SECRET, raw, signature), 401);
+  const { event, payload } = JSON.parse(raw);
+  const refund = event === 'refund.processed' || event === 'refund.created';
+  if (!refund && !['payment.captured', 'order.paid', 'payment.refunded'].includes(event))
+    return json({ ok: true });
+  const entity = payload?.payment?.entity;
+  const pid = refund ? payload?.refund?.entity?.payment_id : entity?.id;
+  requireValid(typeof pid === 'string' && paymentId.test(pid));
+  const payment = refund ? await razor(env, 'payments/' + pid) : entity;
+  requireValid(payment.id === pid);
+  if (!payment.order_id) return json({ ok: true });
+  const order = await lookup(env.ROUTE_B_DB, payment.order_id);
+  if (order) {
+    requireValid(payment.amount === order.amount && payment.currency === 'INR', 409);
+    await reconcile(env, order, pid, event === 'refund.processed' || event === 'payment.refunded');
+  }
+  return json({ ok: true });
+}
+
+async function ticket(env: RouteBEnv, order: Order, callback = false) {
+  // A checkout signature authorizes only the initial link. Subsequent links require email access.
+  const nonce = randomToken();
+  const expires = now() + 900;
+  const signature = await hmac(env.ROUTE_B_EMAIL_HMAC_KEY, 'download:' + nonce + ':' + expires);
+  const token = nonce + '.' + expires + '.' + signature;
+  const db = env.ROUTE_B_DB;
+  const [issued] = await db.batch([
+    db
+      .prepare(
+        `INSERT INTO rb_tokens(digest,provider_id,expires)
+      SELECT ?,provider_id,? FROM rb_orders WHERE provider_id=? AND state='paid'
+      AND (?=0 OR callback_used=0)`,
+      )
+      .bind(await sha256(token), expires, order.provider_id, Number(callback)),
+    db
+      .prepare("UPDATE rb_orders SET callback_used=1 WHERE provider_id=? AND state='paid' AND ?=1")
+      .bind(order.provider_id, Number(callback)),
+  ]);
+  requireValid(issued.meta.changes === 1, 403);
+  return token;
+}
+
+async function recover(env: RouteBEnv, email: string, pid: string) {
+  if (!emailValid(email) || !paymentId.test(pid) || !(await limit(env, 'email:' + email, 3, 3600)))
+    return;
+  const order = await env.ROUTE_B_DB.prepare(
+    "SELECT * FROM rb_orders WHERE payment_id=? AND email_hash=? AND state='paid'",
+  )
+    .bind(pid, await hmac(env.ROUTE_B_EMAIL_HMAC_KEY, 'buyer:' + email))
+    .first<Order>();
+  if (!order || !(await reconcile(env, order, pid))) return;
+  const token = await ticket(env, order);
+  const url = env.ROUTE_B_ORIGIN + '/checkout/route-b/#' + token;
+  const sent = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    redirect: 'error',
+    headers: {
+      Authorization: 'Bearer ' + env.ROUTE_B_RESEND_API_KEY,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: env.ROUTE_B_FROM,
+      to: [email],
+      subject: 'Your Stainora test download',
+      text:
+        'Download ' +
+        edition(order.sku).name +
+        ' (test files only) within 15 minutes. This link works once.\n' +
+        url,
+    }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!sent.ok) throw Error('Mail failed');
+}
+
+async function download(env: RouteBEnv, token: string) {
+  requireValid(
+    typeof token === 'string' && /^[a-f0-9]{64}\.\d{10}\.[a-f0-9]{64}$/.test(token),
+    403,
+  );
+  const [nonce, expires, signature] = token.split('.');
+  requireValid(
+    Number(expires) > now() &&
+      (await verifySignature(
+        env.ROUTE_B_EMAIL_HMAC_KEY,
+        'download:' + nonce + ':' + expires,
+        signature,
+      )),
+    403,
+  );
+  const digest = await sha256(token),
+    db = env.ROUTE_B_DB;
+  const order = await db
+    .prepare(
+      `SELECT o.* FROM rb_orders o JOIN rb_tokens t USING(provider_id)
+ WHERE t.digest=? AND t.expires>? AND o.state='paid'`,
+    )
+    .bind(digest, now())
+    .first<Order>();
+  requireValid(order?.payment_id && (await reconcile(env, order, order.payment_id)), 403);
+  // Always resolve the latest private ZIP, including future releases for bundle owners.
+  const file = await env.ROUTE_B_FILES.get(archive(order.sku));
+  requireValid(file, 503);
+  // D1 batch serializes redemption and quota consumption with refund transitions.
+  const [quota, consumed] = await db.batch([
+    db
+      .prepare(
+        `INSERT INTO rb_downloads(provider_id,revision,uses)
+ SELECT provider_id,?,1 FROM rb_tokens JOIN rb_orders USING(provider_id)
+ WHERE digest=? AND expires>? AND state='paid' AND provider_id=?
+ ON CONFLICT(provider_id,revision) DO UPDATE SET uses=uses+1 WHERE uses<5`,
+      )
+      .bind(file.etag, digest, now(), order.provider_id),
+    db.prepare('DELETE FROM rb_tokens WHERE digest=?').bind(digest),
+  ]);
+  if (quota.meta.changes !== 1 || consumed.meta.changes !== 1) {
+    await file.body.cancel();
+    return json({ error: 'Download unavailable' }, 403);
+  }
+  return new Response(file.body, {
+    headers: {
+      ...headers,
+      'Content-Type': 'application/zip',
+      'Content-Disposition': 'attachment; filename="stainora-' + order.sku + '.zip"',
+    },
+  });
+}
+
+export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Promise<Response> {
+  try {
+    const url = new URL(request.url);
+    const db = env.ROUTE_B_DB;
+    requireValid(
+      env.ROUTE_B_MODE === 'test' &&
+        env.ROUTE_B_ORIGIN === url.origin &&
+        !/(^|\.)stainora\.com$/.test(url.hostname) &&
+        url.hostname !== 'stainora.pages.dev' &&
+        (url.protocol === 'https:' || url.hostname === 'localhost') &&
+        db &&
+        env.ROUTE_B_FILES &&
+        env.ROUTE_B_RAZORPAY_KEY_ID?.startsWith('rzp_test_') &&
+        env.ROUTE_B_RAZORPAY_KEY_SECRET &&
+        env.ROUTE_B_WEBHOOK_SECRET &&
+        env.ROUTE_B_EMAIL_HMAC_KEY?.length >= 32 &&
+        env.ROUTE_B_RESEND_API_KEY &&
+        env.ROUTE_B_FROM,
+      404,
+    );
+    requireValid(request.method === 'POST', 405);
+    const action = url.pathname.slice('/api/route-b/'.length);
+    if (action === 'webhook')
+      return await webhook(
+        env,
+        await body(request, 65536),
+        request.headers.get('x-razorpay-signature'),
+      );
+    requireValid(
+      request.headers.get('origin') === url.origin &&
+        request.headers.get('content-type')?.split(';')[0] === 'application/json',
+      403,
+    );
+    const input = JSON.parse(await body(request));
+    const email = typeof input?.email === 'string' ? input.email.trim().toLowerCase() : '';
+    const pid = typeof input?.paymentId === 'string' ? input.paymentId : '';
+    const ip = request.headers.get('CF-Connecting-IP') || 'local';
+    const recovery = action === 'recover';
+    const allowed = await limit(
+      env,
+      (recovery ? 'recover:' : 'guest:') + ip,
+      recovery ? 5 : 30,
+      600,
+    );
+    if (recovery) {
+      if (allowed)
+        defer(recover(env, email, pid).catch(() => console.error('Route B recovery failed')));
+      return json({ accepted: true }, 202);
+    }
+    requireValid(allowed, 429);
+    if (action === 'create') {
+      await db.batch([
+        db.prepare('DELETE FROM rb_limits WHERE expires<=?').bind(now()),
+        db.prepare('DELETE FROM rb_tokens WHERE expires<=?').bind(now()),
+      ]);
+      return await create(env, input.sku, email);
+    }
+    if (action === 'verify') {
+      requireValid(
+        typeof input.orderId === 'string' &&
+          orderId.test(input.orderId) &&
+          paymentId.test(pid) &&
+          typeof input.signature === 'string',
+      );
+      const order = await lookup(db, input.orderId);
+      requireValid(
+        order &&
+          (await verifySignature(
+            env.ROUTE_B_RAZORPAY_KEY_SECRET,
+            order.provider_id + '|' + pid,
+            input.signature,
+          )),
+        403,
+      );
+      requireValid(await reconcile(env, order, pid), 409);
+      return json({ token: await ticket(env, order, true) });
+    }
+    if (action === 'download') return await download(env, input.token);
+    return json({}, 404);
+  } catch (error) {
+    if (error instanceof Response) return error;
+    if (error instanceof SyntaxError) return json({}, 400);
+    return json({ error: 'Service unavailable' }, 503);
+  }
+}

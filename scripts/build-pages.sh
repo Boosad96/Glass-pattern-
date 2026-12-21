@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# This review branch must never auto-publish a Pages preview.
+if [[ "${CF_PAGES_BRANCH:-}" == route-b-auto-download-v1 ]]; then
+  echo "Route B is under review. Automatic deployment is blocked." >&2
+  exit 1
+fi
 cd "$(dirname "$0")/.."
 
 # Wrangler vars configure Functions. Astro needs these values during the build.
