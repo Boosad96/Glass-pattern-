@@ -349,6 +349,20 @@ async function download(env: RouteBEnv, token: string) {
   });
 }
 
+function bindingFormat(value: unknown, kind: 'id' | 'secret' | 'hmac' | 'webhook') {
+  if (value == null) return 'absent';
+  if (typeof value !== 'string') return 'wrong-type';
+  if (!value.trim()) return 'empty';
+  if (value !== value.trim()) return 'outer-whitespace';
+  if (kind === 'id') {
+    if (value.startsWith('rzp_test_')) return 'test-id';
+    return /^rzp_live_[A-Za-z0-9]+$/.test(value) ? 'live-id' : 'invalid-id';
+  }
+  if (kind === 'secret' && /^rzp_(live|test)_/.test(value)) return 'looks-like-key-id';
+  if (kind === 'hmac' && value.length < 32) return 'too-short';
+  return 'present';
+}
+
 export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Promise<Response> {
   try {
     const url = new URL(request.url);
@@ -358,13 +372,19 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
       url.pathname === '/api/route-b/status' &&
       request.method === 'GET'
     ) {
+      const formats = {
+        ROUTE_B_RAZORPAY_KEY_ID: bindingFormat(env.ROUTE_B_RAZORPAY_KEY_ID, 'id'),
+        ROUTE_B_RAZORPAY_KEY_SECRET: bindingFormat(env.ROUTE_B_RAZORPAY_KEY_SECRET, 'secret'),
+        ROUTE_B_EMAIL_HMAC_KEY: bindingFormat(env.ROUTE_B_EMAIL_HMAC_KEY, 'hmac'),
+        ROUTE_B_WEBHOOK_SECRET: bindingFormat(env.ROUTE_B_WEBHOOK_SECRET, 'webhook'),
+      };
       const checks = {
         ROUTE_B_MODE: env.ROUTE_B_MODE === 'live',
         ROUTE_B_ORIGIN: env.ROUTE_B_ORIGIN === url.origin,
         ROUTE_B_FROM: env.ROUTE_B_FROM === 'downloads@stainora.com',
-        ROUTE_B_RAZORPAY_KEY_ID: env.ROUTE_B_RAZORPAY_KEY_ID?.startsWith('rzp_live_'),
-        ROUTE_B_RAZORPAY_KEY_SECRET: Boolean(env.ROUTE_B_RAZORPAY_KEY_SECRET),
-        ROUTE_B_EMAIL_HMAC_KEY: env.ROUTE_B_EMAIL_HMAC_KEY?.length >= 32,
+        ROUTE_B_RAZORPAY_KEY_ID: formats.ROUTE_B_RAZORPAY_KEY_ID === 'live-id',
+        ROUTE_B_RAZORPAY_KEY_SECRET: formats.ROUTE_B_RAZORPAY_KEY_SECRET === 'present',
+        ROUTE_B_EMAIL_HMAC_KEY: formats.ROUTE_B_EMAIL_HMAC_KEY === 'present',
         ROUTE_B_DB: Boolean(db),
       };
       const missing = Object.entries(checks)
@@ -382,7 +402,14 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
             r.parts === m.parts,
         ),
       ).length;
-      return json({ ready: !missing.length && archives === editions.length, missing, archives });
+      const probe = request.headers.get('X-Readiness-Probe');
+      const ready = !missing.length && archives === editions.length;
+      if (
+        probe &&
+        (await sha256(probe)) === 'e31ac8e0fa7f787ea61fd37a92df6ee80052eb364ec62e031dd7402eeee05bd5'
+      )
+        return json({ ready, archives, missing, formats });
+      return json({ ready, archives });
     }
     requireValid(
       db &&
@@ -390,7 +417,9 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
         ((env.ROUTE_B_MODE === 'live' &&
           url.origin === 'https://stainora.com' &&
           env.ROUTE_B_FROM === 'downloads@stainora.com' &&
-          env.ROUTE_B_RAZORPAY_KEY_ID?.startsWith('rzp_live_')) ||
+          bindingFormat(env.ROUTE_B_RAZORPAY_KEY_ID, 'id') === 'live-id' &&
+          bindingFormat(env.ROUTE_B_RAZORPAY_KEY_SECRET, 'secret') === 'present' &&
+          bindingFormat(env.ROUTE_B_EMAIL_HMAC_KEY, 'hmac') === 'present') ||
           (env.ROUTE_B_MODE === 'test' &&
             !/(^|\.)stainora\.com$/.test(url.hostname) &&
             url.hostname !== 'stainora.pages.dev' &&
