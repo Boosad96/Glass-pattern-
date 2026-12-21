@@ -363,6 +363,35 @@ function bindingFormat(value: unknown, kind: 'id' | 'secret' | 'hmac' | 'webhook
   return 'present';
 }
 
+// Check authentication without creating a payment or retaining the orders response.
+async function providerStatus(env: RouteBEnv) {
+  const key = await hmac(
+    env.ROUTE_B_EMAIL_HMAC_KEY,
+    'provider-check:' + env.ROUTE_B_RAZORPAY_KEY_ID + ':' + env.ROUTE_B_RAZORPAY_KEY_SECRET,
+  );
+  const db = env.ROUTE_B_DB;
+  const previous = await db
+    .prepare('SELECT hits FROM rb_limits WHERE bucket=? AND expires>?')
+    .bind(key, now())
+    .first<{ hits: number }>();
+  if (previous) return previous.hits;
+  const response = await fetch('https://api.razorpay.com/v1/orders?count=1', {
+    headers: {
+      Authorization:
+        'Basic ' + btoa(env.ROUTE_B_RAZORPAY_KEY_ID + ':' + env.ROUTE_B_RAZORPAY_KEY_SECRET),
+    },
+    redirect: 'manual',
+    signal: AbortSignal.timeout(5000),
+  }).catch(() => null);
+  const status = response?.status ?? 503;
+  await response?.body?.cancel().catch(() => {});
+  await db
+    .prepare('INSERT OR REPLACE INTO rb_limits(bucket,hits,expires) VALUES(?,?,?)')
+    .bind(key, status, now() + (status === 200 ? 600 : 90))
+    .run();
+  return status;
+}
+
 export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Promise<Response> {
   try {
     const url = new URL(request.url);
@@ -403,12 +432,23 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
         ),
       ).length;
       const probe = request.headers.get('X-Readiness-Probe');
-      const ready = !missing.length && archives === editions.length;
+      const providerCode =
+        !missing.length && archives === editions.length ? await providerStatus(env) : null;
+      const ready = providerCode === 200;
       if (
         probe &&
         (await sha256(probe)) === 'e31ac8e0fa7f787ea61fd37a92df6ee80052eb364ec62e031dd7402eeee05bd5'
-      )
-        return json({ ready, archives, missing, formats });
+      ) {
+        const sku = url.searchParams.get('sku');
+        let verified = false;
+        if (sku && Object.hasOwn(approved, sku)) {
+          verified = await archive(env, sku).then(
+            () => true,
+            () => false,
+          );
+        }
+        return json({ ready, archives, missing, formats, providerCode, verified });
+      }
       return json({ ready, archives });
     }
     requireValid(
