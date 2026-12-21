@@ -353,6 +353,37 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
   try {
     const url = new URL(request.url);
     const db = env.ROUTE_B_DB;
+    if (
+      url.origin === 'https://stainora.com' &&
+      url.pathname === '/api/route-b/status' &&
+      request.method === 'GET'
+    ) {
+      const checks = {
+        ROUTE_B_MODE: env.ROUTE_B_MODE === 'live',
+        ROUTE_B_ORIGIN: env.ROUTE_B_ORIGIN === url.origin,
+        ROUTE_B_FROM: env.ROUTE_B_FROM === 'downloads@stainora.com',
+        ROUTE_B_RAZORPAY_KEY_ID: env.ROUTE_B_RAZORPAY_KEY_ID?.startsWith('rzp_live_'),
+        ROUTE_B_RAZORPAY_KEY_SECRET: Boolean(env.ROUTE_B_RAZORPAY_KEY_SECRET),
+        ROUTE_B_EMAIL_HMAC_KEY: env.ROUTE_B_EMAIL_HMAC_KEY?.length >= 32,
+        ROUTE_B_DB: Boolean(db),
+      };
+      const missing = Object.entries(checks)
+        .filter(([, v]) => !v)
+        .map(([k]) => k);
+      const rows = db
+        ? (await db.prepare('SELECT sku,revision,bytes,parts FROM rb_archives').all()).results
+        : [];
+      const archives = Object.entries(approved).filter(([sku, m]) =>
+        rows.some(
+          (r) =>
+            r.sku === sku &&
+            r.revision === m.revision &&
+            r.bytes === m.bytes &&
+            r.parts === m.parts,
+        ),
+      ).length;
+      return json({ ready: !missing.length && archives === editions.length, missing, archives });
+    }
     requireValid(
       db &&
         env.ROUTE_B_ORIGIN === url.origin &&
@@ -366,7 +397,6 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
             (url.protocol === 'https:' || url.hostname === 'localhost') &&
             env.ROUTE_B_RAZORPAY_KEY_ID?.startsWith('rzp_test_'))) &&
         env.ROUTE_B_RAZORPAY_KEY_SECRET &&
-        env.ROUTE_B_WEBHOOK_SECRET &&
         env.ROUTE_B_EMAIL_HMAC_KEY?.length >= 32 &&
         env.ROUTE_B_FROM,
       404,
@@ -374,6 +404,7 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
     requireValid(request.method === 'POST', 405);
     const action = url.pathname.slice('/api/route-b/'.length);
     if (env.ROUTE_B_MODE === 'test') await initPreview(db);
+    if (action === 'webhook' && !env.ROUTE_B_WEBHOOK_SECRET) return json({}, 404);
     if (action === 'webhook')
       return await webhook(
         env,

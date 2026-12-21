@@ -21,7 +21,7 @@ const test = stage === 'test';
     </p>
     {stage !== 'disabled' && (
       <>
-        <form method="post" id="pay">
+        <form method="post" id="pay" hidden={!test}>
           <label>
             Pattern or set
             <select name="sku">
@@ -120,6 +120,23 @@ const test = stage === 'test';
 <script>
   const pay = document.querySelector<HTMLFormElement>('#pay')!;
   if (pay) {
+    if (pay.hidden) {
+      const status = document.querySelector<HTMLElement>('#notice')!;
+      status.textContent = 'Checking automatic delivery…';
+      fetch('/api/route-b/status', { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+        .then((r) => r.json())
+        .then((data) => {
+          if (!data.ready) throw Error();
+          if (!location.hash && !token) {
+            pay.hidden = false;
+            status.textContent = '';
+          }
+        })
+        .catch(() => {
+          status.textContent =
+            'Automatic download is temporarily unavailable. Use the Premium payment links above for delivery by email.';
+        });
+    }
     const sku = new URLSearchParams(location.search).get('sku');
     const selection = pay.querySelector('select')!;
     if (sku && Array.from(selection.options).some((option) => option.value === sku))

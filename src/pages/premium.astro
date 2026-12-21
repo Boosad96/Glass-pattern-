@@ -147,7 +147,7 @@ const schema = sets.map(({ id, name, items, note, tier }) => ({
                 )}
               </footer>
               {automatic && (
-                <p>
+                <p hidden data-auto>
                   <a class="jump" href={`/checkout/route-b/?sku=${id}`}>
                     Buy with automatic download
                   </a>
@@ -162,7 +162,7 @@ const schema = sets.map(({ id, name, items, note, tier }) => ({
     <section id="delivery">
       <h2>Delivery &amp; FAQ</h2>
       {automatic && (
-        <p>
+        <p hidden data-auto>
           <strong>Automatic download.</strong> Keep checkout open while Razorpay confirms payment.
           Save your payment ID. If the ZIP does not arrive, email us below. Please do not pay again.
         </p>
@@ -415,3 +415,14 @@ const schema = sets.map(({ id, name, items, note, tier }) => ({
     }
   }
 </style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLElement>('[data-auto]');
+  if (buttons.length)
+    fetch('/api/route-b/status', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((s) => {
+        if (s.ready) buttons.forEach((b) => (b.hidden = false));
+      })
+      .catch(() => {});
+</script>
