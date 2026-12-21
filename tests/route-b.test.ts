@@ -2,6 +2,9 @@ import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { routeB, type RouteBEnv } from '../functions/lib/route-b';
+import { samples } from '../.preview-fixture/route-b.json';
+import { readArchive } from '../functions/lib/route-b-storage';
+import { createHash } from 'node:crypto';
 import { hmac } from '../functions/lib/security';
 
 const origin = 'https://test.example.org',
@@ -13,11 +16,11 @@ let sql: DatabaseSync,
   order: any,
   payment: any,
   messages: any[],
-  tasks: Promise<void>[],
-  revision: string;
+  tasks: Promise<void>[];
 function statement(query: string, args: any[] = []): any {
   return {
     bind: (...a: any[]) => statement(query, a),
+    all: async () => ({ results: sql.prepare(query).all(...args) }),
     first: async () => sql.prepare(query).get(...args) || null,
     run: async () => ({ meta: sql.prepare(query).run(...args) }),
   };
@@ -27,7 +30,7 @@ beforeEach(() => {
   sql.exec(readFileSync('migrations/0009_route_b.sql', 'utf8'));
   tasks = [];
   messages = [];
-  revision = 'v1';
+
   env = {
     ROUTE_B_MODE: 'test',
     ROUTE_B_ORIGIN: origin,
@@ -50,10 +53,6 @@ beforeEach(() => {
           throw e;
         }
       },
-    } as any,
-    ROUTE_B_FILES: {
-      head: async () => ({}),
-      get: async (key: string) => ({ body: new Response(key + revision).body, etag: revision }),
     } as any,
   };
   vi.stubGlobal(
@@ -149,7 +148,11 @@ it.each([
   const token = await ticket();
   const result = await post('download', { token, sku: 'bundle' });
   expect(result.status).toBe(200);
-  expect(await result.text()).toBe('test/' + sku + '.zipv1');
+  expect(
+    Buffer.from(await result.arrayBuffer()).equals(
+      readFileSync('.preview-fixture/test/' + sku + '.zip'),
+    ),
+  ).toBe(true);
   expect(result.headers.get('cache-control')).toContain('no-store');
   expect((await post('download', { token })).status).toBe(403);
 });
@@ -217,13 +220,29 @@ it('enforces expiry, cross-link quota and new bundle revisions', async () => {
     await Promise.all(tasks);
     return messages.at(-1).text.split('#')[1];
   }
-  sql.exec("INSERT INTO rb_downloads VALUES('order_A','v1',4)");
+  sql.exec(
+    "INSERT INTO rb_downloads SELECT 'order_A',revision,4 FROM rb_archives WHERE sku='bundle'",
+  );
   expect((await post('download', { token: await recoverLink() })).status).toBe(200);
   expect((await post('download', { token: await recoverLink() })).status).toBe(403);
-  revision = 'future';
-  expect(await (await post('download', { token: await recoverLink() })).text()).toBe(
-    'test/bundle.zipfuture',
-  );
+  const original = samples.bundle;
+  const raw = Buffer.concat([
+    readFileSync('.preview-fixture/test/bundle.zip'),
+    Buffer.from('updated'),
+  ]);
+  try {
+    samples.bundle = {
+      revision: createHash('sha256').update(raw).digest('hex'),
+      bytes: raw.length,
+      parts: original.parts
+        .slice(0, -1)
+        .concat(raw.subarray(49152 * (original.parts.length - 1)).toString('base64')),
+    };
+    const response = await post('download', { token: await recoverLink() });
+    expect(Buffer.from(await response.arrayBuffer()).equals(raw)).toBe(true);
+  } finally {
+    samples.bundle = original;
+  }
 });
 it('allows only one simultaneous redemption and rejects recovery after refund', async () => {
   await create();
@@ -249,4 +268,30 @@ it('recovers a webhook-only purchase privately with uniform rate-limited respons
   const token = messages[0].text.split('#')[1];
   expect((await post('download', { token })).status).toBe(200);
   expect(JSON.stringify(sql.prepare('SELECT * FROM rb_orders').all())).not.toContain(email);
+});
+
+it('initializes a blank preview DB and refuses corrupt data before consuming the ticket', async () => {
+  sql.exec(
+    'DROP TABLE rb_tokens; DROP TABLE rb_downloads; DROP TABLE rb_orders; DROP TABLE rb_limits',
+  );
+  await create('bundle');
+  const token = await ticket();
+  sql.exec("UPDATE rb_parts SET content='AAAA' WHERE seq=2");
+  expect((await post('download', { token })).status).toBe(503);
+  expect(sql.prepare('SELECT count(*) n FROM rb_tokens').get()?.n).toBe(1);
+  expect(sql.prepare('SELECT count(*) n FROM rb_downloads').get()?.n).toBe(0);
+  sql.exec('DELETE FROM rb_parts WHERE seq=1');
+  await expect(readArchive(env.ROUTE_B_DB, 'bundle')).rejects.toThrow('Incomplete');
+});
+it('round trips a synthetic 5 MiB file larger than a D1 row', async () => {
+  await create();
+  const raw = Buffer.alloc(5 * 1024 * 1024, 42);
+  const hash = createHash('sha256').update(raw).digest('hex');
+  sql
+    .prepare('INSERT INTO rb_archives VALUES(?,?,?,?)')
+    .run('large', hash, raw.length, Math.ceil(raw.length / 49152));
+  const insert = sql.prepare("INSERT INTO rb_parts VALUES('large',?,?)");
+  for (let i = 0; i < raw.length; i += 49152)
+    insert.run(i / 49152, raw.subarray(i, i + 49152).toString('base64'));
+  expect((await readArchive(env.ROUTE_B_DB, 'large')).revision).toBe(hash);
 });

@@ -1,3 +1,4 @@
+import { initPreview, ensureSample, readArchive } from './route-b-storage';
 import { body, provider } from './commerce';
 import { hmac, sha256, randomToken, verifySignature, paymentMatches } from './security';
 import { editions } from '../../src/data/route-b';
@@ -6,7 +7,6 @@ export interface RouteBEnv {
   ROUTE_B_MODE: string;
   ROUTE_B_ORIGIN: string;
   ROUTE_B_DB: D1Database;
-  ROUTE_B_FILES: R2Bucket;
   ROUTE_B_RAZORPAY_KEY_ID: string;
   ROUTE_B_RAZORPAY_KEY_SECRET: string;
   ROUTE_B_WEBHOOK_SECRET: string;
@@ -34,7 +34,6 @@ const json = (value: unknown, status = 200) => Response.json(value, { status, he
 const now = () => Math.floor(Date.now() / 1000);
 const paymentId = /^pay_[a-zA-Z0-9]{1,64}$/;
 const orderId = /^order_[a-zA-Z0-9]{1,64}$/;
-const archive = (sku: string) => 'test/' + sku + '.zip';
 const emailValid = (s: string) => s.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(s);
 function requireValid(ok: unknown, status = 400): asserts ok {
   if (!ok) throw json({ error: 'Request unavailable' }, status);
@@ -73,7 +72,7 @@ async function lookup(db: D1Database, id: string) {
 async function create(env: RouteBEnv, sku: string, email: string) {
   const item = edition(sku);
   requireValid(emailValid(email));
-  requireValid(await env.ROUTE_B_FILES.head(archive(sku)), 503);
+  await ensureSample(env.ROUTE_B_DB, sku);
   const receipt = crypto.randomUUID();
   const order = await razor(env, 'orders', {
     method: 'POST',
@@ -271,8 +270,8 @@ async function download(env: RouteBEnv, token: string) {
     .first<Order>();
   requireValid(order?.payment_id && (await reconcile(env, order, order.payment_id)), 403);
   // Always resolve the latest private ZIP, including future releases for bundle owners.
-  const file = await env.ROUTE_B_FILES.get(archive(order.sku));
-  requireValid(file, 503);
+  await ensureSample(db, order.sku);
+  const file = await readArchive(db, order.sku);
   // D1 batch serializes redemption and quota consumption with refund transitions.
   const [quota, consumed] = await db.batch([
     db
@@ -282,11 +281,10 @@ async function download(env: RouteBEnv, token: string) {
  WHERE digest=? AND expires>? AND state='paid' AND provider_id=?
  ON CONFLICT(provider_id,revision) DO UPDATE SET uses=uses+1 WHERE uses<5`,
       )
-      .bind(file.etag, digest, now(), order.provider_id),
+      .bind(file.revision, digest, now(), order.provider_id),
     db.prepare('DELETE FROM rb_tokens WHERE digest=?').bind(digest),
   ]);
   if (quota.meta.changes !== 1 || consumed.meta.changes !== 1) {
-    await file.body.cancel();
     return json({ error: 'Download unavailable' }, 403);
   }
   return new Response(file.body, {
@@ -309,7 +307,6 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
         url.hostname !== 'stainora.pages.dev' &&
         (url.protocol === 'https:' || url.hostname === 'localhost') &&
         db &&
-        env.ROUTE_B_FILES &&
         env.ROUTE_B_RAZORPAY_KEY_ID?.startsWith('rzp_test_') &&
         env.ROUTE_B_RAZORPAY_KEY_SECRET &&
         env.ROUTE_B_WEBHOOK_SECRET &&
@@ -320,6 +317,7 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
     );
     requireValid(request.method === 'POST', 405);
     const action = url.pathname.slice('/api/route-b/'.length);
+    await initPreview(db);
     if (action === 'webhook')
       return await webhook(
         env,

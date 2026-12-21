@@ -11,35 +11,18 @@ Use only the existing Pages project **stainora**, environment **Preview**, branc
 3. Owner only — revoke/rotate the previously exposed live Razorpay key through the merchant security process before any live enablement. Never enter it here. No live key is required.
 4. Production secrets cannot be read back or inherited by Preview. Owner only — reuse the original **test** pair from the password manager. If unavailable, arrange a replacement in Razorpay Test Mode after checking other test integrations. Do not rotate production keys as part of test setup.
 
-## 2 • Private test resources
+## 2 • Existing private D1
 
-1. Cloudflare → Storage & databases → D1 SQL Database → Create database. Name it **stainora-route-b-test**. Use a new, empty test database. Copy its database UUID for step 5. It is a resource identifier, not an API credential.
-2. Open that database → Console. On GitHub open [0009_route_b.sql](https://github.com/Boosad96/Glass-pattern-/blob/route-b-auto-download-v1/migrations/0009_route_b.sql) → Raw. Run the four CREATE TABLE and two CREATE INDEX statements in file order, one complete statement through its semicolon at a time. No other migrations. Check with the following query. Expect rb_downloads, rb_limits, rb_orders and rb_tokens.
+Use only **stainora-route-b-test** (ROUTE_B_DB). No object store, public file path, storage key, new subscription or manual upload is required. The first configured preview request initializes missing tables using idempotent migrations 0009 and 0010. The first valid order for each SKU seeds its watermarked test ZIP. The same check on download makes new bundle revisions available. Never put genuine sale files in public, git, preview builds or the test DB.
+
+In Cloudflare → Storage & databases → D1 → stainora-route-b-test → Console, check the following after the first order.
 
 ```sql
-SELECT name FROM sqlite_master WHERE type='table' AND name GLOB 'rb_*' ORDER BY name;
+SELECT sku, bytes, parts FROM rb_archives ORDER BY sku;
+SELECT sku, count(*) AS stored_parts FROM rb_parts GROUP BY sku;
 ```
 
-Optional CLI alternative from the branch root, after entering the D1 UUID in the local checkout, for an authorized operator only:
-
-```sh
-npx wrangler d1 execute ROUTE_B_DB --env preview --remote --file=migrations/0009_route_b.sql
-```
-
-3. Cloudflare → Storage & databases → R2 Object Storage → Create bucket → **stainora-route-b-test-files** → Standard. Owner only if billing activation is requested. Under Settings ensure public development URL is disabled and no custom domain or public policy exists. Leave CORS unset. Use the native R2 binding. No storage key is needed.
-4. Extract **Route-B-watermarked-test-only.zip** once locally. In R2 → bucket → Objects → Create folder → **test**. Open that folder, click Upload and select just the seven inner ZIPs. Confirm the exact keys below. Do not upload the outer ZIP, a second nested test folder, real production archives or any private patterns. Do not create share links.
-
-```text
-test/hummingbird.zip
-test/peacock.zip
-test/lotus-koi.zip
-test/butterfly-garden.zip
-test/owl-moon.zip
-test/collection.zip
-test/bundle.zip
-```
-
-Each file contains TEST-ONLY.txt and watermarked previews only. Collection contains the first four designs, bundle all five. Regenerate locally with python3 scripts/route-b-samples.py if needed.
+The counts should agree for each purchased SKU. Do not export the content column. If tables are missing, inspect Functions errors and confirm this UUID and Preview binding before applying the two idempotent migrations manually. Stay on Workers Free and Resend Free. Stop testing if a paid upgrade is requested.
 
 ## 3 • Owner only — Resend, HMAC and Preview secrets
 
@@ -77,15 +60,14 @@ These are already in branch wrangler.toml, under [env.preview.vars]. Do not dupl
 | REFERRALS_ENABLED | false |
 | PAYMENTS_MODE | disabled |
 
-The separate Route B test handler accepts only a test key and the exact origin. Keep the legacy payment engine disabled. The two preview-only bindings in the same file are ROUTE_B_DB → stainora-route-b-test and ROUTE_B_FILES → stainora-route-b-test-files. Do not connect a production DB or bucket.
+The separate Route B test handler accepts only a test key and the exact origin. Keep the legacy payment engine disabled. The only storage binding is ROUTE_B_DB → stainora-route-b-test, UUID 4611c6cd-fe78-4590-81cb-c06bb2dfa07a.
 
-## 5 • Muse and owner approval gate — trigger only the branch preview
+## 5 • Preview deployment
 
-1. Confirm owner permission to deploy a **test preview**, the branch SHA, all five Preview secrets, private test resources and access controls first. This preparation commit intentionally blocks deployment using a placeholder UUID.
-2. GitHub → Boosad96/Glass-pattern- → branch selector → **route-b-auto-download-v1** → wrangler.toml → pencil. In [[env.preview.d1_databases]] replace only the all-zero database_id with the actual test D1 UUID, preserving quotation marks. Review the one-line diff. Commit directly to that branch with message **Configure Route B preview test database**. Do not merge, use a skip marker, or run a production workflow. Record this new commit SHA.
-3. Cloudflare → Workers & Pages → stainora → Deployments → Preview. Check the exact branch and commit. Existing settings are root blank (repo root), build command **npm run build:pages**, output **dist**, Node pinned by .node-version. Confirm Functions compiled and both Preview bindings exist. No drag-and-drop deployment.
-4. Confirm the branch alias in View build → Deployment details. Use the stable alias below, never a hash URL. If the alias differs, stop and reconcile the origin before testing.
-5. Open https://route-b-auto-download-v1.stainora.pages.dev/checkout/route-b/ and confirm Guest checkout and Test mode only. The public /premium/ links still go to real Payment Pages. Never use those for test purchases.
+1. Confirm the five encrypted Preview secrets and access rules. The branch push triggers the approved Preview build. The branch script refuses other Pages branches.
+2. Cloudflare → Workers & Pages → stainora → Deployments → Preview. Check the exact branch and commit. Existing settings are root blank (repo root), build command **npm run build:pages**, output **dist**, Node pinned by .node-version. Confirm Functions compiled and the Preview D1 binding exists. No drag-and-drop deployment.
+3. Confirm the branch alias in View build → Deployment details. Use the stable alias below, never a hash URL. If the alias differs, stop and reconcile the origin before testing.
+4. Open https://route-b-auto-download-v1.stainora.pages.dev/checkout/route-b/ and confirm Guest checkout and Test mode only. The public /premium/ links still go to real Payment Pages. Never use those for test purchases.
 
 ## 6 • Owner only — Razorpay Test Mode webhook
 
@@ -114,7 +96,7 @@ SELECT o.sku, d.uses FROM rb_downloads d JOIN rb_orders o USING(provider_id) ORD
 4. Recovery is capped at three per normalized address per hour and five per IP per ten minutes, including unsuccessful requests. Space tests across windows. Confirm throttling also returns the same HTTP 202. Guest API calls have a separate 30 per IP per ten minutes limit.
 5. On a fresh purchase count the initial download as one. Redeem four more distinct recovery links across rate windows. A sixth attempt must fail and uses must remain five. Retrying or replaying webhooks must not reset it.
 6. On a separate order request an unused recovery link. Owner opens Razorpay Test Mode → Payments → matching test payment → Refund → full amount → confirm. Check refund.created and refund.processed delivery and D1 revoked. The unused link must fail, recovery must send no email and a delayed capture must not reactivate access. Repeat with a partial test refund if supported. Downloaded copies cannot be recalled.
-7. Update only the test bundle ZIP with a harmless new watermarked sample or version note, preserving existing members and the same R2 key. An older bundle payment must recover the new revision with a fresh quota. Single and collection purchases must remain scoped to their respective ZIPs.
+7. For the next approved test bundle revision, change only watermarked fixture contents in the sample generator and rebuild the preview. Recover with an older bundle payment. Verify new content, a new revision quota and unchanged collection membership.
 8. Confirm production still serves the three original Payment Page destinations and manual delivery. Confirm the production Route B page remains unavailable. Record the Preview SHA, redacted event outcomes, archive membership and pass/fail results. Stop after test evidence. No production cutover.
 
 References: [Cloudflare Preview aliases](https://developers.cloudflare.com/pages/configuration/preview-deployments/), [Wrangler environments](https://developers.cloudflare.com/pages/functions/wrangler-configuration/), [Pages secrets](https://developers.cloudflare.com/pages/functions/bindings/#secrets), [Razorpay setup](https://razorpay.com/docs/webhooks/setup-edit-payments/), [Razorpay events](https://razorpay.com/docs/webhooks/all/), [Resend test sender](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).

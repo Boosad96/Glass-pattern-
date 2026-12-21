@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --host 0.0.0.0 --port 3000",
+    "prebuild": "python3 scripts/route-b-samples.py",
+    "precheck": "python3 scripts/route-b-samples.py",
+    "pretest": "python3 scripts/route-b-samples.py",
     "build:pages": "bash scripts/build-pages.sh",
     "build": "node --import tsx scripts/assets.ts && ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview --host 0.0.0.0 --port 3000",
