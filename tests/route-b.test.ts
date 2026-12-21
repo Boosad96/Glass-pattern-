@@ -59,6 +59,7 @@ beforeEach(() => {
     'fetch',
     vi.fn(async (url: string, init: RequestInit) => {
       if (url === 'https://api.resend.com/emails') {
+        expect(init.redirect).toBe('manual');
         messages.push(JSON.parse(String(init.body)));
         return Response.json({});
       }

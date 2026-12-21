@@ -224,7 +224,7 @@ async function recover(env: RouteBEnv, email: string, pid: string) {
   const url = env.ROUTE_B_ORIGIN + '/checkout/route-b/#' + token;
   const sent = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    redirect: 'error',
+    redirect: 'manual', // Workers supports manual redirects. Reject all non-2xx responses below.
     headers: {
       Authorization: 'Bearer ' + env.ROUTE_B_RESEND_API_KEY,
       'Content-Type': 'application/json',
