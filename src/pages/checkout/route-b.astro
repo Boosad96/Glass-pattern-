@@ -174,11 +174,20 @@ import { displayPrice } from '../../config/premium';
           notice.textContent = 'Checking payment with Razorpay…';
           try {
             if (result.razorpay_order_id !== order.orderId) throw new Error();
-            const response = await api('verify', {
+            const proof = {
               orderId: order.orderId,
               paymentId,
               signature: result.razorpay_signature,
-            });
+            };
+            let response = await api('verify', proof);
+            for (const delay of [1500, 3000, 6000, 10000, 15000]) {
+              if (response.status !== 202) break;
+              notice.textContent =
+                'Waiting for Razorpay capture. Keep this page open. Do not pay again.';
+              await new Promise((resolve) => setTimeout(resolve, delay));
+              response = await api('verify', proof);
+            }
+            if (response.status !== 200) throw new Error();
             token = (await response.json()).token;
             await download();
           } catch {

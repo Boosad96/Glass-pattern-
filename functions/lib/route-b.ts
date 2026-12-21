@@ -107,7 +107,13 @@ async function create(env: RouteBEnv, sku: string, email: string) {
 
 // Both callback and webhook converge on the same conditional state transition.
 // A processed refund is terminal even if it is delivered before capture.
-async function reconcile(env: RouteBEnv, order: Order, pid: string, processedRefund = false) {
+async function reconcile(
+  env: RouteBEnv,
+  order: Order,
+  pid: string,
+  processedRefund = false,
+  callback = false,
+) {
   requireValid(paymentId.test(pid) && orderId.test(order.provider_id));
   if (order.state === 'revoked') return false;
   const payment = await razor(env, 'payments/' + pid);
@@ -136,24 +142,33 @@ async function reconcile(env: RouteBEnv, order: Order, pid: string, processedRef
       .run();
     return false;
   }
-  requireValid(
-    typeof payment.email === 'string' &&
-      order.email_hash ===
-        (await hmac(env.ROUTE_B_EMAIL_HMAC_KEY, 'buyer:' + payment.email.trim().toLowerCase())) &&
-      payment.amount_refunded === 0 &&
-      paymentMatches(payment, { ...order, provider_order_id: order.provider_id, currency: 'INR' }),
-    409,
-  );
+  // The Checkout callback can precede settlement. Retry only while capture or the
+  // corresponding order is pending. Never return a ticket for authorization alone.
+  if (callback && payment.status === 'authorized') throw json({ pending: true }, 202);
+  if (
+    typeof payment.email !== 'string' ||
+    order.email_hash !==
+      (await hmac(env.ROUTE_B_EMAIL_HMAC_KEY, 'buyer:' + payment.email.trim().toLowerCase()))
+  )
+    throw json({ error: 'checkout_email_mismatch' }, 409);
+  if (
+    payment.amount_refunded !== 0 ||
+    !paymentMatches(payment, { ...order, provider_order_id: order.provider_id, currency: 'INR' })
+  )
+    throw json({ error: 'capture_unverified' }, 409);
   const remote = await razor(env, 'orders/' + order.provider_id);
+  if (
+    remote.id !== order.provider_id ||
+    remote.receipt !== order.receipt ||
+    remote.notes?.sku !== order.sku ||
+    remote.currency !== 'INR' ||
+    remote.amount !== order.amount
+  )
+    throw json({ error: 'order_mismatch' }, 409);
+  if (callback && ['created', 'attempted'].includes(remote.status))
+    throw json({ pending: true }, 202);
   requireValid(
-    remote.id === order.provider_id &&
-      remote.receipt === order.receipt &&
-      remote.notes?.sku === order.sku &&
-      remote.currency === 'INR' &&
-      remote.amount === order.amount &&
-      remote.amount_paid === order.amount &&
-      remote.amount_due === 0 &&
-      remote.status === 'paid',
+    remote.amount_paid === order.amount && remote.amount_due === 0 && remote.status === 'paid',
     409,
   );
   if (order.state === 'pending') {
@@ -370,7 +385,7 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
           )),
         403,
       );
-      requireValid(await reconcile(env, order, pid), 409);
+      requireValid(await reconcile(env, order, pid, false, true), 409);
       return json({ token: await ticket(env, order, true) });
     }
     if (action === 'download') return await download(env, input.token);

@@ -169,7 +169,7 @@ it('rejects forged callbacks, unsigned webhooks and mismatched provider data', a
     { currency: 'USD' },
     { captured: false },
     { order_id: 'order_B' },
-    { status: 'authorized' },
+    { status: 'failed' },
   ]) {
     const original = payment;
     payment = { ...payment, ...fields };
@@ -295,4 +295,20 @@ it('round trips a synthetic 5 MiB file larger than a D1 row', async () => {
   for (let i = 0; i < raw.length; i += 49152)
     insert.run(i / 49152, raw.subarray(i, i + 49152).toString('base64'));
   expect((await readArchive(env.ROUTE_B_DB, 'large')).revision).toBe(hash);
+});
+
+it('withholds a ticket until capture and paid order are both confirmed', async () => {
+  await create();
+  payment.status = 'authorized';
+  payment.captured = false;
+  expect((await verify()).status).toBe(202);
+  expect(state()).toBe('pending');
+  payment.status = 'captured';
+  payment.captured = true;
+  order.status = 'attempted';
+  expect((await verify()).status).toBe(202);
+  expect(sql.prepare('SELECT count(*) n FROM rb_tokens').get()?.n).toBe(0);
+  order.status = 'paid';
+  await ticket();
+  expect(state()).toBe('paid');
 });

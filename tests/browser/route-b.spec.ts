@@ -27,6 +27,7 @@ test('guest checkout starts a download only after server verification', async ({
       });
     }
     if (action === 'verify') {
+      if (calls.length === 2) return route.fulfill({ status: 202, json: { pending: true } });
       expect(data.paymentId).toBe('pay_A');
       return route.fulfill({ json: { token: 'opaque' } });
     }
@@ -43,7 +44,7 @@ test('guest checkout starts a download only after server verification', async ({
   const download = page.waitForEvent('download');
   await page.locator('#pay button').click();
   expect((await download).suggestedFilename()).toBe('stainora-bundle.zip');
-  expect(calls).toEqual(['create', 'verify', 'download']);
+  expect(calls).toEqual(['create', 'verify', 'verify', 'download']);
 });
 test('email recovery strips the fragment and waits for a deliberate click', async ({ page }) => {
   await page.goto('/checkout/route-b/#dummy');
