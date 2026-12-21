@@ -1,0 +1,53 @@
+---
+import { displayPrice } from '../config/premium';
+import { patterns } from '../data/patterns';
+const rows = [
+  ['Free', '₹0/$0', patterns.length + ' library patterns', '/patterns/'],
+  ['Single', displayPrice('single'), 'Choose one design', '/premium/#singles'],
+  ['Collection', displayPrice('collection'), 'Four garden designs', '/premium/#collection'],
+  ['Bundle', displayPrice('bundle'), 'All five designs', '/premium/#bundle'],
+];
+---
+
+<section class="compare">
+  <h2>Compare pattern options</h2>
+  <div>
+    {rows.map(([title, price, contents, url]) => (
+      <a href={url}>
+        <strong>{title}</strong>
+        <b>{price}</b>
+        <span>{contents}</span>
+      </a>
+    ))}
+  </div>
+  <p>
+    Prices are billed in INR. USD amounts are for reference only. All five designs cost less as
+    separate singles than as a bundle.
+  </p>
+</section>
+<style>
+  .compare {
+    margin: 3rem 0;
+  }
+  .compare div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 10px;
+  }
+  .compare a {
+    display: grid;
+    background: #fffdf8;
+    border: 1px solid #d8dccc;
+    padding: 20px;
+    border-radius: 14px;
+    color: #19483e;
+    text-decoration: none;
+  }
+  .compare a:hover {
+    border-color: #19483e;
+  }
+  .compare b {
+    font: 26px Georgia;
+    margin: 8px 0;
+  }
+</style>

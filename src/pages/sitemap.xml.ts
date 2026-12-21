@@ -14,6 +14,7 @@ export const GET: APIRoute = () => {
     '/guides/',
     '/tools/',
     '/pricing/',
+    '/premium/',
     ...info.map((p) => `/${p.slug}/`),
     ...categories.filter((c) => indexableCategory(c[0])).map((c) => `/patterns/${c[0]}/`),
     ...patterns.filter((p) => isIndependentPattern(p.id)).map((p) => `/patterns/${p.slug}/`),

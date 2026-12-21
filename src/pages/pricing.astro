@@ -1,4 +1,5 @@
 ---
+import PremiumComparison from '../components/PremiumComparison.astro';
 import Layout from '../layouts/Layout.astro';
 import { patterns } from '../data/patterns';
 import { referralPreviews } from '../data/referral-previews';
@@ -18,6 +19,7 @@ import { previewImage, previewSlug } from '../lib/release-preview';
     <a class="button" href="/patterns/">
       Explore free patterns →
     </a>
+    <PremiumComparison />
     <h2>New purchases are temporarily suspended</h2>
     <p>
       Previously purchased access remains yours. <a href="/checkout/">Recover an existing order</a>{' '}
