@@ -1,4 +1,4 @@
--- Preview DB only. An archive and its parts are replaced in one transaction.
+-- Apply only to a dedicated Route B D1 database.
 CREATE TABLE IF NOT EXISTS rb_archives (
   sku TEXT PRIMARY KEY,
   revision TEXT NOT NULL CHECK(length(revision)=64),

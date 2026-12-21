@@ -1,3 +1,4 @@
+import approved from './production-archives.json';
 import { initPreview, ensureSample, readArchive } from './route-b-storage';
 import { body, provider } from './commerce';
 import { hmac, sha256, randomToken, verifySignature, paymentMatches } from './security';
@@ -69,10 +70,24 @@ async function limit(env: RouteBEnv, key: string, max: number, period: number) {
 async function lookup(db: D1Database, id: string) {
   return db.prepare('SELECT * FROM rb_orders WHERE provider_id=?').bind(id).first<Order>();
 }
+async function archive(env: RouteBEnv, sku: string) {
+  if (env.ROUTE_B_MODE === 'test') await ensureSample(env.ROUTE_B_DB, sku);
+  const file = await readArchive(env.ROUTE_B_DB, sku);
+  if (env.ROUTE_B_MODE === 'live') {
+    const expected = approved[sku as keyof typeof approved];
+    requireValid(
+      expected && expected.revision === file.revision && expected.bytes === file.body.length,
+      503,
+    );
+  }
+  return file;
+}
+
 async function create(env: RouteBEnv, sku: string, email: string) {
   const item = edition(sku);
   requireValid(emailValid(email));
-  await ensureSample(env.ROUTE_B_DB, sku);
+  if (env.ROUTE_B_MODE === 'live') await archive(env, sku);
+  else await ensureSample(env.ROUTE_B_DB, sku);
   const receipt = crypto.randomUUID();
   const order = await razor(env, 'orders', {
     method: 'POST',
@@ -160,6 +175,7 @@ async function reconcile(
   )
     throw json({ error: 'order_mismatch' }, 409);
   if (callback && payment.status === 'authorized') {
+    if (env.ROUTE_B_MODE === 'live') throw json({ pending: true }, 202);
     requireValid(
       env.ROUTE_B_MODE === 'test' &&
         env.ROUTE_B_RAZORPAY_KEY_ID.startsWith('rzp_test_') &&
@@ -268,11 +284,13 @@ async function recover(env: RouteBEnv, email: string, pid: string) {
     body: JSON.stringify({
       from: env.ROUTE_B_FROM,
       to: [email],
-      subject: 'Your Stainora test download',
+      subject:
+        env.ROUTE_B_MODE === 'test' ? 'Your Stainora test download' : 'Your Stainora download',
       text:
         'Download ' +
         edition(order.sku).name +
-        ' (test files only) within 15 minutes. This link works once.\n' +
+        (env.ROUTE_B_MODE === 'test' ? ' (test files only)' : '') +
+        ' within 15 minutes. This link works once.\n' +
         url,
     }),
     signal: AbortSignal.timeout(8000),
@@ -306,8 +324,7 @@ async function download(env: RouteBEnv, token: string) {
     .first<Order>();
   requireValid(order?.payment_id && (await reconcile(env, order, order.payment_id)), 403);
   // Always resolve the latest private ZIP, including future releases for bundle owners.
-  await ensureSample(db, order.sku);
-  const file = await readArchive(db, order.sku);
+  const file = await archive(env, order.sku);
   // D1 batch serializes redemption and quota consumption with refund transitions.
   const [quota, consumed] = await db.batch([
     db
@@ -337,13 +354,17 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
     const url = new URL(request.url);
     const db = env.ROUTE_B_DB;
     requireValid(
-      env.ROUTE_B_MODE === 'test' &&
+      db &&
         env.ROUTE_B_ORIGIN === url.origin &&
-        !/(^|\.)stainora\.com$/.test(url.hostname) &&
-        url.hostname !== 'stainora.pages.dev' &&
-        (url.protocol === 'https:' || url.hostname === 'localhost') &&
-        db &&
-        env.ROUTE_B_RAZORPAY_KEY_ID?.startsWith('rzp_test_') &&
+        ((env.ROUTE_B_MODE === 'live' &&
+          url.origin === 'https://stainora.com' &&
+          env.ROUTE_B_FROM === 'downloads@stainora.com' &&
+          env.ROUTE_B_RAZORPAY_KEY_ID?.startsWith('rzp_live_')) ||
+          (env.ROUTE_B_MODE === 'test' &&
+            !/(^|\.)stainora\.com$/.test(url.hostname) &&
+            url.hostname !== 'stainora.pages.dev' &&
+            (url.protocol === 'https:' || url.hostname === 'localhost') &&
+            env.ROUTE_B_RAZORPAY_KEY_ID?.startsWith('rzp_test_'))) &&
         env.ROUTE_B_RAZORPAY_KEY_SECRET &&
         env.ROUTE_B_WEBHOOK_SECRET &&
         env.ROUTE_B_EMAIL_HMAC_KEY?.length >= 32 &&
@@ -353,7 +374,7 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
     );
     requireValid(request.method === 'POST', 405);
     const action = url.pathname.slice('/api/route-b/'.length);
-    await initPreview(db);
+    if (env.ROUTE_B_MODE === 'test') await initPreview(db);
     if (action === 'webhook')
       return await webhook(
         env,

@@ -322,3 +322,28 @@ it('withholds a ticket until capture and paid order are both confirmed', async (
   await ticket();
   expect(state()).toBe('paid');
 });
+
+it('blocks disabled production, wrong key mode and preview archives before calling Razorpay', async () => {
+  const production = 'https://stainora.com';
+  const start = () =>
+    routeB(
+      new Request(production + '/api/route-b/create', {
+        method: 'POST',
+        headers: { origin: production, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sku: 'peacock', email }),
+      }),
+      env,
+      () => {},
+    );
+  await create();
+  vi.mocked(fetch).mockClear();
+  env.ROUTE_B_ORIGIN = production;
+  env.ROUTE_B_FROM = 'downloads@stainora.com';
+  env.ROUTE_B_MODE = 'disabled';
+  expect((await start()).status).toBe(404);
+  env.ROUTE_B_MODE = 'live';
+  expect((await start()).status).toBe(404);
+  env.ROUTE_B_RAZORPAY_KEY_ID = 'rzp_live_mock';
+  expect((await start()).status).toBe(503);
+  expect(fetch).not.toHaveBeenCalled();
+});

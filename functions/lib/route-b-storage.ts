@@ -53,6 +53,14 @@ export async function readArchive(db: D1Database, sku: string) {
   let offset = 0;
   for (const [i, row] of results.entries()) {
     if (row.seq !== i) throw Error('Missing archive segment');
+    // Use native base64 decoding on Workers that support it.
+    const native = (Uint8Array as unknown as { fromBase64?: (s: string) => Uint8Array }).fromBase64;
+    if (native) {
+      const bytes = native(row.content);
+      body.set(bytes, offset);
+      offset += bytes.length;
+      continue;
+    }
     const bytes = atob(row.content);
     if (offset + bytes.length > body.length) throw Error('Incorrect archive size');
     for (let j = 0; j < bytes.length; j++) body[offset++] = bytes.charCodeAt(j);

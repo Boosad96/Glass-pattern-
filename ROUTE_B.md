@@ -1,10 +1,20 @@
-# Route B guest checkout • review and test only
+# Route B guest checkout
 
-This branch is isolated from the public catalogue. Its Pages build guard permits only the approved Route B preview branch. Follow [Muse’s browser checklist](MUSE_ROUTE_B_PREVIEW.md) for the approved preview setup. Do not merge or deploy to production. Keep the three hosted Payment Pages, INR prices, personal licence, 24-hour manual email fallback and disabled integrated production checkout unchanged.
+Production is staged with ROUTE_B_MODE disabled. Hosted Payment Pages and manual email delivery stay available. Follow [the sandbox checklist](MUSE_ROUTE_B_PREVIEW.md) only for Preview.
+
+## Production release
+
+The dedicated production D1 database stainora-route-b-production holds the seven genuine ZIPs. Migrations 0009 and 0010 were applied during the signed import. The temporary importer was removed. Keep the originals out of Git, Pages assets and Preview. For future bundle updates, verify the new ZIP and update its private D1 parts and approved digest together. The revision controls the download allowance.
+
+1. In Resend create a sending-only key for stainora.com. Use downloads@stainora.com. Generate a separate random 64-character hexadecimal webhook secret in a password manager.
+2. With Node 24, npm ci and authenticated Wrangler on a trusted computer, run python3 scripts/production-secrets.py from the repository root. It skips existing names, creates the HMAC key privately and prompts for missing webhook and Resend values. Never replace the HMAC key without a buyer lookup migration.
+3. In Razorpay Live Mode configure https://stainora.com/api/route-b/webhook for payment.captured, order.paid, refund.created and refund.processed. Use the same webhook secret. Coordinate activation with endpoint availability. Confirm website approval and automatic capture. Do not send traffic while the API is disabled.
+4. The owner must revoke the exposed key, complete any OTP privately and replace both Production Razorpay secrets. Never use the exposed pair. Confirm all five names and provider settings before enabling.
+5. Change only the production ROUTE_B_MODE to live after clearance. Keep PAYMENTS_MODE disabled for the separate legacy API. Deploy via Pages Git from the repo root with npm run build:pages and dist output. Verify production pricing, webhook signature rejection and fallback before any separately authorized payment. Keep /premium/ on Payment Pages until delivery is proven.
 
 ## How access works
 
-Guest checkout lives at `/checkout/route-b/`. The API accepts only the explicitly configured test origin, test mode and Razorpay test keys. Production hosts are rejected. The legacy payment and referral bindings do not grant these permissions. The guest page uses the existing checkout CSP. Keep it free of analytics and third-party link tracking.
+Guest checkout lives at /checkout/route-b/. Production requires the exact canonical host, live key prefix, verified sender and approved private archive digest. Preview uses test keys and watermarked samples. Live payments must be captured by Razorpay before delivery.
 
 The server looks up the SKU in the premium catalogue, checks that its private ZIP exists, creates an INR order with a random receipt and SKU notes, and stores a keyed email digest. A verified Razorpay signature over the stored order ID and payment ID or a webhook signed over the raw request body initiates reconciliation. Neither signed message alone grants access. Server API reads must confirm the captured payment, checkout email, paid order, identifiers, receipt, SKU, amount, INR currency and zero balance. A unique payment and conditional D1 updates make repeated events converge on one entitlement. A processed refund or positive refunded amount permanently revokes the entire order, including partial refunds. Downloads recheck provider state and atomically consume a ticket and quota. Files already delivered cannot be recalled.
 

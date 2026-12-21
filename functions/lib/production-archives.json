@@ -1,0 +1,37 @@
+{
+  "hummingbird": {
+    "revision": "93a12d3b74260ce3b8355a3c679e5accb3aaeb46a9933faa3dc835274afc3613",
+    "bytes": 891726,
+    "parts": 19
+  },
+  "peacock": {
+    "revision": "4aaeb31886ad4050609d7cc0b5cf1aea45532e97c68399fde63e286c1434c114",
+    "bytes": 999465,
+    "parts": 21
+  },
+  "lotus-koi": {
+    "revision": "e64259614b9c2ab7e05f2a87f2ef098869b52fe22a94f98c38a2835dd167a5f0",
+    "bytes": 846681,
+    "parts": 18
+  },
+  "butterfly-garden": {
+    "revision": "7fc676bd84e092f64b379b570198ba5b8f6ccc5712a7d6d5bb1e1876fdb871e6",
+    "bytes": 909282,
+    "parts": 19
+  },
+  "owl-moon": {
+    "revision": "f933b5b98b0ba5a35d76e7500ee47adcdac7f9f2b6fc270c9b59faca4f6f439c",
+    "bytes": 863902,
+    "parts": 18
+  },
+  "collection": {
+    "revision": "e9922b3be13f65101319b2d768e8540343592f2aede568949155292ed9e7896f",
+    "bytes": 3647088,
+    "parts": 75
+  },
+  "bundle": {
+    "revision": "434f57d65c2a5a37f092c126cddc2678643e0fa0a5d78d2778f27d5b38fbc7be",
+    "bytes": 4510968,
+    "parts": 92
+  }
+}

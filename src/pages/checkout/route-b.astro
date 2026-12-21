@@ -2,64 +2,77 @@
 import Layout from '../../layouts/Layout.astro';
 import { editions } from '../../data/route-b';
 import { displayPrice } from '../../config/premium';
+const stage = import.meta.env.PUBLIC_ROUTE_B_STAGE || 'test';
+const test = stage === 'test';
 ---
 
-<Layout title="Guest checkout test" noindex>
+<Layout title={test ? 'Guest checkout test' : 'Guest checkout'} noindex>
   <article class="prose container">
-    <p class="eyebrow">Stainora • Test mode only</p>
+    <p class="eyebrow">Stainora {test && '• Test mode only'}</p>
     <h1>Guest checkout</h1>
     <p>
-      Use Razorpay test details only. Downloads contain sample files. For regular purchases, use{' '}
-      <a href="/premium/">Premium</a> with manual delivery by email within 24 hours (IST).
+      {test
+        ? 'Use Razorpay test details only. Downloads contain sample files.'
+        : stage === 'live'
+          ? 'After payment is confirmed, your ZIP will download automatically.'
+          : 'Automatic downloads are not yet available.'}{' '}
+      For manual delivery, visit <a href="/premium/">Premium</a> with manual delivery by email
+      within 24 hours (IST).
     </p>
-    <form method="post" id="pay">
-      <label>
-        Pattern or set
-        <select name="sku">
-          {editions.map((p) => (
-            <option value={p.id}>
-              {p.name} · {displayPrice(p.tier)}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Delivery email
-        <input name="email" type="email" autocomplete="email" required maxlength="254" />
-      </label>
-      <p>
-        INR billing. USD for reference. The bundle includes future premium releases. No account
-        required.
-      </p>
-      <button class="button">Open Razorpay test checkout</button>
-    </form>
-    <section id="result" aria-live="polite">
-      <p id="notice"></p>
-      <button id="download" class="button" hidden>
-        Download ZIP
-      </button>
-    </section>
-    <h2>Recover a test purchase</h2>
-    <p>
-      Enter the original checkout email and Razorpay payment ID. Links expire in 15 minutes and work
-      once. Each purchase allows five downloads per file version.
-    </p>
-    <form method="post" id="recover">
-      <label>
-        Checkout email
-        <input name="email" type="email" required maxlength="254" />
-      </label>
-      <label>
-        Payment ID
-        <input name="paymentId" required pattern="pay_[a-zA-Z0-9]+" maxlength="68" />
-      </label>
-      <button class="button secondary">Request a new link</button>
-      <p role="status" id="sent"></p>
-    </form>
-    <p>
-      For help, email boosad.96.abhi@gmail.com with your payment ID and product name. Never send a
-      password or card details.
-    </p>
+    {stage !== 'disabled' && (
+      <>
+        <form method="post" id="pay">
+          <label>
+            Pattern or set
+            <select name="sku">
+              {editions.map((p) => (
+                <option value={p.id}>
+                  {p.name} · {displayPrice(p.tier)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Delivery email
+            <input name="email" type="email" autocomplete="email" required maxlength="254" />
+          </label>
+          <p>
+            INR billing. USD for reference. The bundle includes future premium releases. No account
+            required.
+          </p>
+          <button class="button">
+            {test ? 'Open Razorpay test checkout' : 'Open Razorpay checkout'}
+          </button>
+        </form>
+        <section id="result" aria-live="polite">
+          <p id="notice"></p>
+          <button id="download" class="button" hidden>
+            Download ZIP
+          </button>
+        </section>
+        <h2>{test ? 'Recover a test purchase' : 'Recover a purchase'}</h2>
+        <p>
+          Enter the original checkout email and Razorpay payment ID. Links expire in 15 minutes and
+          work once. Each purchase allows five downloads per file version.
+        </p>
+        <form method="post" id="recover">
+          <label>
+            Checkout email
+            <input name="email" type="email" required maxlength="254" />
+          </label>
+          <label>
+            Payment ID
+            <input name="paymentId" required pattern="pay_[a-zA-Z0-9]+" maxlength="68" />
+          </label>
+          <button class="button secondary">Request a new link</button>
+          <p role="status" id="sent"></p>
+        </form>
+        <p>
+          For help, email boosad.96.abhi@gmail.com with your payment ID and product name. Never send
+          a password or card details.
+        </p>
+      </>
+    )}
   </article>
 </Layout>
 <style>
@@ -92,132 +105,135 @@ import { displayPrice } from '../../config/premium';
 </style>
 <script>
   const pay = document.querySelector<HTMLFormElement>('#pay')!;
-  const recover = document.querySelector<HTMLFormElement>('#recover')!;
-  const button = document.querySelector<HTMLButtonElement>('#download')!;
-  const notice = document.querySelector<HTMLElement>('#notice')!;
-  let token = location.hash.slice(1);
-  if (token) {
-    history.replaceState(null, '', location.pathname);
-    pay.hidden = true;
-    notice.textContent = 'Your single-use test download is ready.';
-    button.hidden = false;
-  }
-  async function api(path: string, data: unknown) {
-    const response = await fetch('/api/route-b/' + path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-      cache: 'no-store',
-      redirect: 'error',
-    });
-    if (!response.ok) throw new Error('Unavailable');
-    return response;
-  }
-  async function download() {
-    button.disabled = true;
-    try {
-      const response = await api('download', { token });
-      if (response.headers.get('content-type') !== 'application/zip') throw new Error();
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(await response.blob());
-      a.download =
-        response.headers.get('Content-Disposition')?.match(/filename="([a-z-]+\.zip)"/)?.[1] ||
-        'stainora.zip';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      button.hidden = true;
-      token = '';
-      notice.textContent = 'Download started. Use your payment ID below if you need another link.';
-    } catch {
+  if (pay) {
+    const recover = document.querySelector<HTMLFormElement>('#recover')!;
+    const button = document.querySelector<HTMLButtonElement>('#download')!;
+    const notice = document.querySelector<HTMLElement>('#notice')!;
+    let token = location.hash.slice(1);
+    if (token) {
+      history.replaceState(null, '', location.pathname);
+      pay.hidden = true;
+      notice.textContent = 'Your single-use download is ready.';
       button.hidden = false;
-      notice.textContent = 'Download unavailable. Retry or request a new link below.';
-    } finally {
-      button.disabled = false;
     }
-  }
-  button.addEventListener('click', download);
-  pay.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const submit = pay.querySelector('button')!;
-    submit.disabled = true;
-    const data = Object.fromEntries(new FormData(pay));
-    notice.textContent = 'Preparing test checkout…';
-    try {
-      const order = await (await api('create', data)).json();
-      if (!(window as any).Razorpay)
-        await new Promise<void>((resolve, reject) => {
-          const script = document.createElement('script');
-          script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-          script.onload = () => resolve();
-          script.onerror = reject;
-          document.head.append(script);
-        });
-      const checkout = new (window as any).Razorpay({
-        key: order.keyId,
-        order_id: order.orderId,
-        amount: order.amount,
-        currency: 'INR',
-        name: 'Stainora',
-        description: order.name,
-        prefill: { email: data.email },
-        readonly: { email: true },
-        modal: {
-          ondismiss() {
-            submit.disabled = false;
-            notice.textContent = 'Checkout closed.';
-          },
-        },
-        handler: async (result: Record<string, string>) => {
-          const paymentId = result.razorpay_payment_id;
-          notice.textContent = 'Checking payment with Razorpay…';
-          try {
-            if (result.razorpay_order_id !== order.orderId) throw new Error();
-            const proof = {
-              orderId: order.orderId,
-              paymentId,
-              signature: result.razorpay_signature,
-            };
-            let response = await api('verify', proof);
-            for (const delay of [1500, 3000, 6000, 10000, 15000]) {
-              if (response.status !== 202) break;
-              notice.textContent =
-                'Waiting for Razorpay capture. Keep this page open. Do not pay again.';
-              await new Promise((resolve) => setTimeout(resolve, delay));
-              response = await api('verify', proof);
-            }
-            if (response.status !== 200) throw new Error();
-            token = (await response.json()).token;
-            await download();
-          } catch {
-            notice.textContent =
-              'Payment not yet verified. Save the ID and use recovery below after capture. Do not pay again.';
-          } finally {
-            notice.textContent += ' Payment ID: ' + paymentId;
-            submit.disabled = false;
-          }
-        },
+    async function api(path: string, data: unknown) {
+      const response = await fetch('/api/route-b/' + path, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        cache: 'no-store',
+        redirect: 'error',
       });
-      checkout.open();
-    } catch {
-      notice.textContent = 'Test checkout unavailable. No payment was started.';
-      submit.disabled = false;
+      if (!response.ok) throw new Error('Unavailable');
+      return response;
     }
-  });
-  recover.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const sent = document.querySelector('#sent')!;
-    const submit = recover.querySelector('button')!;
-    submit.disabled = true;
-    try {
-      await api('recover', Object.fromEntries(new FormData(recover)));
-      sent.textContent =
-        'If the details match an eligible purchase, check your inbox and spam folder.';
-    } catch {
-      sent.textContent = 'Recovery service unavailable. Please retry later.';
-    } finally {
-      submit.disabled = false;
+    async function download() {
+      button.disabled = true;
+      try {
+        const response = await api('download', { token });
+        if (response.headers.get('content-type') !== 'application/zip') throw new Error();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(await response.blob());
+        a.download =
+          response.headers.get('Content-Disposition')?.match(/filename="([a-z-]+\.zip)"/)?.[1] ||
+          'stainora.zip';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+        button.hidden = true;
+        token = '';
+        notice.textContent =
+          'Download started. Use your payment ID below if you need another link.';
+      } catch {
+        button.hidden = false;
+        notice.textContent = 'Download unavailable. Retry or request a new link below.';
+      } finally {
+        button.disabled = false;
+      }
     }
-  });
+    button.addEventListener('click', download);
+    pay.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submit = pay.querySelector('button')!;
+      submit.disabled = true;
+      const data = Object.fromEntries(new FormData(pay));
+      notice.textContent = 'Preparing checkout…';
+      try {
+        const order = await (await api('create', data)).json();
+        if (!(window as any).Razorpay)
+          await new Promise<void>((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+            script.onload = () => resolve();
+            script.onerror = reject;
+            document.head.append(script);
+          });
+        const checkout = new (window as any).Razorpay({
+          key: order.keyId,
+          order_id: order.orderId,
+          amount: order.amount,
+          currency: 'INR',
+          name: 'Stainora',
+          description: order.name,
+          prefill: { email: data.email },
+          readonly: { email: true },
+          modal: {
+            ondismiss() {
+              submit.disabled = false;
+              notice.textContent = 'Checkout closed.';
+            },
+          },
+          handler: async (result: Record<string, string>) => {
+            const paymentId = result.razorpay_payment_id;
+            notice.textContent = 'Checking payment with Razorpay…';
+            try {
+              if (result.razorpay_order_id !== order.orderId) throw new Error();
+              const proof = {
+                orderId: order.orderId,
+                paymentId,
+                signature: result.razorpay_signature,
+              };
+              let response = await api('verify', proof);
+              for (const delay of [1500, 3000, 6000, 10000, 15000]) {
+                if (response.status !== 202) break;
+                notice.textContent =
+                  'Waiting for Razorpay capture. Keep this page open. Do not pay again.';
+                await new Promise((resolve) => setTimeout(resolve, delay));
+                response = await api('verify', proof);
+              }
+              if (response.status !== 200) throw new Error();
+              token = (await response.json()).token;
+              await download();
+            } catch {
+              notice.textContent =
+                'Payment not yet verified. Save the ID and use recovery below after capture. Do not pay again.';
+            } finally {
+              notice.textContent += ' Payment ID: ' + paymentId;
+              submit.disabled = false;
+            }
+          },
+        });
+        checkout.open();
+      } catch {
+        notice.textContent = 'Checkout unavailable. No payment was started.';
+        submit.disabled = false;
+      }
+    });
+    recover.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const sent = document.querySelector('#sent')!;
+      const submit = recover.querySelector('button')!;
+      submit.disabled = true;
+      try {
+        await api('recover', Object.fromEntries(new FormData(recover)));
+        sent.textContent =
+          'If the details match an eligible purchase, check your inbox and spam folder.';
+      } catch {
+        sent.textContent = 'Recovery service unavailable. Please retry later.';
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
 </script>

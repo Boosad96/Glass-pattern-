@@ -1,4 +1,4 @@
--- Apply only to the separate Route B test D1 binding.
+-- Apply only to a dedicated Route B D1 database.
 CREATE TABLE IF NOT EXISTS rb_orders (
   provider_id TEXT PRIMARY KEY,
   receipt TEXT NOT NULL UNIQUE,
