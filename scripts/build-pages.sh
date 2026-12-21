@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# This review branch must never auto-publish a Pages preview.
-if [[ "${CF_PAGES_BRANCH:-}" == route-b-auto-download-v1 ]]; then
-  echo "Route B is under review. Automatic deployment is blocked." >&2
-  exit 1
-fi
 cd "$(dirname "$0")/.."
+
+# Replacing the sentinel is the final, owner-approved preview setup step.
+if [[ "${CF_PAGES_BRANCH:-}" == route-b-auto-download-v1 ]]; then
+  if ! grep -Eq '^database_id = "[[:xdigit:]]{8}(-[[:xdigit:]]{4}){3}-[[:xdigit:]]{12}"$' wrangler.toml ||
+     grep -Fq '00000000-0000-0000-0000-000000000000' wrangler.toml; then
+    echo "Route B preview blocked until the approved test D1 UUID is configured." >&2
+    exit 1
+  fi
+fi
 
 # Wrangler vars configure Functions. Astro needs these values during the build.
 export PUBLIC_SITE_URL=https://stainora.com

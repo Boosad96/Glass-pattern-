@@ -19,3 +19,24 @@ SITE_URL = "https://stainora.com"
 # Guest checkout flags default to false when absent. Set server variables only after review:
 # PUBLIC_CHECKOUT_ENABLED = "true"
 # LIVE_CHECKOUT_ENABLED = "true" # requires live key, HTTPS SITE_URL and PAYMENTS_MODE=live
+
+# Route B sandbox only. Production remains on Payment Pages.
+# Pages previews share encrypted secrets. Restrict previews to trusted code.
+[env.preview.vars]
+SITE_URL = "https://route-b-auto-download-v1.stainora.pages.dev"
+ACCESS_MODE = "FREE_ONLY"
+REFERRALS_ENABLED = "false"
+PAYMENTS_MODE = "disabled"
+ROUTE_B_MODE = "test"
+ROUTE_B_ORIGIN = "https://route-b-auto-download-v1.stainora.pages.dev"
+ROUTE_B_FROM = "onboarding@resend.dev"
+
+[[env.preview.d1_databases]]
+binding = "ROUTE_B_DB"
+database_name = "stainora-route-b-test"
+# Replace only this sentinel with the new sandbox UUID after preview approval.
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[env.preview.r2_buckets]]
+binding = "ROUTE_B_FILES"
+bucket_name = "stainora-route-b-test-files"

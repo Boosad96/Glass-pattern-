@@ -1,6 +1,6 @@
 # Route B guest checkout • review and test only
 
-This branch is isolated from the public catalogue. Its Pages build guard blocks automatic publication of this branch. Do not merge or deploy before Muse verification and owner approval. Keep the three hosted Payment Pages, INR prices, personal licence, 24-hour manual email fallback and disabled integrated production checkout unchanged.
+This branch is isolated from the public catalogue. Its Pages build guard blocks publication until the test D1 UUID is configured. Follow [Muse’s browser checklist](MUSE_ROUTE_B_PREVIEW.md) for the approved preview setup. Do not merge or deploy before Muse verification and owner approval. Keep the three hosted Payment Pages, INR prices, personal licence, 24-hour manual email fallback and disabled integrated production checkout unchanged.
 
 ## How access works
 
@@ -31,7 +31,7 @@ Use an isolated test service with a fixed HTTPS origin. For local Pages emulatio
 | ROUTE_B_WEBHOOK_SECRET | Independent secret configured on the Razorpay test webhook and as a matching service secret. |
 | ROUTE_B_EMAIL_HMAC_KEY | Independent random key with at least 32 bytes of entropy, stored as a service secret. Rotation needs a buyer lookup migration. |
 | ROUTE_B_RESEND_API_KEY | Resend sending-only API key restricted to the verified sender domain. Store as a service secret. Disable click and open tracking. |
-| ROUTE_B_FROM | Verified Resend sender address in sandbox runtime settings. |
+| ROUTE_B_FROM | For the first preview use onboarding@resend.dev and the Resend account’s own inbox. See the browser checklist for verified domains. |
 | ROUTE_B_MODE, ROUTE_B_ORIGIN | Sandbox runtime text values. Use test and the exact HTTPS origin without a trailing slash. Keep production unset. |
 | ROUTE_B_DB | Dedicated sandbox D1 binding. Apply only migrations/0009_route_b.sql to an empty test database. |
 | ROUTE_B_FILES | Dedicated private sandbox R2 binding. Disable public access and custom domains. Upload the seven sample ZIPs with the test/ prefix. Native bindings need no storage API keys. |
