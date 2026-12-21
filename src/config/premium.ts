@@ -1,7 +1,7 @@
 // Hosted Payment Pages only. Empty or unrecognised links keep orders closed.
-const RAZORPAY_SINGLE_URL = '';
-const RAZORPAY_COLLECTION_URL = '';
-const RAZORPAY_BUNDLE_URL = '';
+const RAZORPAY_SINGLE_URL = 'https://rzp.io/rzp/ZtdjJtv';
+const RAZORPAY_COLLECTION_URL = 'https://rzp.io/rzp/go0kIFG';
+const RAZORPAY_BUNDLE_URL = 'https://rzp.io/rzp/UeYgwi3';
 export const PREMIUM_PAYMENT_LINKS = {
   single: RAZORPAY_SINGLE_URL,
   collection: RAZORPAY_COLLECTION_URL,

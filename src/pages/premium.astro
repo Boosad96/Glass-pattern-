@@ -31,7 +31,7 @@ const sets = [
     name: 'Complete Bundle',
     items: panels,
     tier: 'bundle' as Tier,
-    note: 'All five panels, from the first garden visit to moonrise.',
+    note: 'All five current premium patterns, plus future updates and new premium patterns as they’re released, at no extra charge.',
   },
 ];
 const art = (id: string) => '/premium-art/' + id + '.webp';
@@ -154,10 +154,21 @@ const schema = sets.map(({ id, name, items, note, tier }) => ({
     <section id="delivery">
       <h2>Delivery &amp; FAQ</h2>
       <p>
-        When orders open, pay in INR on a Razorpay Payment Page. Email your payment ID and exact
-        product name to <strong>boosad.96.abhi@gmail.com</strong>. We’ll verify the payment and
-        manually email your files within 24 hours of your message (IST).
+        Pay in INR on a Razorpay Payment Page. Email your payment ID and exact product name to{' '}
+        <strong>boosad.96.abhi@gmail.com</strong>. We’ll verify the payment and manually email your
+        files within 24 hours of your message (IST).
       </p>
+      <details>
+        <summary>What does the Complete Bundle add?</summary>
+        <p>
+          Five singles cost ₹1,245. The Complete Bundle also includes future updates and new premium
+          patterns at no extra charge. The Garden Collection includes only the four listed designs.
+        </p>
+        <p>
+          When a new pattern or update appears, email the address above with your original bundle
+          payment ID and the title to request the files. Releases have no fixed schedule.
+        </p>
+      </details>
       <details>
         <summary>What if my files haven’t arrived?</summary>
         <p>
@@ -182,12 +193,14 @@ const schema = sets.map(({ id, name, items, note, tier }) => ({
       <h2>Draft purchase terms</h2>
       <p>
         One purchase covers the selected digital files for one maker. Keep the payment ID and
-        specify your selection by email. No subscription or automatic renewal applies.
+        specify your selection by email. Only the Complete Bundle covers all current premium
+        patterns, future updates and new premium patterns as released. One payment covers these
+        files. No subscription or automatic renewal applies.
       </p>
       <p>
-        <b>Personal licence.</b> Print working copies and make panels for yourself or as gifts.
-        Selling finished work, sharing files, redistribution and resale require separate written
-        permission.
+        <b>Personal licence.</b> The same personal licence applies to future bundle releases and
+        updates. Print working copies and make panels for yourself or as gifts. Selling finished
+        work, sharing files, redistribution and resale require separate written permission.
       </p>
       <p>
         <b>Refunds.</b> Email the address above for a duplicate charge, missing delivery or damaged

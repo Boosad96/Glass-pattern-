@@ -5,7 +5,12 @@ const rows = [
   ['Free', '₹0/$0', patterns.length + ' library patterns', '/patterns/'],
   ['Single', displayPrice('single'), 'Choose one design', '/premium/#singles'],
   ['Collection', displayPrice('collection'), 'Four garden designs', '/premium/#collection'],
-  ['Bundle', displayPrice('bundle'), 'All five designs', '/premium/#bundle'],
+  [
+    'Bundle',
+    displayPrice('bundle'),
+    'All premium patterns, including future updates and new releases',
+    '/premium/#bundle',
+  ],
 ];
 ---
 
@@ -21,8 +26,8 @@ const rows = [
     ))}
   </div>
   <p>
-    Prices are billed in INR. USD amounts are for reference only. All five designs cost less as
-    separate singles than as a bundle.
+    Prices are billed in INR. USD amounts are for reference only. Only the Complete Bundle includes
+    future premium releases at no extra charge.
   </p>
 </section>
 <style>
