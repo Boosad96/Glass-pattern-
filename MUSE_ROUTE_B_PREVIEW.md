@@ -71,7 +71,7 @@ The separate Route B test handler accepts only a test key and the exact origin. 
 
 ## 6 • Owner only — Razorpay Test Mode webhook
 
-1. Razorpay Dashboard → switch to **Test Mode** and confirm the same merchant as the saved test keys. Confirm automatic capture in test mode only. Do not change a shared live capture setting.
+1. Razorpay Dashboard → switch to **Test Mode** and confirm the same merchant as the saved test keys. The signed test callback can request capture for a matching authorized test payment. A fresh verification must confirm capture and a paid order. Do not change a shared live capture setting.
 2. Accounts & Settings → Website and app settings → Webhooks → + Add New Webhook. Paste this exact HTTPS URL with no trailing slash:
 
 ```text

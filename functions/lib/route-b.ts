@@ -144,18 +144,12 @@ async function reconcile(
   }
   // The Checkout callback can precede settlement. Retry only while capture or the
   // corresponding order is pending. Never return a ticket for authorization alone.
-  if (callback && payment.status === 'authorized') throw json({ pending: true }, 202);
   if (
     typeof payment.email !== 'string' ||
     order.email_hash !==
       (await hmac(env.ROUTE_B_EMAIL_HMAC_KEY, 'buyer:' + payment.email.trim().toLowerCase()))
   )
     throw json({ error: 'checkout_email_mismatch' }, 409);
-  if (
-    payment.amount_refunded !== 0 ||
-    !paymentMatches(payment, { ...order, provider_order_id: order.provider_id, currency: 'INR' })
-  )
-    throw json({ error: 'capture_unverified' }, 409);
   const remote = await razor(env, 'orders/' + order.provider_id);
   if (
     remote.id !== order.provider_id ||
@@ -165,6 +159,33 @@ async function reconcile(
     remote.amount !== order.amount
   )
     throw json({ error: 'order_mismatch' }, 409);
+  if (callback && payment.status === 'authorized') {
+    requireValid(
+      env.ROUTE_B_MODE === 'test' &&
+        env.ROUTE_B_RAZORPAY_KEY_ID.startsWith('rzp_test_') &&
+        order.state === 'pending' &&
+        payment.captured === false &&
+        payment.amount_refunded === 0,
+      409,
+    );
+    if (
+      remote.status === 'attempted' &&
+      remote.amount_due === order.amount &&
+      remote.amount_paid === 0
+    ) {
+      // Automatic capture may race this test request. Only subsequent independent reads grant access.
+      await razor(env, 'payments/' + pid + '/capture', {
+        method: 'POST',
+        body: JSON.stringify({ amount: order.amount, currency: 'INR' }),
+      }).catch(() => null);
+    }
+    throw json({ pending: true }, 202);
+  }
+  if (
+    payment.amount_refunded !== 0 ||
+    !paymentMatches(payment, { ...order, provider_order_id: order.provider_id, currency: 'INR' })
+  )
+    throw json({ error: 'capture_unverified' }, 409);
   if (callback && ['created', 'attempted'].includes(remote.status))
     throw json({ pending: true }, 202);
   requireValid(

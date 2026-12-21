@@ -79,6 +79,7 @@ beforeEach(() => {
         return Response.json(order);
       }
       if (url.endsWith('/orders/' + orderId)) return Response.json(order);
+      if (url.endsWith('/payments/' + paymentId + '/capture')) return Response.json({});
       if (url.endsWith('/payments/' + paymentId)) return Response.json(payment);
       throw Error('Unexpected request');
     }),
@@ -301,7 +302,16 @@ it('withholds a ticket until capture and paid order are both confirmed', async (
   await create();
   payment.status = 'authorized';
   payment.captured = false;
+  Object.assign(order, { status: 'attempted', amount_due: order.amount, amount_paid: 0 });
   expect((await verify()).status).toBe(202);
+  expect(fetch).toHaveBeenCalledWith(
+    'https://api.razorpay.com/v1/payments/' + paymentId + '/capture',
+    expect.objectContaining({
+      method: 'POST',
+      body: JSON.stringify({ amount: order.amount, currency: 'INR' }),
+    }),
+  );
+  Object.assign(order, { amount_due: 0, amount_paid: order.amount });
   expect(state()).toBe('pending');
   payment.status = 'captured';
   payment.captured = true;
