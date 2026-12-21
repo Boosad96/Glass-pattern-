@@ -1,4 +1,5 @@
 ---
+import HummingbirdHero from '../components/HummingbirdHero.astro';
 import Newsletter from '../components/Newsletter.astro';
 import Layout from '../layouts/Layout.astro';
 import PatternCard from '../components/PatternCard.astro';
@@ -10,108 +11,7 @@ import { patterns } from '../data/patterns';
   exactTitle
   description="Discover free stained glass patterns with Stainora. Color, resize and print original designs in your browser. Design. Color. Create."
 >
-  <section class="hero container">
-    <div class="hero-copy">
-      <div class="overline">
-        <span></span> DESIGN. COLOR. CREATE.
-      </div>
-      <h1>
-        Beautiful stained glass <br />
-        patterns.
-        <br />
-        <em>Made yours.</em>
-      </h1>
-      <p>
-        Find a design you love. Make the colors your own.
-        <br class="desktop-break" /> Let a little more light in.
-      </p>
-      <div class="hero-buttons">
-        <a class="button" href="/patterns/free/">
-          Explore free patterns <span aria-hidden="true">→</span>
-        </a>
-        <a class="text-link" href="/editor/">
-          Create something yours <span aria-hidden="true">→</span>
-        </a>
-      </div>
-      <div class="hero-reassurance">
-        <span>
-          <i>✓</i> Free to explore
-        </span>
-        <span>
-          <i>✓</i> No account needed
-        </span>
-        <span>
-          <i>✓</i> Made by you
-        </span>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="window-scene">
-        <div class="window-bar vertical"></div>
-        <div class="window-bar horizontal"></div>
-        <div class="plant-shadow"></div>
-        <div class="hanging-chain chain-left"></div>
-        <div class="hanging-chain chain-right"></div>
-        <div class="hanging-glass">
-          <img
-            id="hero-pattern"
-            src="/patterns/golden-bloom.svg"
-            alt="Original golden bloom stained glass rosette in amber, sage and cream"
-            width="600"
-            height="600"
-            fetchpriority="high"
-          />
-        </div>
-        <span class="scene-caption">A little inspiration for your next sunny afternoon.</span>
-      </div>
-      <div class="hero-label">
-        <div>
-          <span class="eyebrow">MEET YOUR NEXT PROJECT</span>
-          <a href="/patterns/golden-bloom/">
-            <strong>Golden bloom</strong> <span>→</span>
-          </a>
-          <span>16 pieces · A study in sunlight</span>
-        </div>
-        <div class="hero-swatches" aria-label="Preview a palette">
-          <button
-            aria-label="Preview meadow palette"
-            data-hero-palette="meadow"
-            class="active"
-            style="--swatch:#b18f49"
-          ></button>
-          <button
-            aria-label="Preview coastal palette"
-            data-hero-palette="coastal"
-            style="--swatch:#568b8f"
-          ></button>
-          <button
-            aria-label="Preview rose palette"
-            data-hero-palette="rose"
-            style="--swatch:#b67370"
-          ></button>
-        </div>
-      </div>
-      <div class="handwritten">
-        your colors, your kind of beautiful <span>→</span>
-      </div>
-    </div>
-  </section>
-  <div class="trust-strip">
-    <div class="container">
-      <span>
-        <b>✧</b> Original designs
-      </span>
-      <span>
-        <b>◒</b> Endless color possibilities
-      </span>
-      <span>
-        <b>▤</b> Print at home
-      </span>
-      <span>
-        <b>♡</b> A slower kind of creativity
-      </span>
-    </div>
-  </div>
+  <HummingbirdHero />
   <section class="section container">
     <div class="section-heading">
       <div>
@@ -356,20 +256,5 @@ import { patterns } from '../data/patterns';
       ✳
     </span>
   </section>
-  <script>
-    document.querySelectorAll<HTMLButtonElement>('[data-hero-palette]').forEach((b) =>
-      b.addEventListener('click', () => {
-        document
-          .querySelectorAll('[data-hero-palette]')
-          .forEach((x) => x.classList.remove('active'));
-        b.classList.add('active');
-        const image = document.querySelector<HTMLImageElement>('#hero-pattern')!;
-        image.src =
-          b.dataset.heroPalette === 'meadow'
-            ? '/patterns/golden-bloom.svg'
-            : `/images/golden-bloom-${b.dataset.heroPalette}.svg`;
-      }),
-    );
-  </script>
   <Newsletter variant="home" />
 </Layout>

@@ -8,7 +8,7 @@ test('home, responsive layouts, real screenshots and accessibility', async ({ pa
   for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: width === 1440 ? 1000 : 800 });
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Beautiful stained glass');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Free Stained Glass');
     await expect(page.locator('img').first()).toBeVisible();
     await page
       .locator('img[loading=lazy]')
@@ -28,11 +28,14 @@ test('home, responsive layouts, real screenshots and accessibility', async ({ pa
     [],
   );
   expect(errors).toEqual([]);
-  await page.getByRole('button', { name: 'Preview coastal palette' }).click();
-  await expect(page.locator('#hero-pattern')).toHaveAttribute(
-    'src',
-    '/images/golden-bloom-coastal.svg',
+  const bird = page.locator('#hero-pattern');
+  await expect(bird).toHaveAttribute('src', '/images/landing-3d/hero-hummingbird.webp');
+  await expect(bird).toHaveJSProperty('naturalWidth', 470);
+  await expect(page.locator('.hero3d-suncatcher a')).toHaveAttribute(
+    'href',
+    '/patterns/hovering-jewel/',
   );
+  await expect(page.locator('.hero3d-scene .float-card')).toHaveCount(3);
 });
 test('discovery, favorites and detail sharing', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);

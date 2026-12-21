@@ -1,0 +1,641 @@
+---
+import { patterns } from '../data/patterns';
+---
+
+<section class="hero3d" aria-label="Free stained glass patterns">
+  <div class="hero3d-rays" aria-hidden="true"></div>
+  <div class="container hero3d-grid">
+    <div class="hero3d-copy">
+      <p class="hero3d-pill">
+        <span aria-hidden="true">✦</span> {patterns.length} FREE PRINTABLE PATTERNS
+      </p>
+      <h1>
+        Free Stained Glass
+        <br />
+        <em>Patterns</em>
+      </h1>
+      <p class="hero3d-sub">Printable patterns for beginners and makers</p>
+      <p class="hero3d-lede">
+        Download, print at home, and cut glass with confidence — from suncatchers to statement
+        panels. Color and resize every original design in your browser, no account needed.
+      </p>
+      <div class="hero3d-buttons">
+        <a class="hero3d-cta" href="/patterns/free/">
+          Browse Patterns <span aria-hidden="true">→</span>
+        </a>
+        <a class="hero3d-ghost" href="/guides/choosing-your-first-pattern/">
+          <span aria-hidden="true">▤</span> Beginner Guide
+        </a>
+      </div>
+      <div class="hero3d-trust">
+        <span>
+          <b aria-hidden="true">▤</b>Print-ready
+          <br />
+          PDFs
+        </span>
+        <span>
+          <b aria-hidden="true">✂</b>Beginner
+          <br />
+          friendly
+        </span>
+        <span>
+          <b aria-hidden="true">↓</b>Free
+          <br />
+          forever
+        </span>
+        <span>
+          <b aria-hidden="true">♡</b>No account
+          <br />
+          needed
+        </span>
+      </div>
+    </div>
+    <div class="hero3d-scene" data-tilt>
+      <div class="hero3d-caustics" aria-hidden="true"></div>
+      <a class="float-card float-butterfly" data-depth="18" href="/patterns/painted-wings/">
+        <img
+          src="/images/landing-3d/float-butterfly.webp"
+          alt="Painted wings butterfly stained glass artwork"
+          width="348"
+          height="368"
+          fetchpriority="high"
+        />
+        <strong>Painted Wings</strong>
+        <small>Free PDF · 13 pieces</small>
+      </a>
+      <a class="float-card float-ginkgo" data-depth="26" href="/patterns/fern-and-light/">
+        <img
+          src="/images/landing-3d/float-ginkgo.webp"
+          alt="Fern and light botanical stained glass artwork"
+          width="304"
+          height="328"
+          loading="lazy"
+        />
+        <strong>Fern &amp; Light</strong>
+        <small>Free PDF · 13 pieces</small>
+      </a>
+      <div class="hero3d-suncatcher" data-depth="8">
+        <span class="hero3d-chain" aria-hidden="true"></span>
+        <a
+          href="/patterns/hovering-jewel/"
+          aria-label="View Hovering jewel free hummingbird pattern"
+        >
+          <img
+            id="hero-pattern"
+            src="/images/landing-3d/hero-hummingbird.webp"
+            alt="Hummingbird and orange flowers circular stained glass suncatcher"
+            width="940"
+            height="940"
+            fetchpriority="high"
+          />
+        </a>
+      </div>
+      <a class="float-card float-mandala" data-depth="22" href="/patterns/rose-window/">
+        <img
+          src="/images/landing-3d/float-mandala.webp"
+          alt="Rose window floral mandala stained glass artwork"
+          width="328"
+          height="380"
+          loading="lazy"
+        />
+        <strong>Rose Window</strong>
+        <small>Free PDF · 20 pieces</small>
+      </a>
+      <div class="glass-chip chip-new" data-depth="34">
+        <span class="chip-icon" aria-hidden="true">
+          ↓
+        </span>
+        <span>
+          <strong>Free library</strong>
+          <small>{patterns.length} original patterns</small>
+        </span>
+        <span class="chip-leaf" aria-hidden="true">
+          ❧
+        </span>
+      </div>
+      <div class="glass-chip chip-print" data-depth="30">
+        <span class="chip-icon leaf" aria-hidden="true">
+          ❧
+        </span>
+        <span>
+          <strong>Print &amp; Cut</strong>
+          <small>Lines + color guide included</small>
+          <i class="chip-bars" aria-hidden="true"></i>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const scene = document.querySelector<HTMLElement>('.hero3d-scene');
+  if (scene && matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+    const layers = scene.querySelectorAll<HTMLElement>('[data-depth]');
+    scene.addEventListener('pointermove', (event) => {
+      const bounds = scene.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      scene.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg');
+      scene.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
+      layers.forEach((layer) => {
+        const depth = Number(layer.dataset.depth);
+        layer.style.translate = (-x * depth).toFixed(1) + 'px ' + (-y * depth).toFixed(1) + 'px';
+      });
+    });
+    scene.addEventListener('pointerleave', () => {
+      scene.style.removeProperty('--rx');
+      scene.style.removeProperty('--ry');
+      layers.forEach((layer) => layer.style.removeProperty('translate'));
+    });
+  }
+</script>
+<style>
+  .hero3d {
+    color: #3d2412;
+    background:
+      radial-gradient(60% 80% at 88% 0, #ffe9bd 0%, #0000 55%),
+      radial-gradient(45% 60% at 55% 110%, #fde3c2 0%, #0000 60%),
+      linear-gradient(#fff6e6, #fffaf0 70%, #fff8ec);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero3d-rays {
+    background: repeating-conic-gradient(
+      from -18deg at 96% -10%,
+      #ffcd6e21 0 4deg,
+      transparent 4deg 11deg
+    );
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    mask-image: radial-gradient(70% 90% at 90% 0, #000 30%, #0000 75%);
+  }
+  .hero3d-grid {
+    grid-template-columns: 1.02fr 1.15fr;
+    align-items: center;
+    gap: 30px;
+    min-height: 640px;
+    padding: 54px 0 64px;
+    display: grid;
+    position: relative;
+  }
+  .hero3d-pill {
+    letter-spacing: 1.6px;
+    color: #8a4d12;
+    background: #fffdf7cc;
+    border: 1px solid #e8cfa4;
+    border-radius: 999px;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 26px;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    box-shadow: 0 6px 16px #925a141a;
+  }
+  .hero3d-copy h1 {
+    letter-spacing: -1.5px;
+    color: #3d2412;
+    margin: 0 0 22px;
+    font-size: clamp(48px, 4.7vw, 74px);
+    font-weight: 500;
+    line-height: 1.04;
+  }
+  .hero3d-copy h1 em {
+    color: #d2690a;
+    white-space: nowrap;
+    font-style: italic;
+    position: relative;
+  }
+  .hero3d-copy h1 em:after {
+    content: '';
+    background: linear-gradient(90deg, #e8890c, #f5b04c);
+    border-radius: 50%;
+    height: 5px;
+    position: absolute;
+    bottom: -6px;
+    left: 2px;
+    right: 2px;
+    transform: rotate(-1.2deg);
+  }
+  .hero3d-sub {
+    color: #54371c;
+    margin: 0 0 12px;
+    font-size: clamp(19px, 1.8vw, 25px);
+    font-weight: 500;
+  }
+  .hero3d-lede {
+    color: #6f5942;
+    max-width: 520px;
+    margin: 0 0 32px;
+    font-size: 16.5px;
+    line-height: 1.65;
+  }
+  .hero3d-buttons {
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 42px;
+    display: flex;
+  }
+  .hero3d-cta {
+    color: #fff;
+    background: linear-gradient(135deg, #b85a06, #994206);
+    border-radius: 999px;
+    align-items: center;
+    gap: 34px;
+    padding: 18px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+    display: inline-flex;
+    box-shadow:
+      0 16px 30px #c2610a61,
+      inset 0 1px #ffffff73;
+  }
+  .hero3d-cta:hover {
+    color: #fff;
+    transform: translateY(-3px) scale(1.015);
+    box-shadow: 0 22px 38px #c2610a6b;
+  }
+  .hero3d-ghost {
+    color: #4a2f18;
+    background: #fffdf7d9;
+    border: 1px solid #e3c491;
+    border-radius: 999px;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform 0.2s;
+    display: inline-flex;
+    box-shadow: 0 10px 22px #925a141f;
+  }
+  .hero3d-ghost:hover {
+    color: #b45309;
+    transform: translateY(-3px);
+  }
+  .hero3d-trust {
+    align-items: stretch;
+    gap: 0;
+    display: flex;
+  }
+  .hero3d-trust span {
+    text-align: center;
+    color: #6f5942;
+    border-left: 1px solid #eed9b8;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 0 22px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    display: flex;
+  }
+  .hero3d-trust span:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .hero3d-trust b {
+    color: #8a4d12;
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .hero3d-scene {
+    perspective: 1200px;
+    height: 620px;
+    transform-style: preserve-3d;
+    position: relative;
+  }
+  .hero3d-suncatcher {
+    width: min(460px, 64%);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    filter: drop-shadow(0 34px 34px #783e0559);
+    transition: transform 0.25s ease-out;
+    position: absolute;
+    top: 44px;
+    right: 11%;
+  }
+  .hero3d-suncatcher img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 6px solid #5b3a1a;
+    border-radius: 50%;
+    width: 100%;
+    height: auto;
+    box-shadow:
+      inset 0 0 0 4px #d9a441,
+      0 0 90px #f5b04c8c;
+  }
+  .hero3d-chain {
+    background: repeating-linear-gradient(#7a5a30 0 4px, #d9b878 4px 7px);
+    width: 2px;
+    height: 62px;
+    position: absolute;
+    top: -58px;
+    left: 50%;
+    transform: translate(-50%);
+  }
+  .hero3d-chain:before,
+  .hero3d-chain:after {
+    content: '';
+    background: repeating-linear-gradient(#7a5a30 0 4px, #d9b878 4px 7px);
+    width: 2px;
+    height: 58px;
+    position: absolute;
+    top: 8px;
+  }
+  .hero3d-chain:before {
+    transform-origin: top;
+    left: -34px;
+    transform: rotate(33deg);
+  }
+  .hero3d-chain:after {
+    transform-origin: top;
+    right: -34px;
+    transform: rotate(-33deg);
+  }
+  .hero3d-caustics {
+    filter: blur(14px);
+    background:
+      radial-gradient(at 30%, #508cdc73, #0000 45%),
+      radial-gradient(at 55% 40%, #f5a03c8c, #0000 50%),
+      radial-gradient(at 75% 60%, #c8507859, #0000 45%);
+    border-radius: 50%;
+    width: 66%;
+    height: 110px;
+    position: absolute;
+    bottom: 26px;
+    right: 6%;
+    transform: rotate(-4deg);
+  }
+  .float-card {
+    z-index: 3;
+    will-change: translate;
+    background: #fffdf7;
+    border: 1px solid #f0ddc2;
+    border-radius: 14px;
+    flex-direction: column;
+    padding: 9px 9px 12px;
+    transition: box-shadow 0.25s;
+    display: flex;
+    position: absolute;
+    box-shadow: 0 24px 38px #783e0547;
+  }
+  .float-card:hover {
+    color: #3d2412;
+    box-shadow: 0 34px 48px #783e055c;
+  }
+  .float-card img {
+    object-fit: cover;
+    border-radius: 9px;
+    width: 100%;
+  }
+  .float-card strong {
+    color: #3d2412;
+    margin: 9px 4px 1px;
+    font-size: 13.5px;
+  }
+  .float-card small {
+    color: #8a7156;
+    margin: 0 4px;
+    font-size: 11px;
+  }
+  .float-butterfly {
+    width: 172px;
+    top: 34px;
+    left: 0;
+    transform: rotate(-5deg);
+  }
+  .float-butterfly img {
+    height: 158px;
+  }
+  .float-ginkgo {
+    width: 158px;
+    bottom: 64px;
+    left: 3%;
+    transform: rotate(6deg);
+  }
+  .float-ginkgo img {
+    height: 146px;
+  }
+  .float-mandala {
+    width: 164px;
+    bottom: 118px;
+    right: 0;
+    transform: rotate(5deg);
+  }
+  .float-mandala img {
+    height: 162px;
+  }
+  .glass-chip {
+    z-index: 4;
+    backdrop-filter: blur(10px);
+    will-change: translate;
+    background: #fffdf7c7;
+    border: 1px solid #ffffffe6;
+    border-radius: 16px;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 18px;
+    display: flex;
+    position: absolute;
+    box-shadow: 0 20px 36px #783e0540;
+  }
+  .glass-chip strong {
+    color: #3d2412;
+    font-size: 15px;
+    line-height: 1.25;
+    display: block;
+  }
+  .glass-chip small {
+    color: #7d6449;
+    font-size: 12px;
+    display: block;
+  }
+  .chip-icon {
+    color: #fff;
+    background: linear-gradient(135deg, #f5b04c, #d97706);
+    border-radius: 50%;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    display: grid;
+    box-shadow: 0 8px 16px #c2610a66;
+  }
+  .chip-icon.leaf {
+    box-shadow: none;
+    color: #b45309;
+    background: 0 0;
+    width: auto;
+    font-size: 26px;
+  }
+  .chip-leaf {
+    color: #7d9b4a;
+    font-size: 26px;
+  }
+  .chip-new {
+    top: 96px;
+    right: -6px;
+    transform: rotate(3deg);
+  }
+  .chip-print {
+    bottom: 8px;
+    right: 2%;
+    transform: rotate(-2deg);
+  }
+  .chip-bars {
+    background: linear-gradient(
+      90deg,
+      #e8890c 0 32%,
+      #f5cf8a 32% 55%,
+      #7aa7d9 55% 72%,
+      #d9d3c4 72% 100%
+    );
+    border-radius: 3px;
+    width: 150px;
+    height: 6px;
+    margin-top: 7px;
+    display: block;
+  }
+  @media (width<=1020px) {
+    .hero3d-grid {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      padding-top: 40px;
+    }
+    .hero3d-copy {
+      text-align: center;
+    }
+    .hero3d-lede {
+      margin-inline: auto;
+    }
+    .hero3d-buttons,
+    .hero3d-trust {
+      justify-content: center;
+    }
+    .hero3d-scene {
+      width: 100%;
+      max-width: 640px;
+      height: 560px;
+      margin: 0 auto;
+    }
+  }
+  @media (width<=760px) {
+    .hero3d-copy h1 {
+      font-size: 48px;
+    }
+    .hero3d-trust span {
+      padding: 0 12px;
+    }
+    .hero3d-scene {
+      height: 470px;
+    }
+    .hero3d-suncatcher {
+      width: 64%;
+      right: 12%;
+    }
+    .float-butterfly {
+      width: 128px;
+    }
+    .float-butterfly img {
+      height: 112px;
+    }
+    .float-ginkgo {
+      width: 118px;
+      bottom: 44px;
+    }
+    .float-ginkgo img {
+      height: 104px;
+    }
+    .float-mandala {
+      width: 122px;
+      bottom: 96px;
+    }
+    .float-mandala img {
+      height: 116px;
+    }
+    .chip-new {
+      padding: 10px 13px;
+      top: 64px;
+      right: 0;
+    }
+    .chip-print {
+      bottom: 0;
+    }
+    .glass-chip strong {
+      font-size: 13px;
+    }
+    .chip-bars {
+      width: 104px;
+    }
+  }
+  @media (width<=540px) {
+    .hero3d-scene {
+      height: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 8px;
+      padding-top: 32px;
+    }
+    .hero3d-suncatcher {
+      position: relative;
+      inset: auto;
+      grid-area: 1 / 1 / 2 / -1;
+      width: 85%;
+      justify-self: center;
+    }
+    .float-card {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      padding: 5px;
+      text-align: center;
+    }
+    .float-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+    .float-card strong {
+      font-size: 13px;
+      line-height: 1.2;
+    }
+    .glass-chip,
+    .float-card small {
+      display: none;
+    }
+    .hero3d-trust {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 14px;
+    }
+    .hero3d-trust span {
+      padding: 0;
+      border: 0;
+    }
+  }
+  @media (width<=430px) {
+    .hero3d-trust {
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .hero3d-trust span {
+      border: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero3d-suncatcher,
+    .float-card,
+    .glass-chip {
+      transition: none;
+    }
+  }
+</style>
