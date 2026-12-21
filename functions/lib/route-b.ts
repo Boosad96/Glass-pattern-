@@ -12,7 +12,7 @@ export interface RouteBEnv {
   ROUTE_B_RAZORPAY_KEY_SECRET: string;
   ROUTE_B_WEBHOOK_SECRET: string;
   ROUTE_B_EMAIL_HMAC_KEY: string;
-  ROUTE_B_RESEND_API_KEY: string;
+  ROUTE_B_RESEND_API_KEY?: string;
   ROUTE_B_FROM: string;
 }
 type Order = {
@@ -368,7 +368,6 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
         env.ROUTE_B_RAZORPAY_KEY_SECRET &&
         env.ROUTE_B_WEBHOOK_SECRET &&
         env.ROUTE_B_EMAIL_HMAC_KEY?.length >= 32 &&
-        env.ROUTE_B_RESEND_API_KEY &&
         env.ROUTE_B_FROM,
       404,
     );
@@ -398,7 +397,7 @@ export async function routeB(request: Request, env: RouteBEnv, defer: Defer): Pr
       600,
     );
     if (recovery) {
-      if (allowed)
+      if (allowed && env.ROUTE_B_RESEND_API_KEY)
         defer(recover(env, email, pid).catch(() => console.error('Route B recovery failed')));
       return json({ accepted: true }, 202);
     }

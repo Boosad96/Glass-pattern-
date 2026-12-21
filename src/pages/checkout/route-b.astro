@@ -16,8 +16,8 @@ const test = stage === 'test';
         : stage === 'live'
           ? 'After payment is confirmed, your ZIP will download automatically.'
           : 'Automatic downloads are not yet available.'}{' '}
-      For manual delivery, visit <a href="/premium/">Premium</a> with manual delivery by email
-      within 24 hours (IST).
+      For delivery by email, use a Payment Page on <a href="/premium/#delivery">Premium</a>. We
+      reply within 24 hours (IST).
     </p>
     {stage !== 'disabled' && (
       <>
@@ -33,7 +33,7 @@ const test = stage === 'test';
             </select>
           </label>
           <label>
-            Delivery email
+            Checkout email
             <input name="email" type="email" autocomplete="email" required maxlength="254" />
           </label>
           <p>
@@ -50,23 +50,37 @@ const test = stage === 'test';
             Download ZIP
           </button>
         </section>
-        <h2>{test ? 'Recover a test purchase' : 'Recover a purchase'}</h2>
-        <p>
-          Enter the original checkout email and Razorpay payment ID. Links expire in 15 minutes and
-          work once. Each purchase allows five downloads per file version.
-        </p>
-        <form method="post" id="recover">
-          <label>
-            Checkout email
-            <input name="email" type="email" required maxlength="254" />
-          </label>
-          <label>
-            Payment ID
-            <input name="paymentId" required pattern="pay_[a-zA-Z0-9]+" maxlength="68" />
-          </label>
-          <button class="button secondary">Request a new link</button>
-          <p role="status" id="sent"></p>
-        </form>
+        {test ? (
+          <>
+            {' '}
+            <h2>{test ? 'Recover a test purchase' : 'Recover a purchase'}</h2>
+            <p>
+              Enter the original checkout email and Razorpay payment ID. Links expire in 15 minutes
+              and work once. Each purchase allows five downloads per file version.
+            </p>
+            <form method="post" id="recover">
+              <label>
+                Checkout email
+                <input name="email" type="email" required maxlength="254" />
+              </label>
+              <label>
+                Payment ID
+                <input name="paymentId" required pattern="pay_[a-zA-Z0-9]+" maxlength="68" />
+              </label>
+              <button class="button secondary">Request a new link</button>
+              <p role="status" id="sent"></p>
+            </form>
+          </>
+        ) : (
+          <>
+            <h2>Need another download?</h2>
+            <p>
+              Save your payment ID. For a missed download or bundle update, contact us from your
+              checkout email. We verify requests manually within 24 hours (IST). Download links work
+              once and expire after 15 minutes.
+            </p>
+          </>
+        )}
         <p>
           For help, email boosad.96.abhi@gmail.com with your payment ID and product name. Never send
           a password or card details.
@@ -106,6 +120,10 @@ const test = stage === 'test';
 <script>
   const pay = document.querySelector<HTMLFormElement>('#pay')!;
   if (pay) {
+    const sku = new URLSearchParams(location.search).get('sku');
+    const selection = pay.querySelector('select')!;
+    if (sku && Array.from(selection.options).some((option) => option.value === sku))
+      selection.value = sku;
     const recover = document.querySelector<HTMLFormElement>('#recover')!;
     const button = document.querySelector<HTMLButtonElement>('#download')!;
     const notice = document.querySelector<HTMLElement>('#notice')!;
@@ -147,7 +165,8 @@ const test = stage === 'test';
           'Download started. Use your payment ID below if you need another link.';
       } catch {
         button.hidden = false;
-        notice.textContent = 'Download unavailable. Retry or request a new link below.';
+        notice.textContent =
+          'Download unavailable. Retry or contact support below. Do not pay again.';
       } finally {
         button.disabled = false;
       }
@@ -186,7 +205,7 @@ const test = stage === 'test';
           },
           handler: async (result: Record<string, string>) => {
             const paymentId = result.razorpay_payment_id;
-            notice.textContent = 'Checking payment with Razorpay…';
+            notice.textContent = 'Checking payment with Razorpay… Payment ID: ' + paymentId;
             try {
               if (result.razorpay_order_id !== order.orderId) throw new Error();
               const proof = {
@@ -198,7 +217,8 @@ const test = stage === 'test';
               for (const delay of [1500, 3000, 6000, 10000, 15000]) {
                 if (response.status !== 202) break;
                 notice.textContent =
-                  'Waiting for Razorpay capture. Keep this page open. Do not pay again.';
+                  'Waiting for Razorpay capture. Keep this page open. Do not pay again. Payment ID: ' +
+                  paymentId;
                 await new Promise((resolve) => setTimeout(resolve, delay));
                 response = await api('verify', proof);
               }
@@ -207,7 +227,7 @@ const test = stage === 'test';
               await download();
             } catch {
               notice.textContent =
-                'Payment not yet verified. Save the ID and use recovery below after capture. Do not pay again.';
+                'Payment not yet verified. Save the ID and contact support below. Do not pay again.';
             } finally {
               notice.textContent += ' Payment ID: ' + paymentId;
               submit.disabled = false;
@@ -220,7 +240,7 @@ const test = stage === 'test';
         submit.disabled = false;
       }
     });
-    recover.addEventListener('submit', async (event) => {
+    recover?.addEventListener('submit', async (event) => {
       event.preventDefault();
       const sent = document.querySelector('#sent')!;
       const submit = recover.querySelector('button')!;

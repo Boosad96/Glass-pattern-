@@ -1,16 +1,14 @@
 # Route B guest checkout
 
-Production is staged with ROUTE_B_MODE disabled. Hosted Payment Pages and manual email delivery stay available. Follow [the sandbox checklist](MUSE_ROUTE_B_PREVIEW.md) only for Preview.
+Production uses integrated checkout alongside hosted Payment Pages. No Resend key or active webhook is required. The original payment callback must reach the server. Only a verified signature, matching payment and paid order, captured amount and approved archive allow delivery. Never use a callback alone to fulfil a purchase.
 
-## Production release
+## Operations
 
-The dedicated production D1 database stainora-route-b-production holds the seven genuine ZIPs. Migrations 0009 and 0010 were applied during the signed import. The temporary importer was removed. Keep the originals out of Git, Pages assets and Preview. For future bundle updates, verify the new ZIP and update its private D1 parts and approved digest together. The revision controls the download allowance.
-
-1. In Resend create a sending-only key for stainora.com. Use downloads@stainora.com. Generate a separate random 64-character hexadecimal webhook secret in a password manager.
-2. With Node 24, npm ci and authenticated Wrangler on a trusted computer, run python3 scripts/production-secrets.py from the repository root. It skips existing names, creates the HMAC key privately and prompts for missing webhook and Resend values. Never replace the HMAC key without a buyer lookup migration.
-3. In Razorpay Live Mode configure https://stainora.com/api/route-b/webhook for payment.captured, order.paid, refund.created and refund.processed. Use the same webhook secret. Coordinate activation with endpoint availability. Confirm website approval and automatic capture. Do not send traffic while the API is disabled.
-4. The owner must revoke the exposed key, complete any OTP privately and replace both Production Razorpay secrets. Never use the exposed pair. Confirm all five names and provider settings before enabling.
-5. Change only the production ROUTE_B_MODE to live after clearance. Keep PAYMENTS_MODE disabled for the separate legacy API. Deploy via Pages Git from the repo root with npm run build:pages and dist output. Verify production pricing, webhook signature rejection and fallback before any separately authorized payment. Keep /premium/ on Payment Pages until delivery is proven.
+- There is no scheduled refund sweep. Verification and every redemption query Razorpay. A detected full or partial refund permanently revokes access. Without a webhook, the database may lag until the next check. Files already downloaded cannot be recalled.
+- If the tab closes or capture is delayed, support must check the payment ID, original buyer email, product, INR amount, capture and refund status in Razorpay before manually delivering to the verified buyer. Recheck before bundle updates. Never request a second payment for recovery.
+- The imported production D1 ZIPs are pinned by SHA-256. Update the manifest and D1 together for new editions. Never publish private archives.
+- Rotate the exposed Razorpay pair urgently. Replace both encrypted Production credentials together and redeploy. To stop new checkout, change production ROUTE_B_MODE to disabled and redeploy. Keep the manual Payment Pages available.
+- Preview retains test keys, simulated files and the separate test DB. The setup instructions below apply to Preview only.
 
 ## How access works
 

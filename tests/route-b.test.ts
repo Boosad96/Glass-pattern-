@@ -347,3 +347,13 @@ it('blocks disabled production, wrong key mode and preview archives before calli
   expect((await start()).status).toBe(503);
   expect(fetch).not.toHaveBeenCalled();
 });
+
+it('delivers without Resend or webhook delivery and leaves recovery to support', async () => {
+  delete env.ROUTE_B_RESEND_API_KEY;
+  expect((await create()).status).toBe(200);
+  const token = await ticket();
+  expect((await post('recover', { email, paymentId })).status).toBe(202);
+  await Promise.all(tasks);
+  expect(messages).toHaveLength(0);
+  expect((await post('download', { token })).status).toBe(200);
+});
