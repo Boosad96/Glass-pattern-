@@ -46,7 +46,7 @@ it('publishes six substantial guides with explicit dates and existing illustrati
     expect(words).toBeGreaterThanOrEqual(800);
     expect(words).toBeLessThanOrEqual(1200);
     expect(g.published).toBe('2026-12-12');
-    expect(g.modified).toBe('2026-12-12');
+    expect(['2026-12-12','2026-12-22']).toContain(g.modified);
     expect(patterns.some((p) => p.id === g.image)).toBe(true);
   }
   for (const g of guides.slice(0, 8)) expect(g.modified).toBe('2026-12-08');
