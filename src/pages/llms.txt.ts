@@ -15,6 +15,7 @@ Original stained glass patterns and a browser-based color planner. The ${pattern
 - [Exclusive previews and access conditions](${absolute('/pricing/')})
 - [License](${absolute('/license/')})
 - [About the publisher](${absolute('/about/')})
+- MCP server (read-only, no auth): https://stainora.com/mcp — search_patterns, get_pattern_details, plan_print_tiles, convert_measurements, estimate_materials, suggest_palette.
 
 Public pages contain the authoritative specifications and cautions. This optional file is a navigation aid, not a promise of crawler support or citations. Private APIs and premium definitions are not public sources.
 `,
